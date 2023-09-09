@@ -123,7 +123,7 @@ class Evaluate:
         return smoothness
 
     def record(self, setting_result):
-        csv_path = "/home/piotr/dev/MRPP/MHMRPP/result.csv"
+        csv_path = "/home/piotr/dev/MRPP/MRPP-Py/zResults/results_all.csv"
         with open(csv_path, 'a', newline='') as file:
             writer = csv.writer(file)
             writer.writerow([setting_result["mrpp"], self.max_steps, self.total_steps, self.proc_time,

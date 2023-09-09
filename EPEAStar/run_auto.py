@@ -5,8 +5,8 @@ import json
 script_directory = os.path.dirname(os.path.abspath(sys.argv[0]))
 sys.path.append(os.path.join(script_directory, '..'))
 
-# peas_multi - epeas_multi
-from EPEAStar.peas_multi_c import PEAstarMulti
+# epeas_multi_c
+from EPEAStar.epeas_multi_c import EPEAstarMulti
 from common.evaluate import Evaluate
 from common.result import save_plot_result
 from common.collision_check import collision_check
@@ -14,14 +14,14 @@ from common.create_multi_model import CreateMultiModel
 
 
 # # settings ---------------------------------------------
-setting_path = "/home/piotr/dev/MRPP/MHMRPP/zResults/Settings/settings.json"
+setting_path = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Settings/settings.json"
 with open(setting_path, 'r') as f:
     settings = json.load(f)
 
 setting_result = settings["setting_result"]
 setting_model = settings["setting_model"]
 setting_method = settings["setting_method"]
-setting_result["mrpp"] = "PEAStar"
+setting_result["mrpp"] = "EPEAStar"
 
 # ---------------------------------------------------------
 
@@ -29,7 +29,7 @@ setting_result["mrpp"] = "PEAStar"
 model = CreateMultiModel(setting_model, map_id=setting_result["map_id"], nr=setting_result["nr"], has_dynamic_obsts=False, use_rnd=False)
 
 # Mstar
-mrpp_obj = PEAstarMulti(model, setting_method)
+mrpp_obj = EPEAstarMulti(model, setting_method)
 
 # ----------------------------------------------------------
 

@@ -21,7 +21,7 @@ class JTopNode(object):
         self.expanded = False
 
 
-class PEAstarMulti:
+class EPEAstarMulti:
     def __init__(self, model, setting_mstar):
 
         # statistics
@@ -46,15 +46,15 @@ class PEAstarMulti:
         self.robots_v = list(range(self.model.robot_count))
 
         # initialize
-        print("initializing PEAstar Multi")
+        print("initializing EPEAstar Multi")
         self.initialize()
 
         # start process time
         self.end_time = 0
         start_time = time.process_time()
 
-        # PEAstar Multi
-        print("starting PEAstar Multi")
+        # EPEAstar Multi
+        print("starting EPEAstar Multi")
         print("----------------------")
         self.peastar_multi()
 

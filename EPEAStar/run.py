@@ -1,0 +1,44 @@
+import os
+import sys
+
+script_directory = os.path.dirname(os.path.abspath(sys.argv[0]))
+sys.path.append(os.path.join(script_directory, '..'))
+
+# peas_multi - epeas_multi - epeas_multi_c
+from EPEAStar.epeas_multi_c import PEAstarMulti
+from common.evaluate import Evaluate
+from common.result import save_plot_result
+from common.collision_check import collision_check
+from common.create_multi_model import CreateMultiModel
+
+
+# # settings ---------------------------------------------
+# adj_type: 4adj or 8adj
+# expand_method: random or heading
+# dist_type: manhattan or euclidean
+nr = 6
+map_id = 5
+do_plot = True  # True False
+setting_result = {"mrpp": "PEAStar", "nr": nr, "map_id": map_id, "do_plot": do_plot, "do_save": False, "plot_dyno": False, "plot_anim": False}
+setting = {'adj_type': '4adj', 'dist_type': 'manhattan', 'expand_method': 'random'}
+setting_mstar = {"op_method": "fr", "increase_cost": False, "after_reached": True, "k2": -1}  # Basic - optimal - very slow ***
+# setting_mstar = {"op_method": "fr", "increase_cost": True, "after_reached": False, "k2": -1, "do_caop": False, "do_cag": False} # Basic Fast - suboptimal - very fast
+# fc, fr, fpc, fhc, fpr, fhr
+
+# ---------------------------------------------------------
+
+# model
+model = CreateMultiModel(setting, map_id=map_id, nr=nr, has_dynamic_obsts=False, use_rnd=False)
+
+# Mstar
+mrpp_obj = PEAstarMulti(model, setting_mstar)
+
+# ----------------------------------------------------------
+
+# Evaluate
+print("evaluation")
+eval = Evaluate(mrpp_obj, setting_result)
+eval.is_col = collision_check(eval.paths)
+
+# results - save and plot
+save_plot_result(model, eval, setting_result, setting_mstar)

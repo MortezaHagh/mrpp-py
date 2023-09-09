@@ -1,0 +1,230 @@
+import numpy as np
+from common.angle_diff import angle_diff
+from common.cal_distance import cal_distance
+from common.support import Closed, TopNode, Open
+
+
+class AStar:
+    def __init__(self, model, i):
+
+        # setting
+        self.h_coeff = 1.0
+        self.dir_coeff = 0.0
+        self.gcost_coeff = 1.0
+
+        # initialize
+        self.model = model
+        self.model.robot = model.robots[i]
+        self.initialize()
+
+        # # astar
+        # self.astar()
+
+    # -------------------------- initialize --------------------------
+
+    def initialize(self):
+
+        # g_costs of nodes
+        self.g_costs = [np.inf for i in range(self.model.nodes.count)]
+
+        # top node and open
+        top_node = self.create_top_node()
+        self.top_node = top_node
+        self.open = Open(top_node)
+        self.g_costs[top_node.node] = 0
+
+        # closed
+        self.closed = Closed()
+        self.closed.count += 1
+        self.closed.nodes.append(top_node.node)
+
+    # **************************** astar ****************************
+
+    def astar(self):
+        while self.top_node.node != self.model.robot.start_node:
+
+            # finding neighbors (successors)
+            feas_neighbors = self.expand()
+
+            # update or extend Open list with the successor nodes
+            self.update_open(feas_neighbors)
+
+            # select new Top Node
+            self.select_top_node()
+
+        # optimal paths
+        self.path_nodes = self.optimal_path(self.model.robot.start_node)
+
+        # # create sol
+        # self.create_sol()
+
+    # ---------------------------- expand ----------------------------
+
+    def expand(self):
+        feas_neighbors = []
+        neghbors = self.model.neighbors[self.top_node.node]
+        for neigh in neghbors:
+            if not (neigh.node in self.closed.nodes):
+                feas_neighb = TopNode()
+                feas_neighb.dir = neigh.dir
+                feas_neighb.node = neigh.node
+                feas_neighb.p_node = self.top_node.node
+
+                # if self.top_node.node == self.model.robot.goal_node:
+                #     dir_cost = 0
+                # else:
+                #     dir_cost = int(not (neigh.dir-self.top_node.dir) == 0)*self.dir_coeff
+
+                feas_neighb.g_cost = self.top_node.g_cost + neigh.cost  # + dir_cost
+                h_cost = cal_distance(self.model.robot.xs, self.model.robot.ys, neigh.x, neigh.y, self.model.dist_type)
+                feas_neighb.f_cost = feas_neighb.g_cost + h_cost*self.h_coeff
+                feas_neighbors.append(feas_neighb)
+
+        return feas_neighbors
+
+    # ---------------------------- update_open ----------------------------
+
+    def update_open(self, neighbors):
+        if neighbors == []:
+            return
+        for neigh in neighbors:
+            if neigh.node in self.open.nodes:
+                ind = self.open.nodes.index(neigh.node)
+                if neigh.f_cost < self.open.list[ind].f_cost:
+                    self.open.list[ind] = neigh
+                    self.open.list[ind].ind = ind
+                    self.g_costs[neigh.node] = neigh.g_cost
+            else:
+                self.open.count += 1
+                self.open.list.append(neigh)
+                self.open.nodes.append(neigh.node)
+                self.open.list[-1].ind = self.open.count-1
+                self.g_costs[neigh.node] = neigh.g_cost
+
+    # ---------------------------- select_top_node ----------------------------
+
+    def select_top_node(self):
+        inds = [op.ind for op in self.open.list if op.visited == False]
+        if len(inds) <= 0:
+            print(" error: Astar failed to find a path, impossible!")
+            raise
+
+        f_costs = [self.open.list[ind].f_cost for ind in inds]
+        if self.model.expand_method == 'random' or self.top_node.node == self.model.robot.goal_node:
+            min_ind = np.argmin(f_costs)
+        elif self.model.expand_method == 'heading':
+            dtheta = [abs(angle_diff(self.top_node.dir, self.open.list[ind].dir)) for ind in inds]
+            costs = [dtheta, f_costs]
+            sorted_inds = np.lexsort(costs)
+            min_ind = sorted_inds[0]
+        top_ind = inds[min_ind]
+        self.open.list[top_ind].visited = True
+        self.top_node = self.open.list[top_ind]
+        self.closed.count += 1
+        self.closed.nodes.append(self.top_node.node)
+
+    # ------------------------------ optimal_path ---------------------------
+
+    def optimal_path(self, start_node):
+        path_nodes = [start_node]
+        parent_ind = self.open.nodes.index(start_node)
+        parent_node = self.open.list[parent_ind].p_node
+        while parent_node != self.model.robot.goal_node:
+            path_nodes.append(parent_node)
+            parent_ind = self.open.nodes.index(parent_node)
+            parent_node = self.open.list[parent_ind].p_node
+
+        path_nodes.append(self.model.robot.goal_node)
+        return path_nodes
+
+    # ----------------------------- create_top_node -------------------------
+
+    def create_top_node(self):
+        top_node = TopNode()
+        top_node.ind = 0
+        top_node.visited = True
+        top_node.dir = self.model.robot.dir
+        top_node.node = self.model.robot.goal_node
+        top_node.p_node = self.model.robot.goal_node
+        h_cost = cal_distance(self.model.robot.xs, self.model.robot.ys,
+                              self.model.robot.xt, self.model.robot.yt, self.model.dist_type)
+        top_node.g_cost = 0
+        top_node.f_cost = h_cost * self.h_coeff
+        self.g_costs[top_node.node] = 0
+        return top_node
+
+    # ----------------------------- for mstar -------------------------
+
+    def get_g_cost(self, node):
+        if not node in self.open.nodes:
+            self.explore(node)
+        else:
+            ind = self.open.nodes.index(node)
+            if not self.open.list[ind].visited:
+                self.explore(node)
+        return self.g_costs[node]*self.gcost_coeff
+
+    def get_parent_node(self, node):
+        if not node in self.open.nodes:
+            self.explore(node)
+        else:
+            ind = self.open.nodes.index(node)
+            if not self.open.list[ind].visited:
+                self.explore(node)
+        p_node = self.open.list[ind].p_node
+        p_cost = self.g_costs[p_node]
+        neighbors = self.model.neighbors[node]
+        neigh_nodes = [n.node for n in neighbors if self.get_g_cost(n.node) == p_cost]
+        if p_cost == 0:
+            neigh_nodes = []
+        else:
+            neigh_nodes.remove(p_node)
+        return p_node, p_cost, neigh_nodes
+
+    def explore(self, node_number):
+        while self.top_node.node != node_number:
+
+            # finding neighbors (successors)
+            feas_neighbors = self.expand()
+
+            # update or extend Open list with the successor nodes
+            self.update_open(feas_neighbors)
+
+            # select new Top Node
+            self.select_top_node()
+
+    def all_paths(self, inode):
+        self.get_parent_node(inode)
+        path_nodes = self.optimal_path(inode)
+        path_costs = [self.g_costs[n] for n in path_nodes]
+
+        all_path_nodes = []
+        all_path_costs = []
+        inp_node = inode
+        inp_cost = self.g_costs[inode]
+        all_path_nodes_set = set(path_nodes)
+        p_node, p_cost, p_subs_nodes = self.get_parent_node(inp_node)
+        if len(p_subs_nodes) > 0:
+            all_path_nodes = [[inp_node] for j in range(len(p_subs_nodes))]
+            all_path_costs = [[inp_cost] for j in range(len(p_subs_nodes))]
+            for i, node in enumerate(p_subs_nodes):
+                while node != self.model.robot.goal_node:
+                    all_path_nodes[i].append(node)
+                    all_path_costs[i].append(p_cost)
+                    all_path_nodes_set.add(node)
+                    p_node, p_cost, neigh_nodes = self.get_parent_node(node)
+                    neigh_nodes.append(p_node)
+                    node = p_node
+                    while len(neigh_nodes) > 0:
+                        p_n = neigh_nodes.pop()
+                        if p_n in all_path_nodes_set:
+                            continue
+                        else:
+                            node = p_n
+                            break
+                all_path_nodes[i].append(self.model.robot.goal_node)
+                all_path_costs[i].append(0)
+        all_path_nodes.insert(0, path_nodes)
+        all_path_costs.insert(0, path_costs)
+
+        return all_path_nodes, all_path_costs

@@ -181,7 +181,6 @@ class EPEAstarMultiAbst:
     # ---------------------------------------------------------------
 
     def find_abs_op_sets(self, i, C, nodes):
-
         next_nodes = [neigh.node for neigh in self.model.neighbors[self.top_nodej.node[i]]]
         next_nodes.append(self.top_nodej.node[i])
         for n in next_nodes:
@@ -215,6 +214,7 @@ class EPEAstarMultiAbst:
                 continue
             self.find_abs_op_sets(i+1, copy.deepcopy(cost_i), new_node)
 
+
     def expand(self):
 
         #
@@ -222,9 +222,10 @@ class EPEAstarMultiAbst:
         self.final_neighbors = []
         self.f_top_node = self.top_nodej.f_cost
 
-        #
+        # find successors based on top_nodej f_cost
         self.find_abs_op_sets(0, self.top_nodej.p_cost, [])
 
+        # 
         if self.FN is not np.inf:
             if len(self.final_neighbors) == 0:
                 self.f_top_node = self.FN

@@ -185,13 +185,15 @@ class EPEAstarMulti:
     # ---------------------------------------------------------------
 
     def expand(self):
-
+        
+        # 
         FN = np.inf
         ind_topnodej = self.all_hashs.index(self.top_nodej.hasho)
 
         if self.top_nodej.expanded:
             pass
         else:
+            # save all successors and sort
             final_neoghbors = []
             self.top_nodej.expanded = True
 
@@ -270,7 +272,7 @@ class EPEAstarMulti:
             #
             self.all_neighbors[ind_topnodej] = final_neoghbors
 
-        #
+        # expand based on f_cost and update all_neighbors
         n_neighbors = len(self.all_neighbors[ind_topnodej])
         cost, i, nodej = heappop(self.all_neighbors[ind_topnodej])
         i_neighbors = 1
@@ -284,11 +286,11 @@ class EPEAstarMulti:
                 FN = cost
                 self.all_neighbors[ind_topnodej].insert(0, (cost, i, nodej))
                 break
-
+        
         if i_neighbors == n_neighbors:
             FN = np.inf
 
-        #
+        # update top_nodej cost or add to closed
         if FN is not np.inf:
             self.n_reopened += 1
             self.counter += 1

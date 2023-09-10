@@ -6,7 +6,7 @@ import matplotlib.animation as animation
 
 class Plotter:
     def __init__(self, model, plot_dyno=False):
-        plt.ion()
+        # plt.ion()
         self.fig, self.ax = plt.subplots(1, 1)
         self.ax.set_title('MRPP')
         self.ax.axis('equal')

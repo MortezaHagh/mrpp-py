@@ -15,7 +15,6 @@ class JTopNode(object):
         self.node = []
         self.p_node = []
         self.p_cost = 0
-        # self.h_cost = np.inf
         self.f_cost = np.inf
         self.reached_i = []
         self.reached_c = []
@@ -35,7 +34,7 @@ class EPEAstarMulti:
         self.n_unique = 0
 
         # setting
-        self.do_plot = True  # True False
+        self.do_plot = False  # True False
         self.rc_coeff = 1.0
         self.op_method = setting_mstar["op_method"]
         self.after_reached = setting_mstar["after_reached"]
@@ -99,7 +98,6 @@ class EPEAstarMulti:
         # start node - top nodej
         top_nodej = JTopNode()
         top_nodej.p_cost = 0
-        # top_nodej.h_cost = sum(g_costs)
         top_nodej.f_cost = sum(g_costs)
         top_nodej.node = self.start_nodes
         top_nodej.p_node = self.start_nodes
@@ -191,7 +189,7 @@ class EPEAstarMulti:
 
             #
             if len(set(new_node)) < (i+1):
-                return
+                continue
 
             #
             cost_h_i = self.as_list[i].get_g_cost(n)
@@ -207,6 +205,7 @@ class EPEAstarMulti:
             cost_i = cost_h_i + cost_p_i + C
             if cost_i > self.f_top_node:
                 self.FN = min(self.FN, cost_i)
+                continue
 
             #
             if i == self.model.robot_count-1:
@@ -223,7 +222,13 @@ class EPEAstarMulti:
         self.f_top_node = self.top_nodej.f_cost
 
         #
-        self.find_abs_op_sets(0, 0, [])
+        self.find_abs_op_sets(0, self.top_nodej.p_cost, [])
+
+        if self.FN is not np.inf:
+            if len(self.final_neighbors) == 0:
+                self.f_top_node = self.FN
+                self.FN = np.inf
+                self.find_abs_op_sets(0, self.top_nodej.p_cost, [])
 
         # # # expand
         for i in range(len(self.final_neighbors)):
@@ -239,8 +244,8 @@ class EPEAstarMulti:
 
             #
             g_cost = 0
-            for nn in self.final_neighbors[i]:
-                g_cost += self.as_list[i].get_g_cost(nn)
+            for j, nn in enumerate(self.final_neighbors[i]):
+                g_cost += self.as_list[j].get_g_cost(nn)
 
             # check number of reached robots
             reached1 = set([j for j in self.robots_v if self.final_neighbors[i][j] == self.goal_nodes[j]])
@@ -269,8 +274,6 @@ class EPEAstarMulti:
             new_nodej.p_hasho = self.top_nodej.hasho
             new_nodej.p_node = self.top_nodej.node
             new_nodej.p_cost = self.top_nodej.p_cost + (self.model.robot_count - n_reached + c_exit)*self.rc_coeff
-            # new_nodej.h_cost = self.h_top_node
-            # new_nodej.f_cost = self.h_top_node + new_nodej.p_cost
             new_nodej.f_cost = g_cost + new_nodej.p_cost
             new_nodej.reached_i = reached_i[:]
             new_nodej.reached_c = reached_c[:]
@@ -287,8 +290,6 @@ class EPEAstarMulti:
             self.n_reopened += 1
             self.counter += 1
             self.top_nodej.f_cost = self.FN
-            # self.top_nodej.h_cost = self.FN
-            # self.top_nodej.f_cost = self.top_nodej.h_cost + self.top_nodej.p_cost
             self.add_open(self.top_nodej, self.counter, k2=self.k2)
         else:
             self.closed_hashs.append(self.top_nodej.hasho)

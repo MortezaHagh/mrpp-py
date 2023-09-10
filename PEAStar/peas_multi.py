@@ -65,6 +65,7 @@ class PEAstarMulti:
 
     def initialize(self):
 
+        # 
         self.n_reached = 0
 
         # plot

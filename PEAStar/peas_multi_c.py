@@ -65,6 +65,7 @@ class PEAstarMulti:
 
     def initialize(self):
 
+        # 
         self.n_reached = 0
 
         # plot
@@ -181,6 +182,7 @@ class PEAstarMulti:
 
     def expand(self):
 
+        # 
         FN = np.inf
 
         # neighbors
@@ -255,13 +257,15 @@ class PEAstarMulti:
             if (not is_collide):
                 self.n_expanded_2 += 1
 
+                # update FN and expand open
                 if round(new_nodej.f_cost, 5) != round(self.top_nodej.f_cost, 5):
                     if round(new_nodej.f_cost, 5) > round(self.top_nodej.f_cost, 5):
                         FN = min(FN, new_nodej.f_cost)
                 else:
                     self.n_expanded_3 += 1
                     self.update_open(new_nodej)
-        #
+        
+        # update topnode cost or add to closed 
         if FN is not np.inf:
             self.n_reopened += 1
             self.counter += 1

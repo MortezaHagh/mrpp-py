@@ -3,8 +3,8 @@
         "mrpp": "Astar",
         "nr": 6,
         "map_id": 5,
-        "do_plot": true,
-        "do_save": true,
+        "do_plot": false,
+        "do_save": false,
         "plot_dyno": false,
         "plot_anim": false,
         "save_path": "/home/piotr/dev/MRPP/MRPP-Py/zResults"

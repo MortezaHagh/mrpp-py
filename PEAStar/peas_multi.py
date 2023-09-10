@@ -29,6 +29,7 @@ class PEAstarMulti:
         self.n_reopened = 0
         self.n_expanded_1 = 0
         self.n_expanded_2 = 0
+        self.n_expanded_3 = 0
         self.n_final_open = 0
         self.n_unique = 0
 
@@ -130,11 +131,6 @@ class PEAstarMulti:
         self.closed_hashs = []
         self.all.append(self.top_nodej)
         self.all_hashs.append(self.top_nodej.hasho)
-
-        # expansion
-        self.exp_inds = []
-        self.exp_hashs = []
-        self.exp_neighbors = []
 
     # ---------------------------------------------------------------
     # ---------------------------------------------------------------
@@ -300,6 +296,7 @@ class PEAstarMulti:
                 self.n_reopened += 1
                 add_flag = True
         else:
+            self.n_unique += 1
             add_flag = True
 
         if add_flag:

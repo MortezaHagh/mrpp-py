@@ -249,9 +249,6 @@ class PEAstarMulti:
             new_nodej.reached_i = reached_i[:]
             new_nodej.reached_c = reached_c[:]
 
-            # if new_nodej.node in [[600, 572], [571, 572]]:
-            #     pass
-
             # is_collide = False
             self.n_expanded_1 += 1
             [is_collide, robots_st] = self.check_coll(new_nodej)

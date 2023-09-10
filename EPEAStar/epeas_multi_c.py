@@ -56,7 +56,7 @@ class EPEAstarMulti:
         # EPEAstar Multi
         print("starting EPEAstar Multi")
         print("----------------------")
-        self.peastar_multi()
+        self.epeastar_multi()
 
         # end process time
         self.end_time = time.process_time()
@@ -139,7 +139,7 @@ class EPEAstarMulti:
     # ---------------------------------------------------------------
     # ---------------------------------------------------------------
 
-    def peastar_multi(self):
+    def epeastar_multi(self):
         flag = True
         success = False
 

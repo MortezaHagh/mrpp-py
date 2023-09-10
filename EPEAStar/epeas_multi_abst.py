@@ -20,7 +20,7 @@ class JTopNode(object):
         self.reached_c = []
 
 
-class EPEAstarMulti:
+class EPEAstarMultiAbst:
     def __init__(self, model, setting_mstar):
 
         # statistics

@@ -16,5 +16,6 @@ path_MStar = "/home/piotr/dev/MRPP/MRPP-Py/MStar/run_auto.py"
 os.system("python3 " + path_AStar)
 os.system("python3 " + path_PEAStar)
 os.system("python3 " + path_EPEAStar)
+os.system("python3 " + path_EPEAStar + " " + "abst")
 os.system("python3 " + path_MStar)
 

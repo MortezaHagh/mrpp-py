@@ -4,8 +4,10 @@ import sys
 script_directory = os.path.dirname(os.path.abspath(sys.argv[0]))
 sys.path.append(os.path.join(script_directory, '..'))
 
-# epeas_multi_c - epeas_multi_c2
-from EPEAStar.epeas_multi_c2 import EPEAstarMulti
+# 
+from EPEAStar.epeas_multi import EPEAstarMulti
+from EPEAStar.epeas_multi_abst import EPEAstarMultiAbst
+
 from common.evaluate import Evaluate
 from common.result import save_plot_result
 from common.collision_check import collision_check

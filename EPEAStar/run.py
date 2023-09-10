@@ -4,8 +4,8 @@ import sys
 script_directory = os.path.dirname(os.path.abspath(sys.argv[0]))
 sys.path.append(os.path.join(script_directory, '..'))
 
-# epeas_multi_c
-from EPEAStar.epeas_multi_c import EPEAstarMulti
+# epeas_multi_c - epeas_multi_c2
+from EPEAStar.epeas_multi_c2 import EPEAstarMulti
 from common.evaluate import Evaluate
 from common.result import save_plot_result
 from common.collision_check import collision_check
@@ -16,12 +16,12 @@ from common.create_multi_model import CreateMultiModel
 # adj_type: 4adj or 8adj
 # expand_method: random or heading
 # dist_type: manhattan or euclidean
-nr = 6
+nr = 2
 map_id = 5
 do_plot = True  # True False
 setting_result = {"mrpp": "EPEAStar", "nr": nr, "map_id": map_id, "do_plot": do_plot, "do_save": False, "plot_dyno": False, "plot_anim": False}
 setting = {'adj_type': '4adj', 'dist_type': 'manhattan', 'expand_method': 'random'}
-setting_mstar = {"op_method": "fr", "increase_cost": False, "after_reached": True, "k2": -1}  # Basic - optimal - very slow ***
+setting_mstar = {"op_method": "fhr", "increase_cost": False, "after_reached": True, "k2": -1}  # Basic - optimal - very slow ***
 # setting_mstar = {"op_method": "fr", "increase_cost": True, "after_reached": False, "k2": -1, "do_caop": False, "do_cag": False} # Basic Fast - suboptimal - very fast
 # fc, fr, fpc, fhc, fpr, fhr
 

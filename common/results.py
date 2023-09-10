@@ -7,10 +7,8 @@ from common.plottingM import Plotter
 # script_directory = os.path.dirname(os.path.abspath(sys.argv[0]))
 # sys.path.append(os.path.join(script_directory, '..'))
 
-result_path = "/home/piotr/dev/MRPP/MRPP-Py/zResults"
-
-
 def save_plot_result(model, eval_obj, setting_result, setting_mstar):
+    result_path = setting_result["save_path"]
     nr = setting_result["nr"]
     map_id = str(setting_result["map_id"])
     mrpp = setting_result["mrpp"]

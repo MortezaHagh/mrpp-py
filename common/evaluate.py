@@ -1,3 +1,4 @@
+import os
 import csv
 import numpy as np
 from common.angle_diff import angle_diff
@@ -123,7 +124,7 @@ class Evaluate:
         return smoothness
 
     def record(self, setting_result):
-        csv_path = "/home/piotr/dev/MRPP/MRPP-Py/zResults/results_all.csv"
+        csv_path = os.path.join(setting_result["save_path"], "results_all.csv")
         with open(csv_path, 'a', newline='') as file:
             writer = csv.writer(file)
             writer.writerow([setting_result["mrpp"], self.max_steps, self.total_steps, self.proc_time,

@@ -20,6 +20,7 @@ nr = 6
 map_id = 22
 do_plot = True  # True False
 setting_result = {"mrpp": "Astar", "nr": nr, "map_id": map_id, "do_plot": do_plot, "do_save": False, "plot_dyno": False, "plot_anim": False}
+setting_result["save_path"] = "/home/piotr/dev/MRPP/MRPP-Py/zResults"
 setting = {'adj_type': '4adj', 'dist_type': 'manhattan', 'expand_method': 'random'}
 setting_mstar = {"op_method": "fr", "increase_cost": False, "after_reached": True, "k2": -1}  # Basic - optimal - very slow ***
 # setting_mstar = {"op_method": "fr", "increase_cost": True, "after_reached": False, "k2": -1, "do_caop": False, "do_cag": False} # Basic Fast - suboptimal - very fast

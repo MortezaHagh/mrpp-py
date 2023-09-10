@@ -3,10 +3,11 @@
         "mrpp": "Astar",
         "nr": 6,
         "map_id": 5,
-        "do_plot": false,
-        "do_save": false,
+        "do_plot": true,
+        "do_save": true,
         "plot_dyno": false,
-        "plot_anim": false
+        "plot_anim": false,
+        "save_path": "/home/piotr/dev/MRPP/MRPP-Py/zResults"
     },
     "setting_model": {
         "adj_type": "4adj",

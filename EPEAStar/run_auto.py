@@ -10,7 +10,7 @@ from EPEAStar.epeas_multi import EPEAstarMulti
 from EPEAStar.epeas_multi_abst import EPEAstarMultiAbst
 
 from common.evaluate import Evaluate
-from common.result import save_plot_result
+from common.results import save_plot_result
 from common.collision_check import collision_check
 from common.create_multi_model import CreateMultiModel
 

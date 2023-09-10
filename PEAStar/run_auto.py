@@ -8,7 +8,7 @@ sys.path.append(os.path.join(script_directory, '..'))
 # peas_multi - peas_multi_c
 from PEAStar.peas_multi_c import PEAstarMulti
 from common.evaluate import Evaluate
-from common.result import save_plot_result
+from common.results import save_plot_result
 from common.collision_check import collision_check
 from common.create_multi_model import CreateMultiModel
 

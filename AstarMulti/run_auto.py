@@ -8,7 +8,7 @@ sys.path.append(os.path.join(script_directory, '..'))
 # astar_multi_closed - astar_multi
 from astar_multi_closed import AstarMulti
 from common.evaluate import Evaluate
-from common.result import save_plot_result
+from common.results import save_plot_result
 from common.collision_check import collision_check
 from common.create_multi_model import CreateMultiModel
 

@@ -1,6 +1,4 @@
-method,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_opened,n_reopened,n_final_open,n_unique
-Astar,4,20,0.7488,26490,14337,3519,105,3450,3414
-PEAStar,4,20,0.2746,13808,7661,68,36,32,32
-EPEAStar,4,20,0.4214,21231,11536,127,72,55,55
-EPEAStarAbst,4,20,0.2688,230,78,161,86,75,75
-MStar,4,20,1.5999,20028,10426,3228,436,2746,2792
+method,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open
+PEAStar,4,20,0.6091,28491,15474,73,73,148,75,73
+EPEAStar,4,20,0.2075,9056,5047,23,23,52,29,23
+EPEAStarAbst,4,20,0.2182,221,78,0,75,155,80,75

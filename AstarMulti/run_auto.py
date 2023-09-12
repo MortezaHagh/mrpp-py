@@ -35,7 +35,7 @@ mrpp_obj = AstarMulti(model, setting_method)
 
 # Evaluate
 print("evaluation")
-eval = Evaluate(mrpp_obj, setting_result)
+eval = Evaluate(mrpp_obj, setting_result, setting_method)
 eval.is_col = collision_check(eval.paths)
 
 # results - save and plot

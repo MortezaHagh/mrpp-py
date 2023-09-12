@@ -28,13 +28,13 @@ setting_result["mrpp"] = "MStar"
 model = CreateMultiModel(setting_model, map_id=setting_result["map_id"], nr=setting_result["nr"], has_dynamic_obsts=False, use_rnd=False)
 
 # # # Mstar
-mstar_obj = Mstar(model, setting_method)
+mrpp_obj = Mstar(model, setting_method)
 
 # ---------------------------------------------------------
 
 # Evaluate
 print("evaluation")
-eval = Evaluate(mstar_obj, setting_result)
+eval = Evaluate(mrpp_obj, setting_result, setting_method)
 eval.is_col = collision_check(eval.paths)
 
 # results - save and plot

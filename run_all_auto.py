@@ -1,8 +1,21 @@
 import os
 import csv
+import json
+
+# # settings ---------------------------------------------
+setting_path = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Settings/settings.json"
+with open(setting_path, 'r') as f:
+    settings = json.load(f)
+
+setting_result = settings["setting_result"]
+setting_model = settings["setting_model"]
+setting_method = settings["setting_method"]
+name = "map" + str(setting_result["map_id"]) + "-"
+name = name + "nr" + str(setting_result["nr"]) + "-"
+name = name + setting_method["op_method"] + ".csv"
 
 # 
-filename = "/home/piotr/dev/MRPP/MRPP-Py/zResults/results_all.csv"
+filename = "/home/piotr/dev/MRPP/MRPP-Py/zResults/" + name
 with open(filename, 'w+', newline='') as file:
         writer = csv.writer(file)
         writer.writerow(["method", "max_steps", "total_steps", "proc_time", "n_expanded_1", "n_expanded_2", "n_expanded_3", "n_unique", "n_opened", "n_reopened", "n_final_open"])

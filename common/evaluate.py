@@ -18,7 +18,7 @@ class Sol(object):
 
 
 class Evaluate:
-    def __init__(self, mrpp_obj, setting_result):
+    def __init__(self, mrpp_obj, setting_result, setting_method):
 
         self.model = mrpp_obj.model
 
@@ -88,7 +88,7 @@ class Evaluate:
         self.n_unique = mrpp_obj.n_unique
 
         #
-        self.record(setting_result)
+        self.record(setting_result, setting_method)
 
     # -------------------------------------------------------------------
 
@@ -127,8 +127,12 @@ class Evaluate:
         smoothness = sum(np.abs(d_theta))
         return smoothness
 
-    def record(self, setting_result):
-        csv_path = os.path.join(setting_result["save_path"], "results_all.csv")
+    def record(self, setting_result, setting_method):
+        name = "map" + str(setting_result["map_id"]) + "-"
+        name = name + "nr" + str(setting_result["nr"]) + "-"
+        name = name + setting_method["op_method"] + ".csv"
+
+        csv_path = os.path.join(setting_result["save_path"], name)
         with open(csv_path, 'a', newline='') as file:
             writer = csv.writer(file)
             writer.writerow([setting_result["mrpp"], self.max_steps, self.total_steps, self.proc_time,

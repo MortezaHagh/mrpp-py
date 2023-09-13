@@ -1,3 +1,4 @@
+import json
 import numpy as np
 
 
@@ -22,7 +23,7 @@ class ModelInputs():
         self.yt = None
         self.s_nodes = None
         self.g_nodes = None
-    
+
         # map_1 - map_2
         if map_id == 1:
             self.map_1()
@@ -38,6 +39,8 @@ class ModelInputs():
             self.map_2_2()
         elif map_id == 6:
             self.map_6(nr)
+        elif map_id == 7:
+            self.map_7(nr)
 
     def map_1(self):
         """Simple warehouse like, l:13, r:1-4
@@ -114,7 +117,7 @@ class ModelInputs():
         self.ys = [x[0][1] for x in xy]
         self.xt = [x[1][0] for x in xy]
         self.yt = [x[1][1] for x in xy]
-    
+
     def map_2_2(self, nr=2):
         """Map2 with only two robot, l:28, r:2
         """
@@ -157,7 +160,7 @@ class ModelInputs():
               [[17, 4], [15, 23]], [[21, 9], [17, 19]], [[13, 1], [13, 23]],
               [[17, 9], [15, 19]], [[19, 9], [11, 23]], [[22, 1], [6, 25]],
               [[1, 21], [23, 11]], [[17, 1], [17, 24]]]
-        
+
         xy = xy[7:9]
         self.xs = [x[0][0] for x in xy]
         self.ys = [x[0][1] for x in xy]
@@ -335,7 +338,7 @@ class ModelInputs():
     def map_6(self, n=2):
         """l: 8, free, random
         """
-        
+
         #
         self.method = "node"  # coords
 
@@ -358,10 +361,10 @@ class ModelInputs():
         # rnd_inds = np.random.permutation(self.node_count)
         # print(rnd_inds)
 
-
-        rnd_inds_1 = [44, 63, 43, 34, 4, 1, 47, 28, 0, 42, 50, 40, 37, 10, 21, 27, 29, 6, 15, 23, 61, 22, 48, 49, 16, 25, 45, 35, 41, 30, 58, 39, 52, 17, 11, 31, 62, 24, 5, 54, 26, 53, 19, 20, 13, 51, 3, 9, 38, 33, 57, 56, 32, 36, 55, 60, 59, 14, 8, 46, 12, 18, 2, 7]
-        rnd_inds_2 = [13, 3, 63, 7, 5, 10, 16, 50, 43, 22, 36, 40, 6, 52, 51, 28, 12, 32, 4, 34, 9, 45, 20, 35, 46, 17, 57, 38, 47, 61, 62, 55, 39, 29, 0, 58, 41, 18, 60, 11, 37, 48, 54, 19, 1, 53, 49, 59, 14, 56, 15, 42, 31, 2, 21, 24, 8, 23, 27, 44, 30, 26, 33, 25]
-
+        rnd_inds_1 = [44, 63, 43, 34, 4, 1, 47, 28, 0, 42, 50, 40, 37, 10, 21, 27, 29, 6, 15, 23, 61, 22, 48, 49, 16, 25, 45, 35, 41, 30,
+                      58, 39, 52, 17, 11, 31, 62, 24, 5, 54, 26, 53, 19, 20, 13, 51, 3, 9, 38, 33, 57, 56, 32, 36, 55, 60, 59, 14, 8, 46, 12, 18, 2, 7]
+        rnd_inds_2 = [13, 3, 63, 7, 5, 10, 16, 50, 43, 22, 36, 40, 6, 52, 51, 28, 12, 32, 4, 34, 9, 45, 20, 35, 46, 17, 57, 38, 47, 61, 62,
+                      55, 39, 29, 0, 58, 41, 18, 60, 11, 37, 48, 54, 19, 1, 53, 49, 59, 14, 56, 15, 42, 31, 2, 21, 24, 8, 23, 27, 44, 30, 26, 33, 25]
 
         rnd_inds_1.extend(rnd_inds_2)
         rnd_inds = rnd_inds_1
@@ -380,49 +383,43 @@ class ModelInputs():
 
     def map_7(self, n=2):
         """l: 32, with 20% obstacles, random
+        Based on OD Paper
         """
-        
+
         #
         self.method = "node"  # coords
 
         # area
         lim = 32
         self.lim = lim
-        self.x_min = 0
-        self.y_min = 0
+        self.x_min = 1
+        self.y_min = 1
         self.x_max = lim
         self.y_max = lim
         self.nx = self.x_max - self.x_min + 1
         self.ny = self.y_max - self.y_min + 1
-        self.node_count = self.nx*self.ny
+        self.node_count = self.nx*self.ny  # 1024
 
+        #
         rnd_inds = np.random.permutation(self.node_count)
 
-
-        rnd_inds_1 = [44, 63, 43, 34, 4, 1, 47, 28, 0, 42, 50, 40, 37, 10, 21, 27, 29, 6, 15, 23, 61, 22, 48, 49, 16, 25, 45, 35, 41, 30, 58, 39, 52, 17, 11, 31, 62, 24, 5, 54, 26, 53, 19, 20, 13, 51, 3, 9, 38, 33, 57, 56, 32, 36, 55, 60, 59, 14, 8, 46, 12, 18, 2, 7]
-        rnd_inds_2 = [13, 3, 63, 7, 5, 10, 16, 50, 43, 22, 36, 40, 6, 52, 51, 28, 12, 32, 4, 34, 9, 45, 20, 35, 46, 17, 57, 38, 47, 61, 62, 55, 39, 29, 0, 58, 41, 18, 60, 11, 37, 48, 54, 19, 1, 53, 49, 59, 14, 56, 15, 42, 31, 2, 21, 24, 8, 23, 27, 44, 30, 26, 33, 25]
-
-
-        rnd_inds_1.extend(rnd_inds_2)
-        rnd_inds = rnd_inds_1
-
         # obstacles
-        obst_count = 0
-        self.x_obst = []
-        self.y_obst = []
+        obst_count = 200
+        self.obst_nodes = [rnd_inds[i] for i in range(obst_count)]
 
         # robots
         robot_count = n
         self.robot_count = robot_count
         self.heading = [0.0 for i in range(robot_count)]
-        self.s_nodes = [rnd_inds[i] for i in range(robot_count)]
-        self.g_nodes = [rnd_inds[i] for i in range(robot_count, 2*robot_count)]
+        self.s_nodes = [rnd_inds[i] for i in range(obst_count, obst_count+robot_count)]
+        self.g_nodes = [rnd_inds[i] for i in range(obst_count+robot_count, obst_count+2*robot_count)]
 
-
+    #
     def to_array(self, a):
         b = a[1:len(a)-1].split()
         b = [int(j) for j in b]
         print(b)
+
 
 if __name__ == "__main__":
     mi = ModelInputs(map_id=6)

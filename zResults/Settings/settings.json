@@ -7,7 +7,8 @@
         "do_save": false,
         "plot_dyno": false,
         "plot_anim": false,
-        "save_path": "/home/piotr/dev/MRPP/MRPP-Py/zResults"
+        "save_path": "/home/piotr/dev/MRPP/MRPP-Py/zResults/Data",
+        "auto": true
     },
     "setting_model": {
         "adj_type": "4adj",

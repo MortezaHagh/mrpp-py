@@ -128,9 +128,12 @@ class Evaluate:
         return smoothness
 
     def record(self, setting_result, setting_method):
-        name = "map" + str(setting_result["map_id"]) + "-"
-        name = name + "nr" + str(setting_result["nr"]) + "-"
-        name = name + setting_method["op_method"] + ".csv"
+        if setting_result["auto"]:
+            name = "map" + str(setting_result["map_id"]) + "-"
+            name = name + "nr" + str(setting_result["nr"]) + "-"
+            name = name + setting_method["op_method"] + ".csv"
+        else:
+            name = "results_all.json"
 
         csv_path = os.path.join(setting_result["save_path"], name)
         with open(csv_path, 'a', newline='') as file:

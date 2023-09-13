@@ -24,7 +24,8 @@ class ModelInputs():
             self.map_6(nr)
 
     def map_1(self):
-
+        """Simple warehouse like, l:13, r:1-4
+        """
         # area
         lim = 13
         self.lim = lim
@@ -52,6 +53,8 @@ class ModelInputs():
         self.yt = [10, 4, 10, 4]
 
     def map_2(self, nr=10):
+        """warehouse map, l:28, r:1-28
+        """
 
         # area
         lim = 28
@@ -97,6 +100,8 @@ class ModelInputs():
         self.yt = [x[1][1] for x in xy]
     
     def map_2_2(self, nr=2):
+        """Map2 with only two robot, l:28, r:2
+        """
 
         # area
         lim = 28
@@ -144,6 +149,8 @@ class ModelInputs():
         self.yt = [x[1][1] for x in xy]
 
     def map_3(self, nr=10):
+        """M* Paper Map, l:32, r:1-20
+        """
 
         # area
         lim = 32
@@ -232,6 +239,8 @@ class ModelInputs():
         self.yt = yt
 
     def map_4(self, n=2):
+        """l:4, free, 4:2
+        """
 
         # area
         lim = 3
@@ -254,6 +263,8 @@ class ModelInputs():
         self.yt = [3, 3]
 
     def map_5(self, n=2):
+        """l: 3, free, random
+        """
 
         #
         self.method = "node"  # coords
@@ -305,9 +316,10 @@ class ModelInputs():
         self.s_nodes = [rnd_inds[i] for i in range(robot_count)]
         self.g_nodes = [rnd_inds[i] for i in range(robot_count, 2*robot_count)]
 
-
     def map_6(self, n=2):
-
+        """l: 8, free, random
+        """
+        
         #
         self.method = "node"  # coords
 
@@ -350,7 +362,53 @@ class ModelInputs():
         self.s_nodes = [rnd_inds[i] for i in range(robot_count)]
         self.g_nodes = [rnd_inds[i] for i in range(robot_count, 2*robot_count)]
 
-    
+    def map_7(self, n=2):
+        """l: 32, with 20% obstacles, random
+        """
+        
+        #
+        self.method = "node"  # coords
+
+        # area
+        lim = 32
+        self.lim = lim
+        self.x_min = 0
+        self.y_min = 0
+        self.x_max = lim
+        self.y_max = lim
+        self.nx = self.x_max - self.x_min + 1
+        self.ny = self.y_max - self.y_min + 1
+        self.node_count = self.nx*self.ny
+
+        # rnd_inds = np.random.permutation(self.node_count)
+        # print(rnd_inds)
+        # print()
+        # self.to_array(rnd_inds.__str__())
+
+        # rnd_inds = np.random.permutation(self.node_count)
+        # print(rnd_inds)
+
+
+        rnd_inds_1 = [44, 63, 43, 34, 4, 1, 47, 28, 0, 42, 50, 40, 37, 10, 21, 27, 29, 6, 15, 23, 61, 22, 48, 49, 16, 25, 45, 35, 41, 30, 58, 39, 52, 17, 11, 31, 62, 24, 5, 54, 26, 53, 19, 20, 13, 51, 3, 9, 38, 33, 57, 56, 32, 36, 55, 60, 59, 14, 8, 46, 12, 18, 2, 7]
+        rnd_inds_2 = [13, 3, 63, 7, 5, 10, 16, 50, 43, 22, 36, 40, 6, 52, 51, 28, 12, 32, 4, 34, 9, 45, 20, 35, 46, 17, 57, 38, 47, 61, 62, 55, 39, 29, 0, 58, 41, 18, 60, 11, 37, 48, 54, 19, 1, 53, 49, 59, 14, 56, 15, 42, 31, 2, 21, 24, 8, 23, 27, 44, 30, 26, 33, 25]
+
+
+        rnd_inds_1.extend(rnd_inds_2)
+        rnd_inds = rnd_inds_1
+
+        # obstacles
+        obst_count = 0
+        self.x_obst = []
+        self.y_obst = []
+
+        # robots
+        robot_count = n
+        self.robot_count = robot_count
+        self.heading = [0.0 for i in range(robot_count)]
+        self.s_nodes = [rnd_inds[i] for i in range(robot_count)]
+        self.g_nodes = [rnd_inds[i] for i in range(robot_count, 2*robot_count)]
+
+
     def to_array(self, a):
         b = a[1:len(a)-1].split()
         b = [int(j) for j in b]

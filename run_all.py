@@ -2,7 +2,7 @@ import os
 import csv
 
 #
-filename = "/home/piotr/dev/MRPP/MRPP-Py/zResults/results_all.csv"
+filename = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Data/results_all.csv"
 with open(filename, 'w+', newline='') as file:
     writer = csv.writer(file)
     writer.writerow(["method", "max_steps", "total_steps", "proc_time", "n_expanded_1",

@@ -7,12 +7,12 @@ from common.plottingM import Plotter
 # script_directory = os.path.dirname(os.path.abspath(sys.argv[0]))
 # sys.path.append(os.path.join(script_directory, '..'))
 
-def save_plot_result(model, eval_obj, setting_result, setting_mstar):
+def save_plot_result(model, eval_obj, setting_result, setting_method):
     result_path = setting_result["save_path"]
     nr = setting_result["nr"]
     map_id = str(setting_result["map_id"])
     mrpp = setting_result["mrpp"]
-    op_method = setting_mstar["op_method"]
+    op_method = setting_method["op_method"]
 
     name = "sim-" + mrpp + "-" + op_method + "-" + map_id + "-" + str(nr) + "-"
     if setting_result["do_save"]:
@@ -56,3 +56,4 @@ def save_plot_result(model, eval_obj, setting_result, setting_mstar):
     print("n_opened:", eval_obj.n_opened)
     print("n_reopened:", eval_obj.n_reopened)
     print("n_final_open:", eval_obj.n_final_open)
+    print(" =========================================== ")

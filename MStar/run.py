@@ -17,14 +17,14 @@ from common.create_multi_model import CreateMultiModel
 # dist_type: manhattan or euclidean
 nr = 6
 map_id = 22
-do_plot = True  # True False
-setting_result = {"mrpp": "MStar", "nr": nr, "map_id": map_id, "do_plot": do_plot, "do_save": False, "plot_dyno": False, "plot_anim": False}
-setting_result["save_path"] = "/home/piotr/dev/MRPP/MRPP-Py/zResults"
+do_plot = False  # True False
+setting_result = {"mrpp": "MStar", "nr": nr, "map_id": map_id, "do_plot": do_plot, "do_save": False, "plot_dyno": False, "plot_anim": False, "auto": False}
+setting_result["save_path"] = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Data"
 setting = {'adj_type': '4adj', 'dist_type': 'manhattan', 'expand_method': 'random'}
-setting_mstar = {"op_method": "fr", "increase_cost": False, "after_reached": True, "k2": -1, "do_caop": False, "do_cag": False}  # Basic - optimal - very slow ***
-# setting_mstar = {"op_method": "fr", "increase_cost": True, "after_reached": False, "k2": -1, "do_caop": False, "do_cag": False} # Basic Fast - suboptimal - very fast
-# setting_mstar = {"op_method": "fr", "increase_cost": False, "after_reached": True, "k2": -1, "do_caop": True, "do_cag": False} # Dev - optimal - slow
-# setting_mstar = {"op_method": "fr", "increase_cost": False, "after_reached": True, "k2": -1, "do_caop": True, "do_cag": True} # Dev - suboptimal - fast
+setting_method = {"op_method": "fr", "increase_cost": False, "after_reached": True, "k2": -1, "do_caop": False, "do_cag": False}  # Basic - optimal - very slow ***
+# setting_method = {"op_method": "fr", "increase_cost": True, "after_reached": False, "k2": -1, "do_caop": False, "do_cag": False} # Basic Fast - suboptimal - very fast
+# setting_method = {"op_method": "fr", "increase_cost": False, "after_reached": True, "k2": -1, "do_caop": True, "do_cag": False} # Dev - optimal - slow
+# setting_method = {"op_method": "fr", "increase_cost": False, "after_reached": True, "k2": -1, "do_caop": True, "do_cag": True} # Dev - suboptimal - fast
 # fc, fr, fpc, fhc, fpr, fhr
 
 # ---------------------------------------------------------
@@ -33,14 +33,14 @@ setting_mstar = {"op_method": "fr", "increase_cost": False, "after_reached": Tru
 model = CreateMultiModel(setting, map_id=map_id, nr=nr, has_dynamic_obsts=False, use_rnd=False)
 
 # # # Mstar
-mstar_obj = Mstar(model, setting_mstar)
+mrpp_obj = Mstar(model, setting_method)
 
 # ---------------------------------------------------------
 
 # Evaluate
 print("evaluation")
-eval = Evaluate(mstar_obj, setting_result)
+eval = Evaluate(mrpp_obj, setting_result, setting_method)
 eval.is_col = collision_check(eval.paths)
 
 # results - save and plot
-save_plot_result(model, eval, setting_result, setting_mstar)
+save_plot_result(model, eval, setting_result, setting_method)

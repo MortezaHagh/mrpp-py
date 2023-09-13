@@ -414,6 +414,11 @@ class ModelInputs():
         self.s_nodes = [rnd_inds[i] for i in range(obst_count, obst_count+robot_count)]
         self.g_nodes = [rnd_inds[i] for i in range(obst_count+robot_count, obst_count+2*robot_count)]
 
+        name = "model_32x32_n1.json"
+        model_name = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Models/" + name
+        with open(model_name, "w") as f:
+            json.dump(self.__dict__, f)
+
     #
     def to_array(self, a):
         b = a[1:len(a)-1].split()
@@ -422,4 +427,4 @@ class ModelInputs():
 
 
 if __name__ == "__main__":
-    mi = ModelInputs(map_id=6)
+    mi = ModelInputs(map_id=7)

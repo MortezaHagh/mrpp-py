@@ -133,7 +133,7 @@ class Evaluate:
             name = name + "nr" + str(setting_result["nr"]) + "-"
             name = name + setting_method["op_method"] + ".csv"
         else:
-            name = "results_all.json"
+            name = "results_all.csv"
 
         csv_path = os.path.join(setting_result["save_path"], name)
         with open(csv_path, 'a', newline='') as file:

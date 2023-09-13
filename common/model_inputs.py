@@ -1,3 +1,4 @@
+import os
 import json
 import numpy as np
 
@@ -6,12 +7,14 @@ class ModelInputs():
     def __init__(self, map_id=2, nr=10):
         print("Inputs for creating model")
 
+        #
         self.method = "coords"  # coords
         self.lim = None
         self.x_min = None
         self.y_min = None
         self.x_max = None
         self.y_max = None
+        self.obst_count = None
         self.x_obst = None
         self.y_obst = None
         self.obst_nodes = []
@@ -41,6 +44,8 @@ class ModelInputs():
             self.map_6(nr)
         elif map_id == 7:
             self.map_7(nr)
+        elif map_id == 100:
+            self.from_json(nr)
 
     def map_1(self):
         """Simple warehouse like, l:13, r:1-4
@@ -402,6 +407,7 @@ class ModelInputs():
 
         #
         rnd_inds = np.random.permutation(self.node_count)
+        rnd_inds = [int(r) for r in rnd_inds]
 
         # obstacles
         obst_count = 200
@@ -415,9 +421,44 @@ class ModelInputs():
         self.g_nodes = [rnd_inds[i] for i in range(obst_count+robot_count, obst_count+2*robot_count)]
 
         name = "model_32x32_n1.json"
-        model_name = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Models/" + name
+        model_path = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Models/"
+        model_name = os.path.join(model_path, name)
         with open(model_name, "w") as f:
             json.dump(self.__dict__, f)
+
+    # =================================================================
+
+    def from_json(self, nr=2, name=" model_xxx.json"):
+        name = "model_32x32_n1.json"
+        model_path = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Models/"
+        model_name = os.path.join(model_path, name)
+        with open(model_name, "r") as f:
+            model = json.load(f)
+
+        #
+        self.method = model["method"]
+
+        self.lim = model["lim"]
+        self.x_min = model["x_min"]
+        self.y_min = model["y_min"]
+        self.x_max = model["x_max"]
+        self.y_max = model["y_max"]
+
+        self.obst_count = model["obst_count"]
+        self.robot_count = nr  # model["robot_count"]
+        self.heading = model["heading"][:nr+1]
+
+        if self.method == "coords":
+            self.x_obst = model["x_obst"]
+            self.y_obst = model["y_obst"]
+            self.xs = model["xs"][:nr+1]
+            self.ys = model["ys"][:nr+1]
+            self.xt = model["xt"][:nr+1]
+            self.yt = model["yt"][:nr+1]
+        elif self.method == "node":
+            self.obst_nodes = model["obst_nodes"]
+            self.s_nodes = model["s_nodes"][:nr+1]
+            self.g_nodes = model["g_nodes"][:nr+1]
 
     #
     def to_array(self, a):
@@ -428,3 +469,4 @@ class ModelInputs():
 
 if __name__ == "__main__":
     mi = ModelInputs(map_id=7)
+    mi.from_json()

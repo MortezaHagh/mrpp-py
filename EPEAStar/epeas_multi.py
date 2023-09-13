@@ -66,7 +66,7 @@ class EPEAstarMulti:
 
     def initialize(self):
 
-        # 
+        #
         self.n_reached = 0
 
         # plot
@@ -185,8 +185,8 @@ class EPEAstarMulti:
     # ---------------------------------------------------------------
 
     def expand(self):
-        
-        # 
+
+        #
         FN = np.inf
         ind_topnodej = self.all_hashs.index(self.top_nodej.hasho)
 
@@ -286,7 +286,7 @@ class EPEAstarMulti:
                 FN = cost
                 self.all_neighbors[ind_topnodej].insert(0, (cost, i, nodej))
                 break
-        
+
         if i_neighbors == n_neighbors:
             FN = np.inf
 

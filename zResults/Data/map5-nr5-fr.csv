@@ -1,0 +1,6 @@
+method,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open
+Astar,4,17,0.4413,16431,11258,0,2956,3136,180,3064
+PEAStar,4,17,0.311,16371,11345,81,70,138,68,70
+EPEAStar,4,17,0.1206,7600,5263,44,34,82,48,41
+EPEAStarAbst,4,17,0.0761,190,78,0,69,140,71,69
+MStar,4,17,0.0477,1327,925,0,483,568,85,425

@@ -6,7 +6,23 @@ class ModelInputs():
         print("Inputs for creating model")
 
         self.method = "coords"  # coords
-
+        self.lim = None
+        self.x_min = None
+        self.y_min = None
+        self.x_max = None
+        self.y_max = None
+        self.x_obst = None
+        self.y_obst = None
+        self.obst_nodes = []
+        self.robot_count = None
+        self.heading = None
+        self.xs = None
+        self.ys = None
+        self.xt = None
+        self.yt = None
+        self.s_nodes = None
+        self.g_nodes = None
+    
         # map_1 - map_2
         if map_id == 1:
             self.map_1()
@@ -380,13 +396,7 @@ class ModelInputs():
         self.ny = self.y_max - self.y_min + 1
         self.node_count = self.nx*self.ny
 
-        # rnd_inds = np.random.permutation(self.node_count)
-        # print(rnd_inds)
-        # print()
-        # self.to_array(rnd_inds.__str__())
-
-        # rnd_inds = np.random.permutation(self.node_count)
-        # print(rnd_inds)
+        rnd_inds = np.random.permutation(self.node_count)
 
 
         rnd_inds_1 = [44, 63, 43, 34, 4, 1, 47, 28, 0, 42, 50, 40, 37, 10, 21, 27, 29, 6, 15, 23, 61, 22, 48, 49, 16, 25, 45, 35, 41, 30, 58, 39, 52, 17, 11, 31, 62, 24, 5, 54, 26, 53, 19, 20, 13, 51, 3, 9, 38, 33, 57, 56, 32, 36, 55, 60, 59, 14, 8, 46, 12, 18, 2, 7]

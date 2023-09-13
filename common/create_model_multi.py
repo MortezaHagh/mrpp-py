@@ -46,6 +46,13 @@ class Obstacles(object):
         self.nodes = [(y-map.y_min)*map.nx + x -
                       map.x_min for x, y in zip(self.x, self.y)]
 
+class ObstaclesN(object):
+    def __init__(self, map, nodes, inputs):
+        self.r = 0.25
+        self.x = [nodes.x[n] for n in inputs.obst_nodes] 
+        self.y = [nodes.y[n] for n in inputs.obst_nodes] 
+        self.count = len(inputs.obst_nodes)
+        self.nodes = inputs.obst_nodes
 
 class Nodes(object):
     def __init__(self, map):
@@ -64,12 +71,15 @@ class CreateModel(object):
         # Map
         map = Map(inputs)
         self.map = map
-
-        # Obstacles
-        self.obsts = Obstacles(map, inputs)
-
+        
         # Nodes
         self.nodes = Nodes(map)
+        
+        # Obstacles
+        if inputs.method == "node":
+            self.obsts = ObstaclesN(map, self.nodes, inputs)
+        else: # coords
+            self.obsts = Obstacles(map, inputs)
 
         # Robot
         self.robot_count = inputs.robot_count

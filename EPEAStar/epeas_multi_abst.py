@@ -54,7 +54,7 @@ class EPEAstarMultiAbst:
 
         # EPEAstar Multi
         print("starting MRPP")
-        print("----------------------")
+        print(" ---------------------- ")
         self.epeastar_multi()
 
         # end process time

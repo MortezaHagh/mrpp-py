@@ -54,7 +54,7 @@ class PEAstarMulti:
 
         # PEAstar Multi
         print("starting MRPP")
-        print("----------------------")
+        print(" ---------------------- ")
         self.peastar_multi()
 
         # end process time

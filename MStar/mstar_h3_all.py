@@ -56,7 +56,7 @@ class Mstar:
 
         # MRPP
         print("starting MRPP")
-        print("-----------------")
+        print(" ----------------- ")
         self.mstar()
 
         # end process time

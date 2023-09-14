@@ -53,7 +53,7 @@ class AstarMulti:
 
         # astar_multi
         print("starting MRPP")
-        print("----------------------")
+        print(" ---------------------- ")
         self.astar_multi()
 
         # end process time

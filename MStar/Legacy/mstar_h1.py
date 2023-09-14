@@ -39,15 +39,15 @@ class Mstar:
         self.model = model
 
         # initialize
-        print("initializing mstar")
+        print("initializing MRPP ... ")
         self.initialize()
 
         # start process time
         self.end_time = 0
         start_time = time.process_time()
 
-        # mstar
-        print("starting mstar")
+        # MRPP
+        print("starting MRPP")
         print("-----------------")
         self.mstar()
 

@@ -28,7 +28,7 @@ setting_result["mrpp"] = "PEAStar"
 # model
 model = CreateMultiModel(setting_model, map_id=setting_result["map_id"], nr=setting_result["nr"], has_dynamic_obsts=False, use_rnd=False)
 
-# Mstar
+# PEAstarMulti
 mrpp_obj = PEAstarMulti(model, setting_method)
 
 # ----------------------------------------------------------

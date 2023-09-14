@@ -414,7 +414,7 @@ class ModelInputs():
         self.obst_nodes = [rnd_inds[i] for i in range(obst_count)]
 
         # robots
-        robot_count = n
+        robot_count = int((self.node_count-obst_count)/2) - 1
         self.robot_count = robot_count
         self.heading = [0.0 for i in range(robot_count)]
         self.s_nodes = [rnd_inds[i] for i in range(obst_count, obst_count+robot_count)]

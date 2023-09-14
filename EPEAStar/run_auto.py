@@ -35,7 +35,7 @@ if len(sys.argv)>1:
 # model
 model = CreateMultiModel(setting_model, map_id=setting_result["map_id"], nr=setting_result["nr"], has_dynamic_obsts=False, use_rnd=False)
 
-# Mstar
+# EPEAstarMulti
 if epeas_method == "normal":
     mrpp_obj = EPEAstarMulti(model, setting_method)
 else:

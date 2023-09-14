@@ -9,12 +9,15 @@ with open(filename, 'w+', newline='') as file:
                     "n_expanded_2", "n_expanded_3", "n_unique", "n_opened", "n_reopened", "n_final_open"])
 
 #
-path_AStar = "/home/piotr/dev/MRPP/MRPP-Py/AstarMulti/run.py"
+path_AStarMulti = "/home/piotr/dev/MRPP/MRPP-Py/AstarMulti/run.py"
 path_PEAStar = "/home/piotr/dev/MRPP/MRPP-Py/PEAStar/run.py"
 path_EPEAStar = "/home/piotr/dev/MRPP/MRPP-Py/EPEAStar/run.py"
+path_AstarMultiOD = "/home/piotr/dev/MRPP/MRPP-Py/OD/run.py"
 path_MStar = "/home/piotr/dev/MRPP/MRPP-Py/MStar/run.py"
 
-os.system("python3 " + path_AStar)
+os.system("python3 " + path_AStarMulti)
 os.system("python3 " + path_PEAStar)
 os.system("python3 " + path_EPEAStar)
+os.system("python3 " + path_EPEAStar + " " + "abst")
+os.system("python3 " + path_AstarMultiOD)
 os.system("python3 " + path_MStar)

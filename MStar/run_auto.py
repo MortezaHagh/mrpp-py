@@ -27,7 +27,7 @@ setting_result["mrpp"] = "MStar"
 # model
 model = CreateMultiModel(setting_model, map_id=setting_result["map_id"], nr=setting_result["nr"], has_dynamic_obsts=False, use_rnd=False)
 
-# # # Mstar
+# Mstar
 mrpp_obj = Mstar(model, setting_method)
 
 # ---------------------------------------------------------

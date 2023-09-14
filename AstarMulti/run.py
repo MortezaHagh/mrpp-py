@@ -5,7 +5,7 @@ script_directory = os.path.dirname(os.path.abspath(sys.argv[0]))
 sys.path.append(os.path.join(script_directory, '..'))
 
 # astar_multi_closed - astar_multi
-from astar_multi_closed import AstarMulti
+from AstarMulti.astar_multi_closed import AstarMulti
 from common.evaluate import Evaluate
 from common.results import save_plot_result
 from common.collision_check import collision_check
@@ -19,7 +19,7 @@ from common.create_multi_model import CreateMultiModel
 nr = 6
 map_id = 22
 do_plot = False  # True False
-setting_result = {"mrpp": "Astar", "nr": nr, "map_id": map_id, "do_plot": do_plot, "do_save": False, "plot_dyno": False, "plot_anim": False, "auto": False}
+setting_result = {"mrpp": "AstarMulti", "nr": nr, "map_id": map_id, "do_plot": do_plot, "do_save": False, "plot_dyno": False, "plot_anim": False, "auto": False}
 setting_result["save_path"] = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Data"
 setting = {'adj_type': '4adj', 'dist_type': 'manhattan', 'expand_method': 'random'}
 setting_method = {"op_method": "fr", "increase_cost": False, "after_reached": True, "k2": -1}  # Basic - optimal - very slow ***
@@ -31,7 +31,7 @@ setting_method = {"op_method": "fr", "increase_cost": False, "after_reached": Tr
 # model
 model = CreateMultiModel(setting, map_id=map_id, nr=nr, has_dynamic_obsts=False, use_rnd=False)
 
-# Mstar
+# AstarMulti
 mrpp_obj = AstarMulti(model, setting_method)
 
 # ----------------------------------------------------------

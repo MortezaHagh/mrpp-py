@@ -21,6 +21,7 @@ from common.create_multi_model import CreateMultiModel
 nr = 6
 map_id = 5
 do_plot = False  # True False
+epeas_method = "normal" # normal abst
 setting_result = {"mrpp": "EPEAStar", "nr": nr, "map_id": map_id, "do_plot": do_plot, "do_save": False, "plot_dyno": False, "plot_anim": False, "auto": False}
 setting_result["save_path"] = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Data"
 setting = {'adj_type': '4adj', 'dist_type': 'manhattan', 'expand_method': 'random'}
@@ -28,13 +29,20 @@ setting_method = {"op_method": "fhr", "increase_cost": False, "after_reached": T
 # setting_method = {"op_method": "fr", "increase_cost": True, "after_reached": False, "k2": -1, "do_caop": False, "do_cag": False} # Basic Fast - suboptimal - very fast
 # fc, fr, fpc, fhc, fpr, fhr
 
+if len(sys.argv)>1:
+    epeas_method = sys.argv[0]
+    setting_result["mrpp"] = "EPEAStarAbst"
+
 # ---------------------------------------------------------
 
 # model
 model = CreateMultiModel(setting, map_id=map_id, nr=nr, has_dynamic_obsts=False, use_rnd=False)
 
-# Mstar
-mrpp_obj = EPEAstarMulti(model, setting_method)
+# EPEAstarMulti
+if epeas_method == "normal":
+    mrpp_obj = EPEAstarMulti(model, setting_method)
+else:
+    mrpp_obj = EPEAstarMultiAbst(model, setting_method)
 
 # ----------------------------------------------------------
 

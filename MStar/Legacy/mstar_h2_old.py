@@ -40,15 +40,15 @@ class Mstar:
         self.robots_v = list(range(self.model.robot_count))
 
         # initialize
-        print("initializing mstar")
+        print("initializing MRPP ... ")
         self.initialize()
 
         # start process time
         self.end_time = 0
         start_time = time.process_time()
 
-        # mstar
-        print("starting mstar")
+        # MRPP
+        print("starting MRPP")
         print("-----------------")
         self.mstar()
 

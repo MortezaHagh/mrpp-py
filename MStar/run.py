@@ -32,7 +32,7 @@ setting_method = {"op_method": "fr", "increase_cost": False, "after_reached": Tr
 # model
 model = CreateMultiModel(setting, map_id=map_id, nr=nr, has_dynamic_obsts=False, use_rnd=False)
 
-# # # Mstar
+# Mstar
 mrpp_obj = Mstar(model, setting_method)
 
 # ---------------------------------------------------------

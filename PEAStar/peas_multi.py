@@ -45,7 +45,7 @@ class PEAstarMulti:
         self.robots_v = list(range(self.model.robot_count))
 
         # initialize
-        print("initializing PEAstar Multi")
+        print("initializing MRPP ... ")
         self.initialize()
 
         # start process time
@@ -53,7 +53,7 @@ class PEAstarMulti:
         start_time = time.process_time()
 
         # PEAstar Multi
-        print("starting PEAstar Multi")
+        print("starting MRPP")
         print("----------------------")
         self.peastar_multi()
 

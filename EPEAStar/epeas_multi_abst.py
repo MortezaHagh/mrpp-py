@@ -45,7 +45,7 @@ class EPEAstarMultiAbst:
         self.robots_v = list(range(self.model.robot_count))
 
         # initialize
-        print("initializing EPEAstar Multi")
+        print("initializing MRPP ... ")
         self.initialize()
 
         # start process time
@@ -53,7 +53,7 @@ class EPEAstarMultiAbst:
         start_time = time.process_time()
 
         # EPEAstar Multi
-        print("starting EPEAstar Multi")
+        print("starting MRPP")
         print("----------------------")
         self.epeastar_multi()
 

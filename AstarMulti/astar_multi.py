@@ -44,7 +44,7 @@ class AstarMulti:
         self.robots_v = list(range(self.model.robot_count))
 
         # initialize
-        print("initializing astar_multi")
+        print("initializing MRPP ... ")
         self.initialize()
 
         # start process time
@@ -52,7 +52,7 @@ class AstarMulti:
         start_time = time.process_time()
 
         # astar_multi
-        print("starting astar_multi")
+        print("starting MRPP")
         print("----------------------")
         self.astar_multi()
 

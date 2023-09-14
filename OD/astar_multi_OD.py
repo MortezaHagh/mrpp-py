@@ -198,13 +198,19 @@ class AstarMultiOD:
         r_neigh_nodes.append(r_node)
 
         # filter
+        c_flag = True todo
         for neighbor_node in r_neigh_nodes:
             for pr in self.robots_v[0:r]:
                 if neighbor_node == c_nodes[pr]:
-                    continue
+                    c_flag = False
+                    break
                 if r_node == c_nodes[pr]:
                     if neighbor_node == c_p_nodes[pr] or neighbor_node == c_nodes[pr]:
-                        continue
+                        c_flag = False
+                        break
+            
+            if not c_flag:
+                continue
 
             f_nodes = c_nodes[:]
             f_nodes[r] = neighbor_node
@@ -251,9 +257,9 @@ class AstarMultiOD:
 
             if new_nodej.last_r == self.model.robot_count:
                 new_nodej.m_hasho = neigh_hash
-                [is_collide, robots_st] = self.check_coll(new_nodej)
-                if (is_collide):
-                    continue
+                # [is_collide, robots_st] = self.check_coll(new_nodej) // todo
+                # if (is_collide):
+                #     continue
             self.n_expanded_2 += 1
             self.update_open(new_nodej)
 

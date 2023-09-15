@@ -65,7 +65,7 @@ class EPEAstarMultiAbst:
 
     def initialize(self):
 
-        # 
+        #
         self.n_reached = 0
 
         # plot
@@ -214,7 +214,6 @@ class EPEAstarMultiAbst:
                 continue
             self.find_abs_op_sets(i+1, copy.deepcopy(cost_i), new_node)
 
-
     def expand(self):
 
         #
@@ -225,7 +224,7 @@ class EPEAstarMultiAbst:
         # find successors based on top_nodej f_cost
         self.find_abs_op_sets(0, self.top_nodej.p_cost, [])
 
-        # 
+        #
         if self.FN is not np.inf:
             if len(self.final_neighbors) == 0:
                 self.f_top_node = self.FN
@@ -254,10 +253,9 @@ class EPEAstarMultiAbst:
             reached2 = set([j for j in self.robots_v if self.top_nodej.node[j] == self.goal_nodes[j]])
             reached_i = list(reached1.intersection(reached2))
             n_reached = len(reached_i)
-
+            reached_c = self.top_nodej.reached_c[:]
             if self.after_reached:
                 c_exit = 0
-                reached_c = self.top_nodej.reached_c[:]
                 for r in self.top_nodej.reached_i:
                     if not r in reached_i:
                         c_exit += reached_c[r]
@@ -267,7 +265,6 @@ class EPEAstarMultiAbst:
                     reached_c[r] += 1
             else:
                 c_exit = 0
-                reached_c = []
 
             # new nodej
             new_nodej = JTopNode()

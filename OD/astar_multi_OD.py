@@ -198,7 +198,7 @@ class AstarMultiOD:
         r_neigh_nodes.append(r_node)
 
         # filter
-        c_flag = True todo
+        c_flag = True # todo
         for neighbor_node in r_neigh_nodes:
             for pr in self.robots_v[0:r]:
                 if neighbor_node == c_nodes[pr]:

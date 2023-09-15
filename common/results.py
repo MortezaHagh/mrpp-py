@@ -43,7 +43,7 @@ def save_plot_result(model, eval_obj, setting_result, setting_method):
 
     # results
     print(" ")
-    print(mrpp + " ============================ " + mrpp + " ==========================")
+    print(" ========================== " + mrpp + " ========================== ")
     print("max_steps:", eval_obj.max_steps)
     print('total_steps:', eval_obj.total_steps)
     print('time:', eval_obj.proc_time)
@@ -56,4 +56,4 @@ def save_plot_result(model, eval_obj, setting_result, setting_method):
     print("n_opened:", eval_obj.n_opened)
     print("n_reopened:", eval_obj.n_reopened)
     print("n_final_open:", eval_obj.n_final_open)
-    print(" =========================================================================== ")
+    print("  ")

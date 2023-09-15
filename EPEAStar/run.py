@@ -33,6 +33,8 @@ if len(sys.argv)>1:
     epeas_method = sys.argv[0]
     setting_result["mrpp"] = "EPEAStarAbst"
 
+print(" ==========================" + setting_result["mrpp"] + "========================== " )
+
 # ---------------------------------------------------------
 
 # model

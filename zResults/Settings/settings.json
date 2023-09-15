@@ -1,8 +1,8 @@
 {
     "setting_result": {
         "mrpp": "Astar",
-        "nr": 2,
-        "map_id": 100,
+        "nr": 5,
+        "map_id": 5,
         "do_plot": false,
         "do_save": false,
         "plot_dyno": false,

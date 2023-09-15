@@ -14,6 +14,7 @@ class JTopNode(object):
         self.p_hasho = None
         self.node = []
         self.p_node = []
+        self.m_node = []
         self.m_hasho = []
         self.p_cost = 0
         self.f_cost = np.inf
@@ -103,6 +104,7 @@ class AstarMultiOD:
         top_nodej.f_cost = sum(g_costs)
         top_nodej.node = self.start_nodes
         top_nodej.p_node = self.start_nodes
+        top_nodej.m_node = self.start_nodes
         top_nodej.hasho = hash(tuple(top_nodej.node))
         top_nodej.p_hasho = top_nodej.hasho
         top_nodej.m_hasho = top_nodej.hasho
@@ -197,9 +199,12 @@ class AstarMultiOD:
         r_neigh_nodes = [n.node for n in self.model.neighbors[r_node]]
         r_neigh_nodes.append(r_node)
 
+        if r==2 and c_nodes[0]==3 and c_p_nodes[0]==6:
+            pass
+
         # filter
-        c_flag = True # todo
         for neighbor_node in r_neigh_nodes:
+            c_flag = True
             for pr in self.robots_v[0:r]:
                 if neighbor_node == c_nodes[pr]:
                     c_flag = False
@@ -208,7 +213,7 @@ class AstarMultiOD:
                     if neighbor_node == c_p_nodes[pr] or neighbor_node == c_nodes[pr]:
                         c_flag = False
                         break
-            
+
             if not c_flag:
                 continue
 
@@ -248,7 +253,8 @@ class AstarMultiOD:
             new_nodej.hasho = neigh_hash
             new_nodej.p_hasho = self.top_nodej.m_hasho
             new_nodej.m_hasho = self.top_nodej.m_hasho
-            new_nodej.p_node = self.top_nodej.node
+            new_nodej.p_node = self.top_nodej.m_node
+            new_nodej.m_node = self.top_nodej.m_node
             new_nodej.p_cost = self.top_nodej.p_cost + (1 - n_reached + c_exit)*self.rc_coeff
             new_nodej.f_cost = f_cost + new_nodej.p_cost
             new_nodej.reached_i = reached_i[:]
@@ -257,6 +263,7 @@ class AstarMultiOD:
 
             if new_nodej.last_r == self.model.robot_count:
                 new_nodej.m_hasho = neigh_hash
+                new_nodej.m_node = f_nodes
                 # [is_collide, robots_st] = self.check_coll(new_nodej) // todo
                 # if (is_collide):
                 #     continue
@@ -267,25 +274,26 @@ class AstarMultiOD:
 
     def update_open(self, new_nodej):
 
-        try:
-            ind = self.all_hashs.index(new_nodej.hasho)
-        except:
-            ind = -1
+        add_flag = True
+        if new_nodej.last_r == self.model.robot_count:
+            try:
+                ind = self.all_hashs.index(new_nodej.hasho)
+                add_flag = False
+            except:
+                ind = -1
 
-        add_flag = False
-        if ind > -1:
-            if new_nodej.f_cost < self.all[ind].f_cost:
-                self.all[ind] = new_nodej
-                # self.all[ind].f_cost = new_nodej.f_cost
-                # self.all[ind].p_hasho = new_nodej.p_hasho
-                # self.all[ind].p_node = new_nodej.p_node
-                self.n_reopened += 1
-                add_flag = True
-        else:
-            self.n_unique += 1
-            self.all.append(new_nodej)
-            self.all_hashs.append(new_nodej.hasho)
-            add_flag = True
+            if ind > -1:
+                if new_nodej.f_cost < self.all[ind].f_cost:
+                    self.all[ind] = new_nodej
+                    # self.all[ind].f_cost = new_nodej.f_cost
+                    # self.all[ind].p_hasho = new_nodej.p_hasho
+                    # self.all[ind].p_node = new_nodej.p_node
+                    self.n_reopened += 1
+                    add_flag = True
+            else:
+                self.n_unique += 1
+                self.all.append(new_nodej)
+                self.all_hashs.append(new_nodej.hasho)
 
         if add_flag:
             self.counter += 1

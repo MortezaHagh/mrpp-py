@@ -1,0 +1,7 @@
+method,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open
+AstarMulti,27,92,5.2836,49172,49002,0,25044,26007,963,25849
+PEAStar,27,92,0.286,22236,22156,160,120,190,70,120
+EPEAStar,27,92,0.4635,41562,41425,260,173,302,129,173
+EPEAStarAbst,27,92,0.2235,239,239,0,153,258,105,153
+AstarMultiOD,27,92,0.0269,2290,2290,0,416,2127,0,1574
+MStar,27,92,0.0073,226,225,0,225,237,12,196

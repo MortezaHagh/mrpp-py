@@ -241,8 +241,8 @@ class Mstar:
             reached_i = list(reached1.intersection(reached2))
             n_reached = len(reached_i)
 
+            c_exit = 0
             if self.after_reached:
-                c_exit = 0
                 reached_c = self.top_nodej.reached_c[:]
                 for r in self.top_nodej.reached_i:
                     if not r in reached_i:
@@ -252,7 +252,6 @@ class Mstar:
                 for r in reached_i:
                     reached_c[r] += 1
             else:
-                c_exit = 0
                 reached_c = []
 
             # new nodej

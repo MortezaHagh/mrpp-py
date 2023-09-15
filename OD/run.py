@@ -16,8 +16,8 @@ from common.create_multi_model import CreateMultiModel
 # adj_type: 4adj or 8adj
 # expand_method: random or heading
 # dist_type: manhattan or euclidean
-nr = 4
-map_id = 5
+nr = 3
+map_id = 100
 do_plot = True  # True False
 setting_result = {"mrpp": "AstarMultiOD", "nr": nr, "map_id": map_id, "do_plot": do_plot, "do_save": False, "plot_dyno": False, "plot_anim": False, "auto": False}
 setting_result["save_path"] = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Data"
@@ -39,7 +39,6 @@ mrpp_obj = AstarMultiOD(model, setting_method)
 # Evaluate
 print("evaluation")
 eval = Evaluate(mrpp_obj, setting_result, setting_method)
-eval.is_col = collision_check(eval.paths)
 
 # results - save and plot
 save_plot_result(model, eval, setting_result, setting_method)

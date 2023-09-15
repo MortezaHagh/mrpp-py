@@ -8,7 +8,6 @@ sys.path.append(os.path.join(script_directory, '..'))
 from AstarMulti.astar_multi_closed import AstarMulti
 from common.evaluate import Evaluate
 from common.results import save_plot_result
-from common.collision_check import collision_check
 from common.create_multi_model import CreateMultiModel
 
 
@@ -39,7 +38,6 @@ mrpp_obj = AstarMulti(model, setting_method)
 # Evaluate
 print("evaluation")
 eval = Evaluate(mrpp_obj, setting_result, setting_method)
-eval.is_col = collision_check(eval.paths)
 
 # results - save and plot
 save_plot_result(model, eval, setting_result, setting_method)

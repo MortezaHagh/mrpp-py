@@ -2,6 +2,7 @@ import os
 import csv
 import numpy as np
 from common.angle_diff import angle_diff
+from common.collision_check import collision_check
 
 
 class Sol(object):
@@ -73,6 +74,11 @@ class Evaluate:
         self.total_turns = round(self.total_turns, 2)
         self.total_length = round(self.total_length, 2)
         self.total_smoothness = round(self.total_smoothness, 2)
+
+        # collision check
+        self.is_col = collision_check(paths)
+        if self.is_col:
+            self.max_steps = 666666
 
         # statistics
         self.n_closed = mrpp_obj.n_closed

@@ -190,6 +190,11 @@ class AstarMultiOD:
 
         # r: current robot
         r = self.top_nodej.last_r
+        flag_intermediate = True
+
+        if r == self.model.robot_count - 1:
+            flag_intermediate = False
+
         if r == self.model.robot_count:
             r = 0
 
@@ -199,7 +204,7 @@ class AstarMultiOD:
         r_neigh_nodes = [n.node for n in self.model.neighbors[r_node]]
         r_neigh_nodes.append(r_node)
 
-        if r==2 and c_nodes[0]==3 and c_p_nodes[0]==6:
+        if c_nodes[0] == 583:
             pass
 
         # filter
@@ -219,13 +224,14 @@ class AstarMultiOD:
 
             f_nodes = c_nodes[:]
             f_nodes[r] = neighbor_node
-            f_cost = (self.top_nodej.f_cost - self.top_nodej.p_cost) + \
-                (self.as_list[r].get_g_cost(neighbor_node) - self.as_list[r].get_g_cost(r_node))
             neigh_hash = hash(tuple(f_nodes))
 
             # check closed
-            if neigh_hash in self.closed_hashs:
+            if (not flag_intermediate) and neigh_hash in self.closed_hashs:
                 continue
+
+            f_cost = (self.top_nodej.f_cost - self.top_nodej.p_cost) + \
+                (self.as_list[r].get_g_cost(neighbor_node) - self.as_list[r].get_g_cost(r_node))
 
             # check number of reached robots
             reached1 = f_nodes[r] == self.goal_nodes[r]
@@ -241,7 +247,7 @@ class AstarMultiOD:
                         reached_i.append(r)
                         reached_i = list(set(reached_i))
                     else:
-                        c_exit += reached_c[r]
+                        c_exit = reached_c[r]
                         reached_c[r] = 0
                         if r in reached_i:
                             reached_i.remove(r)

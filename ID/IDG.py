@@ -7,6 +7,17 @@ from ID.astar_multi_ID import AstarMultiID
 from common.evaluate_collision import EvaluateCollisions
 
 
+class Steps:
+    def __init__(self, r_groups, free_group_ids, counter, ID_groups):
+        self.step = counter
+        self.r_groups = [r_groups[i] for i in free_group_ids]
+        self.n_closed = []
+        self.n_final_open = []
+        for jjj in free_group_ids:
+            self.n_closed.append(ID_groups[jjj].n_closed)
+            self.n_final_open.append(ID_groups[jjj].n_final_open)
+
+
 class IDGroups:
     def __init__(self, model, setting_mrpp):
 
@@ -38,7 +49,7 @@ class IDGroups:
 
         counter = 0
         feasible = False
-        all_iteration = []
+        all_steps = []
         paths = [None for i in self.robots_v]
         r_groups = [[i] for i in self.robots_v]
         prev_r_groups = [[i] for i in self.robots_v]
@@ -46,24 +57,22 @@ class IDGroups:
         # ------------------------------------------------------
         while not feasible:
 
+            #
+            self.n_closed = 0
+            self.n_final_open = 0
+
             # Groups
             ID_groups = []
             as_groups = [[self.as_list[i] for i in g] for g in r_groups]
             for i, cg in enumerate(r_groups):
                 ID_groups.append(AstarMultiID(model, setting_mrpp, as_groups[i], cg, self.plotter))
 
-                #
+                # update paths
                 for j in range(len(cg)):
                     paths[cg[j]] = ID_groups[-1].sol.paths[j]
 
                 # update statistics
-                self.n_closed += ID_groups[-1].n_closed
-                self.n_final_open += ID_groups[-1].n_final_open
-                self.n_opened += ID_groups[-1].n_opened
-                self.n_reopened += ID_groups[-1].n_reopened
-                self.n_expanded_1 += ID_groups[-1].n_expanded_1
-                self.n_expanded_2 += ID_groups[-1].n_expanded_2
-                self.n_unique += ID_groups[-1].n_unique
+                self.update_statistics(ID_groups[-1])
 
             # Evaluate Collisions
             feasible = True
@@ -92,26 +101,14 @@ class IDGroups:
                 collison_group_ids = list(set(collison_group_ids))
                 free_group_ids = list(set(list(range(len(prev_r_groups)))
                                           ).symmetric_difference(set(collison_group_ids)))
-                all_iteration.append(free_group_ids)
 
-                # update statistics
-                for jjj in collison_group_ids:
-                    self.n_closed -= ID_groups[jjj].n_closed
-                    self.n_final_open -= ID_groups[jjj].n_final_open
+                # new_step
+                new_step = Steps(prev_r_groups, free_group_ids, counter, ID_groups)
+                all_steps.append(new_step)
 
-                print("SID, collisions:", eval.merged_coll_list)
-                if r_groups == [] or r_groups == [[]]:
-                    raise
-
-        # ------------------------------------------------------
-
-            #
+            # update counter - display
             counter += 1
-            print("SID, counter: " + str(counter))
-            print("SID, r_groups:", r_groups)
-            print("SID, collison_group_ids:", collison_group_ids)
-            print("SID, all_iteration:", all_iteration)
-            print("SID, ==================================== ")
+            self.display_info(eval.merged_coll_list, counter, r_groups, collison_group_ids, all_steps)
 
         # --------------------------------------------------
 
@@ -148,3 +145,20 @@ class IDGroups:
         # start process time
         self.end_time = 0
         self.start_time = time.process_time()
+
+    def update_statistics(self, ID_groups):
+        self.n_closed += ID_groups.n_closed
+        self.n_final_open += ID_groups.n_final_open
+        self.n_opened += ID_groups.n_opened
+        self.n_reopened += ID_groups.n_reopened
+        self.n_expanded_1 += ID_groups.n_expanded_1
+        self.n_expanded_2 += ID_groups.n_expanded_2
+        self.n_unique += ID_groups.n_unique
+
+    def display_info(self, merged_coll_list, counter, r_groups, collison_group_ids, all_steps):
+        print("SID, collisions:", merged_coll_list)
+        print("SID, counter: " + str(counter))
+        print("SID, r_groups:", r_groups)
+        print("SID, collison_group_ids:", collison_group_ids)
+        print("SID, all_steps:", all_steps)
+        print("SID, ==================================== ")

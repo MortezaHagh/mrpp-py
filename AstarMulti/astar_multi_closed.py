@@ -34,11 +34,10 @@ class AstarMulti:
 
         # setting
         self.do_plot = False  # True False
+        self.k2 = setting_mrpp["k2"]
         self.rc_coeff = setting_mrpp["rc_coeff"]
         self.op_method = setting_mrpp["op_method"]
         self.after_reached = setting_mrpp["after_reached"]
-        self.k2 = setting_mrpp["k2"]
-
         # model
         self.model = model
         self.robots_v = list(range(self.model.robot_count))

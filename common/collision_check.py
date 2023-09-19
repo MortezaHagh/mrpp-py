@@ -9,6 +9,8 @@ def collision_check(paths):
     inds = np.argsort(pl)
     inds = inds[-1::-1]
 
+    coll_lists = [[] for i in range(robot_count)]
+
     # collision check
     flag = 0
     print("\n---- collision check ----")
@@ -16,23 +18,31 @@ def collision_check(paths):
         for j in range(i+1, robot_count):
             jl = pl[inds[j]]
             il = pl[inds[i]]
+            collision_flag = False
             for k in range(il):
                 if k <= jl-1:
                     if paths[inds[i]].nodes[k] == paths[inds[j]].nodes[k]:
                         flag = 1
+                        collision_flag = True
                         print("collision type 1, robot",
                               inds[i], "and ", inds[j], "in", k)
 
                     if k < il-1 and k < jl-1 and (paths[inds[i]].nodes[k] == paths[inds[j]].nodes[k+1]) and (paths[inds[i]].nodes[k+1] == paths[inds[j]].nodes[k]):
                         flag = 1
+                        collision_flag = True
                         print("collision type 2, robot",
                               inds[i], "and ", inds[j], "in", k)
                 if k >= jl:
                     if paths[inds[i]].nodes[k] == paths[inds[j]].nodes[jl-1]:
                         flag = 1
+                        collision_flag = True
                         print("collision type 3, robot",
                               inds[i], "and ", inds[j], "in", k)
+                
+                if collision_flag:
+                    coll_lists[i].append(j)
+
     if not flag:
         print(" No Collision!")
 
-    return flag
+    return flag, coll_lists

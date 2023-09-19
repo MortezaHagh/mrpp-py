@@ -48,12 +48,12 @@ class AstarMultiID:
         self.as_list = as_list
 
         # initialize
-        print("initializing MRPP in Group ... ")
+        # print("initializing MRPP in Group ... ")
         self.initialize()
 
         # solve_mrpp
-        print("starting MRPP in Group")
-        print(" ---------------------- ")
+        # print("starting MRPP in Group")
+        # print(" ---------------------- ")
         self.solve_mrpp()
 
     # ---------------------------------------------------------------
@@ -140,16 +140,17 @@ class AstarMultiID:
             # expand
             self.expand()
 
-        print(" ---------------------- ")
+        # print(" ---------------------- ")
 
         # final sol and path
         self.sol = SolM()
         if success:
-            print("mrpp in Group: succeeded")
+            # print("mrpp in Group: succeeded")
             self.final_path()
             self.n_final_open = len(self.heap_open)
         else:
-            print("mrpp in Group: failed")
+            # print("mrpp in Group: failed")
+            pass
 
     # ---------------------------------------------------------------
     # ---------------------------------------------------------------

@@ -13,7 +13,9 @@ def collision_check(paths, do_print=False):
 
     # collision check
     flag = 0
-    print("\n---- collision check ----")
+    if do_print:
+        print("\n---- collision check ----")
+
     for i in range(robot_count-1):
         for j in range(i+1, robot_count):
             jl = pl[inds[j]]

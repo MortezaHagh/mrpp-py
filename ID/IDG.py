@@ -36,10 +36,13 @@ class IDGroups:
 
     # ID Groups ================================================
 
+        counter = 0
         feasible = False
         paths = [None for i in self.robots_v]
         r_groups = [[i] for i in self.robots_v]
         while not feasible:
+
+            #
             groups = []
             as_groups = [[self.as_list[i] for i in g] for g in r_groups]
             for i in range(len(r_groups)):
@@ -55,10 +58,9 @@ class IDGroups:
                 r_groups = eval.merged_coll_list
 
             #
-            # all_free_list = self.robot_v[:]
-            # for g in r_groups:
-            #     for r in g:
-            #         all_free_list.remove(r)
+            counter += 1
+            print("SID, counter:  " + str(counter))
+            print("SID, collisions:  ", eval.merged_coll_list)
 
         # --------------------------------------------------
 

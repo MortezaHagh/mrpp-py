@@ -1,2 +1,0 @@
-method,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open
-MStar,39,150,0.0018,38,38,0,38,38,0,0

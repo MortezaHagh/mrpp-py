@@ -1,6 +1,0 @@
-method,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed
-PEAStar,22,22,0.002,56,56,30,30,48,18,27,25
-EPEAStar,24,24,0.0032,82,82,36,36,47,11,10,64
-EPEAStarAbst,22,22,0.0018,28,28,0,28,49,21,28,22
-AstarMultiOD,22,22,0.0017,96,96,0,50,50,0,29,22
-MStar,22,22,0.0005,21,21,0,21,21,0,0,22

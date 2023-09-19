@@ -25,41 +25,53 @@ class IDGroups:
         self.rc_coeff = setting_mrpp["rc_coeff"]
         self.op_method = setting_mrpp["op_method"]
         self.after_reached = setting_mrpp["after_reached"]
+
         # model
         self.model = model
+        self.robot_v = [i for i in range(self.model.robot_count)]
 
         # initialize
         print("initializing MRPP ... ")
         self.initialize()
 
-        # ID Groups --------------------------------------------------
+    # ID Groups ================================================
 
         feasible = False
+        paths = [None for i in self.robots_v]
         r_groups = [[i] for i in self.robots_v]
         while not feasible:
-            paths = []
             groups = []
             as_groups = [[self.as_list[i] for i in g] for g in r_groups]
             for i in range(len(r_groups)):
                 groups.append(AstarMultiID(model, setting_mrpp, as_groups[i], r_groups[i], self.plotter))
-                paths.extend(groups[-1].sol.paths)
+                for j in range(len(r_groups[i])):
+                    paths[r_groups[i][j]] = groups[-1].sol.paths[j]
 
+            #
             feasible = True
             eval = EvaluateCollisions(self.model, paths)
             if (eval.is_col):
                 feasible = False
-                r_groups = eval.merged_coll_set
+                r_groups = eval.merged_coll_list
+
+            #
+            # all_free_list = self.robot_v[:]
+            # for g in r_groups:
+            #     for r in g:
+            #         all_free_list.remove(r)
 
         # --------------------------------------------------
 
         # Sol and path
         self.sol = SolM()
         for g in groups:
-            self.sol.paths.extend(g.sol.paths)
+            self.sol.paths = paths
 
         # end process time
         self.end_time = time.process_time()
         self.sol.proc_time = round(self.end_time - self.start_time, 4)
+
+    # ========================================================
 
     def initialize(self):
 

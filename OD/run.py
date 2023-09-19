@@ -8,7 +8,6 @@ sys.path.append(os.path.join(script_directory, '..'))
 from OD.astar_multi_OD import AstarMultiOD
 from common.evaluate import Evaluate
 from common.results import save_plot_result
-from common.collision_check import collision_check
 from common.create_multi_model import CreateMultiModel
 
 

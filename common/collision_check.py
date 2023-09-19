@@ -50,6 +50,7 @@ def collision_check(paths, do_print=False):
             coll_lists[inds[i]].append(inds[i])
 
     if not flag:
-        print(" No Collision!")
+        if do_print:
+            print(" No Collision!")
 
     return flag, coll_lists

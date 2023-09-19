@@ -40,22 +40,58 @@ class IDGroups:
         feasible = False
         paths = [None for i in self.robots_v]
         r_groups = [[i] for i in self.robots_v]
+        prev_r_groups = r_groups[:]
+
+        # ------------------------------------------------------
         while not feasible:
 
-            #
+            # Groups
             groups = []
             as_groups = [[self.as_list[i] for i in g] for g in r_groups]
             for i in range(len(r_groups)):
                 groups.append(AstarMultiID(model, setting_mrpp, as_groups[i], r_groups[i], self.plotter))
+
+                #
                 for j in range(len(r_groups[i])):
                     paths[r_groups[i][j]] = groups[-1].sol.paths[j]
 
-            #
+                # update statistics
+                self.n_closed += groups[-1].n_closed
+                self.n_final_open += groups[-1].n_final_open
+                self.n_opened += groups[-1].n_opened
+                self.n_reopened += groups[-1].n_reopened
+                self.n_expanded_1 += groups[-1].n_expanded_1
+                self.n_expanded_2 += groups[-1].n_expanded_2
+                self.n_unique += groups[-1].n_unique
+
+            # Evaluate Collisions
             feasible = True
+            collison_group_ids = []
+            all_collided_robots = []
+            prev_r_groups = r_groups[:]
             eval = EvaluateCollisions(self.model, paths)
             if (eval.is_col):
                 feasible = False
                 r_groups = eval.merged_coll_list
+
+                # all_collided_robots
+                for rg in r_groups:
+                    all_collided_robots.extend(rg[:])
+
+                # collison_group_ids
+                for rr in all_collided_robots:
+                    for iii, g in enumerate(prev_r_groups):
+                        if rr in g:
+                            collison_group_ids.append(iii)
+                            break
+                collison_group_ids = list(set(collison_group_ids))
+
+                # update statistics
+                for jjj in collison_group_ids:
+                    self.n_closed -= groups[jjj].n_closed
+                    self.n_final_open -= groups[jjj].n_final_open
+
+        # ------------------------------------------------------
 
             #
             counter += 1

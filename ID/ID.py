@@ -29,9 +29,7 @@ class Groups:
 
         # initialize
         print("initializing MRPP ... ")
-        self.initialize()
-
-        # Initialize Astars
+        self.initialize()# Initialize Astars
         self.as_list = []
         for i in range(self.model.robot_count):
             self.as_list.append(AStar(copy.copy(self.model), i))
@@ -59,5 +57,14 @@ class Groups:
         # start process time
         self.end_time = 0
         self.start_time = time.process_time()
+
+
+
+
+
+        # end process time
+        self.end_time = time.process_time()
+        self.sol.proc_time = round(self.end_time - self.start_time, 4)
+
 
         

@@ -50,21 +50,17 @@ class AstarMultiID:
         self.as_lis = as_lis
 
         # initialize
-        print("initializing MRPP ... ")
+        print("initializing MRPP in Group ... ")
         self.initialize()
 
-        # start process time
-        self.end_time = 0
-        start_time = time.process_time()
-
         # astar_multi
-        print("starting MRPP")
+        print("starting MRPP in Group")
         print(" ---------------------- ")
         self.astar_multi()
 
         # end process time
         self.end_time = time.process_time()
-        self.sol.proc_time = round(self.end_time - start_time, 4)
+        self.sol.proc_time = round(self.end_time - self.start_time, 4)
 
     # ---------------------------------------------------------------
 

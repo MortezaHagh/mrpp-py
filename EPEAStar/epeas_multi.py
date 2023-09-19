@@ -49,10 +49,6 @@ class EPEAstarMulti:
         print("initializing MRPP ... ")
         self.initialize()
 
-        # start process time
-        self.end_time = 0
-        start_time = time.process_time()
-
         # EPEAstar Multi
         print("starting MRPP")
         print(" ---------------------- ")
@@ -60,7 +56,7 @@ class EPEAstarMulti:
 
         # end process time
         self.end_time = time.process_time()
-        self.sol.proc_time = round(self.end_time - start_time, 4)
+        self.sol.proc_time = round(self.end_time - self.start_time, 4)
 
     # ---------------------------------------------------------------
 

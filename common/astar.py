@@ -15,9 +15,7 @@ class AStar:
         # initialize
         self.model = model
         self.model.robot = model.robots[i]
-        self.initialize()
-
-        # # astar
+        self.initialize()# # astar
         # self.astar()
 
     # -------------------------- initialize --------------------------

@@ -65,7 +65,7 @@ class AstarMultiID:
     def initialize(self):
 
         # groups
-        self.gtoups = [[]]
+        self.groups = [[]]
 
         # 
         self.n_reached = 0

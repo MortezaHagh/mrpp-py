@@ -164,6 +164,7 @@ class AstarMulti:
             print("mrpp: succeeded")
             self.final_path()
             self.n_final_open = len(self.heap_open)
+            self.n_closed = len(self.closed_hashs)
         else:
             print("mrpp: failed")
 

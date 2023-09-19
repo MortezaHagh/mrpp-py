@@ -35,7 +35,7 @@ class Mstar:
 
         # setting
         self.do_plot = False  # True False
-        self.rc_coeff = 1.0
+        self.rc_coeff = setting_mrpp["rc_coeff"]
         self.op_method = method  # fc, fr, fpc, fhc, fpr, fhr
 
         # model

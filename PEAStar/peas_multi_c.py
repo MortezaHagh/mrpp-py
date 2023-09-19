@@ -21,7 +21,7 @@ class JTopNode(object):
 
 
 class PEAstarMulti:
-    def __init__(self, model, setting_mstar):
+    def __init__(self, model, setting_mrpp):
 
         # statistics
         self.n_closed = 0
@@ -35,10 +35,10 @@ class PEAstarMulti:
 
         # setting
         self.do_plot = False  # True False
-        self.rc_coeff = 1.0
-        self.op_method = setting_mstar["op_method"]
-        self.after_reached = setting_mstar["after_reached"]
-        self.k2 = setting_mstar["k2"]
+        self.rc_coeff = setting_mrpp["rc_coeff"]
+        self.op_method = setting_mrpp["op_method"]
+        self.after_reached = setting_mrpp["after_reached"]
+        self.k2 = setting_mrpp["k2"]
 
         # model
         self.model = model

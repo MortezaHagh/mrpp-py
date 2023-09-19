@@ -22,7 +22,7 @@ class JTopNode(object):
 
 
 class Mstar:
-    def __init__(self, model, setting_mstar):
+    def __init__(self, model, setting_mrpp):
 
         # statistics
         self.n_closed = 0
@@ -35,13 +35,13 @@ class Mstar:
 
         # setting *************************************************************************
         self.do_plot = False  # True False
-        self.rc_coeff = 1.0
-        self.op_method = setting_mstar["op_method"]
-        self.increase_cost = setting_mstar["increase_cost"]
-        self.after_reached = setting_mstar["after_reached"]
-        self.k2 = setting_mstar["k2"]
-        self.do_caop = setting_mstar["do_caop"]
-        self.do_cag = setting_mstar["do_cag"]
+        self.rc_coeff = setting_mrpp["rc_coeff"]
+        self.op_method = setting_mrpp["op_method"]
+        self.increase_cost = setting_mrpp["increase_cost"]
+        self.after_reached = setting_mrpp["after_reached"]
+        self.k2 = setting_mrpp["k2"]
+        self.do_caop = setting_mrpp["do_caop"]
+        self.do_cag = setting_mrpp["do_cag"]
         # **********************************************************************************
 
         # model

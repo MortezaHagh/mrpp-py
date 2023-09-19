@@ -19,6 +19,7 @@
         "op_method": "fhr",
         "increase_cost": false,
         "after_reached": true,
-        "k2": -1
+        "k2": -1,
+        "rc_coeff": 1.0
     }
 }

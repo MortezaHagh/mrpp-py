@@ -28,7 +28,7 @@ path_AstarMultiOD = "/home/piotr/dev/MRPP/MRPP-Py/OD/run_auto.py"
 path_MStar = "/home/piotr/dev/MRPP/MRPP-Py/MStar/run_auto.py"
 
 # 
-# os.system("python3 " + path_AStarMulti)
+os.system("python3 " + path_AStarMulti)
 os.system("python3 " + path_PEAStar)
 os.system("python3 " + path_EPEAStar)
 os.system("python3 " + path_EPEAStar + " " + "abst")

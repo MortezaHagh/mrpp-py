@@ -1,10 +1,6 @@
-import time
-import copy
 import itertools
 import numpy as np
-from common.astar import AStar
 from common.support import SolM
-from common.plottingM import Plotter
 from heapq import heappush, heappop
 
 
@@ -21,7 +17,7 @@ class JTopNode(object):
 
 
 class AstarMultiID:
-    def __init__(self, model, setting_mrpp, as_lis, r_list, plotter):
+    def __init__(self, model, setting_mrpp, as_list, r_list, plotter):
 
         # statistics
         self.n_closed = 0
@@ -41,13 +37,15 @@ class AstarMultiID:
 
         # model
         self.model = model
-        self.robots_v = r_list
+        self.r_list = r_list
+        self.robot_count = len(r_list)
+        self.robots_v = [i for i in range(self.robot_count)]
 
         # plotter
-        self.plotter = plotter 
+        self.plotter = plotter
 
         # A* list
-        self.as_lis = as_lis
+        self.as_list = as_list
 
         # initialize
         print("initializing MRPP in Group ... ")
@@ -62,7 +60,7 @@ class AstarMultiID:
 
     def initialize(self):
 
-        # 
+        #
         self.n_reached = 0
 
         # run astars
@@ -72,7 +70,7 @@ class AstarMultiID:
             g_costs.append(ast.get_g_cost(ast.model.robot.start_node))
 
         # robots
-        robots = [self.model.robots[i] for i in self.robots_v]
+        robots = [self.model.robots[i] for i in self.r_list]
 
         # starts - goals
         self.goal_nodes = [r.goal_node for r in robots]
@@ -91,7 +89,7 @@ class AstarMultiID:
         top_nodej.hasho = hash(tuple(top_nodej.node))
         top_nodej.p_hasho = top_nodej.hasho
         top_nodej.reached_i = []
-        top_nodej.reached_c = [0 for i in range(self.model.robot_count)]
+        top_nodej.reached_c = [0 for i in range(self.robot_count)]
         self.top_nodej = top_nodej
 
         # heap_open *****************************************************************************
@@ -148,11 +146,11 @@ class AstarMultiID:
         # final sol and path
         self.sol = SolM()
         if success:
-            print("mrpp: succeeded")
+            print("mrpp in Group: succeeded")
             self.final_path()
             self.n_final_open = len(self.heap_open)
         else:
-            print("mrpp: failed")
+            print("mrpp in Group: failed")
 
     # ---------------------------------------------------------------
     # ---------------------------------------------------------------
@@ -186,7 +184,7 @@ class AstarMultiID:
 
         # remove collisions
         for i, neigh in enumerate(neighbors):
-            if len(set(neigh)) == self.model.robot_count:
+            if len(set(neigh)) == self.robot_count:
                 neighborsf.append(neigh)
                 costsf.append(costs[i])
         costsf = [sum(c) for c in costsf]
@@ -229,7 +227,7 @@ class AstarMultiID:
             new_nodej.hasho = neigh_hash
             new_nodej.p_hasho = self.top_nodej.hasho
             new_nodej.p_node = self.top_nodej.node
-            new_nodej.p_cost = self.top_nodej.p_cost + (self.model.robot_count - n_reached + c_exit)*self.rc_coeff
+            new_nodej.p_cost = self.top_nodej.p_cost + (self.robot_count - n_reached + c_exit)*self.rc_coeff
             new_nodej.f_cost = costsf[i] + new_nodej.p_cost
             new_nodej.reached_i = reached_i[:]
             new_nodej.reached_c = reached_c[:]
@@ -254,9 +252,6 @@ class AstarMultiID:
         if ind > -1:
             if new_nodej.f_cost < self.all[ind].f_cost:
                 self.all[ind] = new_nodej
-                # self.all[ind].f_cost = new_nodej.f_cost
-                # self.all[ind].p_hasho = new_nodej.p_hasho
-                # self.all[ind].p_node = new_nodej.p_node
                 self.n_reopened += 1
                 add_flag = True
         else:
@@ -277,10 +272,10 @@ class AstarMultiID:
         # collision type 1 & 2
         nodej = candid_neigh.node
         p_nodej = candid_neigh.p_node
-        p_n = [[p_nodej[i], nodej[i]] for i in range(self.model.robot_count)]  # [p_node node]
+        p_n = [[p_nodej[i], nodej[i]] for i in range(self.robot_count)]  # [p_node node]
         p_n_r = [p_n_i[::-1] for p_n_i in p_n]  # [node p_node]
-        for i in range(self.model.robot_count):
-            for j in range(i+1, self.model.robot_count):
+        for i in range(self.robot_count):
+            for j in range(i+1, self.robot_count):
                 if p_n[i] == p_n_r[j]:    # collision type 2
                     robots.append([i, j])
                     robots_st = robots_st.union(set([i, j]))
@@ -325,7 +320,7 @@ class AstarMultiID:
         pathsj.reverse()
 
         paths = []
-        for i in range(self.model.robot_count):
+        for i in range(self.robot_count):
             paths.append([p[i] for p in pathsj])
 
         self.sol.paths = paths

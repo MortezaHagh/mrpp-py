@@ -4,8 +4,7 @@ import sys
 script_directory = os.path.dirname(os.path.abspath(sys.argv[0]))
 sys.path.append(os.path.join(script_directory, '..'))
 
-# astar_multi_closed - astar_multi
-from ID.astar_multi_ID import AstarMultiID
+from ID.IDG import IDGroups
 from common.evaluate import Evaluate
 from common.results import save_plot_result
 from common.create_multi_model import CreateMultiModel
@@ -17,7 +16,7 @@ from common.create_multi_model import CreateMultiModel
 # dist_type: manhattan or euclidean
 nr = 6
 map_id = 22
-do_plot = False  # True False
+do_plot = True  # True False
 setting_result = {"mrpp": "AstarMultiID", "nr": nr, "map_id": map_id, "do_plot": do_plot, "do_save": False, "plot_dyno": False, "plot_anim": False, "auto": False}
 setting_result["save_path"] = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Data"
 setting = {'adj_type': '4adj', 'dist_type': 'manhattan', 'expand_method': 'random'}
@@ -30,8 +29,8 @@ setting_method = {"op_method": "fr", "increase_cost": False, "after_reached": Tr
 # model
 model = CreateMultiModel(setting, map_id=map_id, nr=nr, has_dynamic_obsts=False, use_rnd=False)
 
-# AstarMultiID
-mrpp_obj = AstarMultiID(model, setting_method)
+# ID
+mrpp_obj = IDGroups(model, setting_method)
 
 # ----------------------------------------------------------
 

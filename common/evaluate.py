@@ -26,6 +26,7 @@ class Evaluate:
         # final paths
         paths = []
         self.is_col = False
+        self.coll_list = []
         self.max_steps = 0
         self.total_steps = 0
         self.total_turns = 0
@@ -76,7 +77,7 @@ class Evaluate:
         self.total_smoothness = round(self.total_smoothness, 2)
 
         # collision check
-        self.is_col, coll_list = collision_check(paths)
+        self.is_col, self.coll_list = collision_check(paths)
         if self.is_col:
             self.max_steps = 666666
 

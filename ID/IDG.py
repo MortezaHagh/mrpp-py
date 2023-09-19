@@ -4,7 +4,8 @@ from common.astar import AStar
 from common.support import SolM
 from common.plottingM import Plotter
 from ID.astar_multi_ID import AstarMultiID
-from common.collision_check import collision_check
+from common.evaluate import Evaluate
+from common.evaluate_collision import EvaluateCollisions
 
 
 class IDGroups:
@@ -36,17 +37,20 @@ class IDGroups:
 
         feasible = False
         while not feasible:
-            groups = []
             paths = []
+            groups = []
             r_groups = [[i] for i in self.robots_v]
             as_groups = [[self.as_list[i] for i in g] for g in r_groups]
             for i in range(len(r_groups)):
                 groups.append(AstarMultiID(model, setting_mrpp, as_groups[i], r_groups[i], self.plotter))
                 paths.extend(groups[-1].sol.paths)
-            
+
             feasible = True
-            if (collision_check(paths)):
+            eval = EvaluateCollisions(self.model, paths)
+            if (eval.is_col):
                 feasible = False
+                print(eval.merged_coll_set)
+                feasible = True
 
         # --------------------------------------------------
 

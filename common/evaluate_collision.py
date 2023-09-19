@@ -40,11 +40,9 @@ class EvaluateCollisions:
 
         # collision check
         self.is_col, self.coll_list = collision_check(paths)
-        print(self.coll_list)
 
         #
         self.merged_coll_set = self.merge_collisions_list(self.coll_list)
-        print(self.merged_coll_set)
 
     # ----------------------------------------------------------------
 

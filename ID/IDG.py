@@ -4,7 +4,6 @@ from common.astar import AStar
 from common.support import SolM
 from common.plottingM import Plotter
 from ID.astar_multi_ID import AstarMultiID
-from common.evaluate import Evaluate
 from common.evaluate_collision import EvaluateCollisions
 
 

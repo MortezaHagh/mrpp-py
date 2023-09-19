@@ -14,24 +14,26 @@ name = "map" + str(setting_result["map_id"]) + "-"
 name = name + "nr" + str(setting_result["nr"]) + "-"
 name = name + setting_method["op_method"] + ".csv"
 
-# 
+#
 filename = os.path.join(setting_result["save_path"], name)
 with open(filename, 'w+', newline='') as file:
-        writer = csv.writer(file)
-        writer.writerow(["method", "max_steps", "total_steps", "proc_time", "n_expanded_1", "n_expanded_2", "n_expanded_3", "n_unique", "n_opened", "n_reopened", "n_final_open", "n_closed"])
+    writer = csv.writer(file)
+    writer.writerow(["method", "max_steps", "total_steps", "proc_time", "n_expanded_1", "n_expanded_2",
+                    "n_expanded_3", "n_unique", "n_opened", "n_reopened", "n_final_open", "n_closed"])
 
-# 
+#
 path_AStarMulti = "/home/piotr/dev/MRPP/MRPP-Py/AstarMulti/run_auto.py"
 path_PEAStar = "/home/piotr/dev/MRPP/MRPP-Py/PEAStar/run_auto.py"
 path_EPEAStar = "/home/piotr/dev/MRPP/MRPP-Py/EPEAStar/run_auto.py"
 path_AstarMultiOD = "/home/piotr/dev/MRPP/MRPP-Py/OD/run_auto.py"
+path_AstarMultiID = "/home/piotr/dev/MRPP/MRPP-Py/ID/run_auto.py"
 path_MStar = "/home/piotr/dev/MRPP/MRPP-Py/MStar/run_auto.py"
 
-# 
+#
 os.system("python3 " + path_AStarMulti)
 os.system("python3 " + path_PEAStar)
 os.system("python3 " + path_EPEAStar)
 os.system("python3 " + path_EPEAStar + " " + "abst")
 os.system("python3 " + path_AstarMultiOD)
+os.system("python3 " + path_AstarMultiID)
 os.system("python3 " + path_MStar)
-

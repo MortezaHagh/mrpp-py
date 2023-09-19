@@ -38,40 +38,41 @@ class IDGroups:
 
         counter = 0
         feasible = False
+        all_iteration = []
         paths = [None for i in self.robots_v]
         r_groups = [[i] for i in self.robots_v]
-        prev_r_groups = r_groups[:]
-        groups = [None for i in self.robots_v]
+        prev_r_groups = [[i] for i in self.robots_v]
 
         # ------------------------------------------------------
         while not feasible:
 
             # Groups
-            groups = []
+            ID_groups = []
             as_groups = [[self.as_list[i] for i in g] for g in r_groups]
             for i, cg in enumerate(r_groups):
-                groups.append(AstarMultiID(model, setting_mrpp, as_groups[i], cg, self.plotter))
+                ID_groups.append(AstarMultiID(model, setting_mrpp, as_groups[i], cg, self.plotter))
 
                 #
                 for j in range(len(cg)):
-                    paths[cg[j]] = groups[-1].sol.paths[j]
+                    paths[cg[j]] = ID_groups[-1].sol.paths[j]
 
                 # update statistics
-                self.n_closed += groups[-1].n_closed
-                self.n_final_open += groups[-1].n_final_open
-                self.n_opened += groups[-1].n_opened
-                self.n_reopened += groups[-1].n_reopened
-                self.n_expanded_1 += groups[-1].n_expanded_1
-                self.n_expanded_2 += groups[-1].n_expanded_2
-                self.n_unique += groups[-1].n_unique
+                self.n_closed += ID_groups[-1].n_closed
+                self.n_final_open += ID_groups[-1].n_final_open
+                self.n_opened += ID_groups[-1].n_opened
+                self.n_reopened += ID_groups[-1].n_reopened
+                self.n_expanded_1 += ID_groups[-1].n_expanded_1
+                self.n_expanded_2 += ID_groups[-1].n_expanded_2
+                self.n_unique += ID_groups[-1].n_unique
 
             # Evaluate Collisions
             feasible = True
+            free_group_ids = []
             collison_group_ids = []
             all_collided_robots = []
             prev_r_groups = r_groups[:]
             r_groups = []
-            
+
             eval = EvaluateCollisions(self.model, paths)
             if (eval.is_col):
                 feasible = False
@@ -92,11 +93,13 @@ class IDGroups:
                         # if flag1:
                         #     break
                 collison_group_ids = list(set(collison_group_ids))
+                free_group_ids = list(set(list(range(len(prev_r_groups)))
+                                          ).symmetric_difference(set(collison_group_ids)))
 
                 # update statistics
                 for jjj in collison_group_ids:
-                    self.n_closed -= groups[jjj].n_closed
-                    self.n_final_open -= groups[jjj].n_final_open
+                    self.n_closed -= ID_groups[jjj].n_closed
+                    self.n_final_open -= ID_groups[jjj].n_final_open
 
         # ------------------------------------------------------
 
@@ -106,14 +109,14 @@ class IDGroups:
             print("SID, collisions:", eval.merged_coll_list)
             print("SID, r_groups:", r_groups)
             print("SID, collison_group_ids:", collison_group_ids)
+            print("SID, free_group_ids:", free_group_ids)
             print("SID, ==================================== ")
 
         # --------------------------------------------------
 
         # Sol and path
         self.sol = SolM()
-        for g in groups:
-            self.sol.paths = paths
+        self.sol.paths = paths
 
         # end process time
         self.end_time = time.process_time()

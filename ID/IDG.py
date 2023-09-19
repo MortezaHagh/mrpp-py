@@ -49,6 +49,7 @@ class IDGroups:
 
         counter = 0
         feasible = False
+        ID_groups = []
         all_steps = []
         paths = [None for i in self.robots_v]
         r_groups = [[i] for i in self.robots_v]
@@ -119,6 +120,21 @@ class IDGroups:
         # end process time
         self.end_time = time.process_time()
         self.sol.proc_time = round(self.end_time - self.start_time, 4)
+        
+        # postprocess steps
+        new_step = Steps(prev_r_groups, list(range(len(prev_r_groups))), counter, ID_groups)
+        all_steps.append(new_step)
+        steps_v = list(range(len(all_steps))).reverse()
+        for i in steps_v:
+            self.finalize_steps(all_steps, i, i-1)
+
+    def finalize_steps(self, all_steps, i, j):
+        if j<0:
+            return
+        for r in all_steps[i].r_groups:
+            for rr in all_steps[j].r_groups:
+                if r in rr:
+
 
     # ========================================================
 
@@ -160,5 +176,4 @@ class IDGroups:
         print("SID, counter: " + str(counter))
         print("SID, r_groups:", r_groups)
         print("SID, collison_group_ids:", collison_group_ids)
-        print("SID, all_steps:", all_steps)
         print("SID, ==================================== ")

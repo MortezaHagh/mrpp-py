@@ -36,10 +36,10 @@ class IDGroups:
         # ID Groups --------------------------------------------------
 
         feasible = False
+        r_groups = [[i] for i in self.robots_v]
         while not feasible:
             paths = []
             groups = []
-            r_groups = [[i] for i in self.robots_v]
             as_groups = [[self.as_list[i] for i in g] for g in r_groups]
             for i in range(len(r_groups)):
                 groups.append(AstarMultiID(model, setting_mrpp, as_groups[i], r_groups[i], self.plotter))
@@ -49,8 +49,7 @@ class IDGroups:
             eval = EvaluateCollisions(self.model, paths)
             if (eval.is_col):
                 feasible = False
-                print(eval.merged_coll_set)
-                feasible = True
+                r_groups = eval.merged_coll_set
 
         # --------------------------------------------------
 

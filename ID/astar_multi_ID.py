@@ -66,7 +66,6 @@ class AstarMultiID:
         # run astars
         g_costs = []
         for ast in self.as_list:
-            ast.astar()
             g_costs.append(ast.get_g_cost(ast.model.robot.start_node))
 
         # robots

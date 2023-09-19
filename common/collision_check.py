@@ -41,6 +41,8 @@ def collision_check(paths):
                 
                 if collision_flag:
                     coll_lists[i].append(j)
+            if len(coll_lists[i])>0:
+                coll_lists[i].append(i)
 
     if not flag:
         print(" No Collision!")

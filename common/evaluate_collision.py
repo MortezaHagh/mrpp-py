@@ -40,9 +40,11 @@ class EvaluateCollisions:
 
         # collision check
         self.is_col, self.coll_list = collision_check(paths)
+        print(self.coll_list)
 
         #
         self.merged_coll_set = self.merge_collisions_list(self.coll_list)
+        print(self.merged_coll_set)
 
     # ----------------------------------------------------------------
 
@@ -76,7 +78,16 @@ class EvaluateCollisions:
 
         return components
 
-    def merge_collisions_list(self, lists):
+    def merge_collisions_list(self, lists_i):
+        lists = [l for l in lists_i if len(l) > 0]
+
+        if len(lists) < 1:
+            return []
+
+        if len(lists) < 2:
+            result = [list(set(lists[0]))]
+            return result
+
         graph = self.build_graph(lists)
         connected_components = self.find_connected_components(graph)
 

@@ -53,14 +53,10 @@ class AstarMultiID:
         print("initializing MRPP in Group ... ")
         self.initialize()
 
-        # astar_multi
+        # solve_mrpp
         print("starting MRPP in Group")
         print(" ---------------------- ")
-        self.astar_multi()
-
-        # end process time
-        self.end_time = time.process_time()
-        self.sol.proc_time = round(self.end_time - self.start_time, 4)
+        self.solve_mrpp()
 
     # ---------------------------------------------------------------
 
@@ -75,9 +71,12 @@ class AstarMultiID:
             ast.astar()
             g_costs.append(ast.get_g_cost(ast.model.robot.start_node))
 
+        # robots
+        robots = [self.model.robots[i] for i in self.robots_v]
+
         # starts - goals
-        self.goal_nodes = [r.goal_node for r in self.model.robots]
-        self.start_nodes = [r.start_node for r in self.model.robots]
+        self.goal_nodes = [r.goal_node for r in robots]
+        self.start_nodes = [r.start_node for r in robots]
 
         # plot
         if self.do_plot:
@@ -123,7 +122,7 @@ class AstarMultiID:
     # ---------------------------------------------------------------
     # ---------------------------------------------------------------
 
-    def astar_multi(self):
+    def solve_mrpp(self):
         flag = True
         success = False
 

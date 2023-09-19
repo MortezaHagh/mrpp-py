@@ -6,7 +6,7 @@ from common.plottingM import Plotter
 
 class Groups:
     def __init__(self, model, setting_mrpp):
-        
+
         # statistics
         self.n_closed = 0
         self.n_opened = 0
@@ -25,46 +25,41 @@ class Groups:
 
         # model
         self.model = model
-        self.robots_v = list(range(self.model.robot_count))
 
         # initialize
         print("initializing MRPP ... ")
-        self.initialize()# Initialize Astars
-        self.as_list = []
-        for i in range(self.model.robot_count):
-            self.as_list.append(AStar(copy.copy(self.model), i))
+        self.initialize()
 
-        # run astars
-        g_costs = []
-        for ast in self.as_list:
-            ast.astar()
-            g_costs.append(ast.get_g_cost(ast.model.robot.start_node))
-
-        
-        # plot
-        if self.do_plot:
-            plot_dyno = False  # False True
-            self.plotter = Plotter(self.model, plot_dyno)
-
-        
-        # run astars
-        g_costs = []
-        for ast in self.as_list:
-            ast.astar()
-            g_costs.append(ast.get_g_cost(ast.model.robot.start_node))
-
-        
-        # start process time
-        self.end_time = 0
-        self.start_time = time.process_time()
+        # --------------------------------------------------
 
 
 
-
+        # --------------------------------------------------
 
         # end process time
         self.end_time = time.process_time()
         self.sol.proc_time = round(self.end_time - self.start_time, 4)
 
 
-        
+    def initialize(self):
+
+        #
+        self.robots_v = list(range(self.model.robot_count))
+
+        # plot
+        if self.do_plot:
+            plot_dyno = False  # False True
+            self.plotter = Plotter(self.model, plot_dyno)
+
+        # A*s
+        self.as_list = []
+        for i in range(self.model.robot_count):
+            self.as_list.append(AStar(copy.copy(self.model), i))
+
+        # run astars
+        for ast in self.as_list:
+            ast.astar()
+
+        # start process time
+        self.end_time = 0
+        self.start_time = time.process_time()

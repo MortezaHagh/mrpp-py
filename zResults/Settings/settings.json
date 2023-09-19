@@ -1,7 +1,7 @@
 {
     "setting_result": {
         "mrpp": "Astar",
-        "nr": 4,
+        "nr": 1,
         "map_id": 100,
         "do_plot": false,
         "do_save": false,
@@ -16,7 +16,7 @@
         "expand_method": "random"
     },
     "setting_method": {
-        "op_method": "fhr",
+        "op_method": "fr",
         "increase_cost": false,
         "after_reached": true,
         "k2": -1,

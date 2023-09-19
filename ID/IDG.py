@@ -41,6 +41,7 @@ class IDGroups:
         paths = [None for i in self.robots_v]
         r_groups = [[i] for i in self.robots_v]
         prev_r_groups = r_groups[:]
+        groups = [None for i in self.robots_v]
 
         # ------------------------------------------------------
         while not feasible:
@@ -48,12 +49,12 @@ class IDGroups:
             # Groups
             groups = []
             as_groups = [[self.as_list[i] for i in g] for g in r_groups]
-            for i in range(len(r_groups)):
-                groups.append(AstarMultiID(model, setting_mrpp, as_groups[i], r_groups[i], self.plotter))
+            for i, cg in enumerate(r_groups):
+                groups.append(AstarMultiID(model, setting_mrpp, as_groups[i], cg, self.plotter))
 
                 #
-                for j in range(len(r_groups[i])):
-                    paths[r_groups[i][j]] = groups[-1].sol.paths[j]
+                for j in range(len(cg)):
+                    paths[cg[j]] = groups[-1].sol.paths[j]
 
                 # update statistics
                 self.n_closed += groups[-1].n_closed
@@ -69,21 +70,27 @@ class IDGroups:
             collison_group_ids = []
             all_collided_robots = []
             prev_r_groups = r_groups[:]
+            r_groups = []
+            
             eval = EvaluateCollisions(self.model, paths)
             if (eval.is_col):
                 feasible = False
-                r_groups = eval.merged_coll_list
+                temp_r_groups = eval.merged_coll_list
 
-                # all_collided_robots
-                for rg in r_groups:
-                    all_collided_robots.extend(rg[:])
-
-                # collison_group_ids
-                for rr in all_collided_robots:
-                    for iii, g in enumerate(prev_r_groups):
-                        if rr in g:
-                            collison_group_ids.append(iii)
-                            break
+                # r_groups - all_collided_robots
+                for trg in temp_r_groups:
+                    all_collided_robots.extend(trg[:])
+                    flag1 = False
+                    for rr in trg:
+                        for iprg, prg in enumerate(prev_r_groups):
+                            if rr in prg:
+                                collison_group_ids.append(iprg)
+                                if not flag1:
+                                    r_groups.append(list(set(trg).union(set(prg))))
+                                flag1 = True
+                                # break
+                        # if flag1:
+                        #     break
                 collison_group_ids = list(set(collison_group_ids))
 
                 # update statistics
@@ -95,8 +102,11 @@ class IDGroups:
 
             #
             counter += 1
-            print("SID, counter:  " + str(counter))
-            print("SID, collisions:  ", eval.merged_coll_list)
+            print("SID, counter: " + str(counter))
+            print("SID, collisions:", eval.merged_coll_list)
+            print("SID, r_groups:", r_groups)
+            print("SID, collison_group_ids:", collison_group_ids)
+            print("SID, ==================================== ")
 
         # --------------------------------------------------
 

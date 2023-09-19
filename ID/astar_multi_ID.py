@@ -21,7 +21,7 @@ class JTopNode(object):
 
 
 class AstarMultiID:
-    def __init__(self, model, setting_mrpp):
+    def __init__(self, model, setting_mrpp, as_lis, r_list, plotter):
 
         # statistics
         self.n_closed = 0
@@ -41,7 +41,13 @@ class AstarMultiID:
 
         # model
         self.model = model
-        self.robots_v = list(range(self.model.robot_count))
+        self.robots_v = r_list
+
+        # plotter
+        self.plotter = plotter 
+
+        # A* list
+        self.as_lis = as_lis
 
         # initialize
         print("initializing MRPP ... ")
@@ -64,25 +70,8 @@ class AstarMultiID:
 
     def initialize(self):
 
-        # groups
-        self.groups = [[]]
-
         # 
         self.n_reached = 0
-
-        # plot
-        if self.do_plot:
-            plot_dyno = False  # False True
-            self.plotter = Plotter(self.model, plot_dyno)
-
-        # start process time
-        self.end_time = 0
-        self.start_time = time.process_time()
-
-        # Initialize Astars
-        self.as_list = []
-        for i in range(self.model.robot_count):
-            self.as_list.append(AStar(copy.copy(self.model), i))
 
         # run astars
         g_costs = []

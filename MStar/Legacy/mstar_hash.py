@@ -65,10 +65,6 @@ class Mstar:
             plot_dyno = False  # False True
             self.plotter = Plotter(self.model, plot_dyno)
 
-        # start process time
-        self.end_time = 0
-        self.start_time = time.process_time()
-
         # Initialize Astars
         self.as_list = []
         for i in range(self.model.robot_count):
@@ -79,6 +75,10 @@ class Mstar:
         for ast in self.as_list:
             ast.astar()
             g_costs.append(ast.get_g_cost(ast.model.robot.start_node))
+
+        # start process time
+        self.end_time = 0
+        self.start_time = time.process_time()
 
         # starts - goals
         self.goal_nodes = [r.goal_node for r in self.model.robots]

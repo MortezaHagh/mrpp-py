@@ -1,5 +1,5 @@
 
-temp_r_groups = [[3, 10], [8,0,7,11]]
+temp_r_groups = [[3, 10], [8, 0, 7, 11]]
 all_collided_robots = []
 collison_group_ids = []
 r_groups = []
@@ -19,6 +19,5 @@ for trg in temp_r_groups:
         # if flag1:
         #     break
 
-print( " r_groups" , r_groups)
-print( " collison_group_ids" , collison_group_ids)
-
+print(" r_groups", r_groups)
+print(" collison_group_ids", collison_group_ids)

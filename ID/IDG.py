@@ -73,43 +73,44 @@ class IDGroups:
             prev_r_groups = r_groups[:]
             r_groups = []
 
+            #  evl collision
             eval = EvaluateCollisions(self.model, paths)
-            if (eval.is_col):
+            if eval.is_col:
                 feasible = False
                 temp_r_groups = eval.merged_coll_list
 
                 # r_groups - all_collided_robots
                 for trg in temp_r_groups:
+                    r_groups.append(trg)
                     all_collided_robots.extend(trg[:])
-                    flag1 = False
                     for rr in trg:
                         for iprg, prg in enumerate(prev_r_groups):
                             if rr in prg:
                                 collison_group_ids.append(iprg)
-                                if not flag1:
-                                    r_groups.append(list(set(trg).union(set(prg))))
-                                flag1 = True
-                                # break
-                        # if flag1:
-                        #     break
+                                r_groups[-1] = list(set(r_groups[-1]).union(set(prg)))
+                                break
                 collison_group_ids = list(set(collison_group_ids))
                 free_group_ids = list(set(list(range(len(prev_r_groups)))
                                           ).symmetric_difference(set(collison_group_ids)))
+                all_iteration.append(free_group_ids)
 
                 # update statistics
                 for jjj in collison_group_ids:
                     self.n_closed -= ID_groups[jjj].n_closed
                     self.n_final_open -= ID_groups[jjj].n_final_open
 
+                print("SID, collisions:", eval.merged_coll_list)
+                if r_groups == [] or r_groups == [[]]:
+                    raise
+
         # ------------------------------------------------------
 
             #
             counter += 1
             print("SID, counter: " + str(counter))
-            print("SID, collisions:", eval.merged_coll_list)
             print("SID, r_groups:", r_groups)
             print("SID, collison_group_ids:", collison_group_ids)
-            print("SID, free_group_ids:", free_group_ids)
+            print("SID, all_iteration:", all_iteration)
             print("SID, ==================================== ")
 
         # --------------------------------------------------

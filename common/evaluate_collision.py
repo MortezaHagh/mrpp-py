@@ -89,11 +89,20 @@ class EvaluateCollisions:
         graph = self.build_graph(lists)
         connected_components = self.find_connected_components(graph)
 
+        all_connected_components = []
+        for c in connected_components:
+            all_connected_components.extend(list(c))
+
+        non_connected_components = [i for i in range(len(lists)) if i not in all_connected_components]
+
         result = []
         for component in connected_components:
             merged_list = []
             for node in component:
                 merged_list.extend(lists[node])
             result.append(list(set(merged_list)))
+
+        for nc in non_connected_components:
+            result.append(lists[nc])
 
         return result

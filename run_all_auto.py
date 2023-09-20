@@ -30,10 +30,10 @@ path_AstarMultiID = "/home/piotr/dev/MRPP/MRPP-Py/ID/run_auto.py"
 path_MStar = "/home/piotr/dev/MRPP/MRPP-Py/MStar/run_auto.py"
 
 #
-# os.system("python3 " + path_AStarMulti)
-# os.system("python3 " + path_PEAStar)
-# os.system("python3 " + path_EPEAStar)
-# os.system("python3 " + path_EPEAStar + " " + "abst")
-# os.system("python3 " + path_AstarMultiOD)
+os.system("python3 " + path_AStarMulti)
+os.system("python3 " + path_PEAStar)
+os.system("python3 " + path_EPEAStar)
+os.system("python3 " + path_EPEAStar + " " + "abst")
+os.system("python3 " + path_AstarMultiOD)
 os.system("python3 " + path_AstarMultiID)
 os.system("python3 " + path_MStar)

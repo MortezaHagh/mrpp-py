@@ -48,6 +48,7 @@ def collision_check(paths, do_print=False):
         #
         if len(coll_lists[inds[i]]) > 0:
             coll_lists[inds[i]].append(inds[i])
+            coll_lists[inds[i]] = list(set(coll_lists[inds[i]]))
 
     if not flag:
         if do_print:

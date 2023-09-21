@@ -79,7 +79,7 @@ class IDGroups:
             r_groups = []
 
             #  evl collision
-            eval = EvaluateCollisions(self.model, paths)
+            eval = EvaluateCollisions(self.model, paths, first_collision=True)
             if eval.is_col:
                 feasible = False
                 temp_r_groups = eval.merged_coll_list
@@ -100,7 +100,8 @@ class IDGroups:
                             r_groups[-1] = list(set(r_groups[rg_ind]).union(set(prg)))
                             # break # imp todo
                 collison_group_ids = list(set(collison_group_ids))
-                free_group_ids = list(set(list(range(len(prev_r_groups)))).symmetric_difference(set(collison_group_ids)))
+                free_group_ids = list(set(list(range(len(prev_r_groups)))
+                                          ).symmetric_difference(set(collison_group_ids)))
 
                 # new_step
                 new_step = Steps(prev_r_groups, free_group_ids, counter, ID_groups)

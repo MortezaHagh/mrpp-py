@@ -8,7 +8,7 @@ class Sol(object):
 
 
 class EvaluateCollisions:
-    def __init__(self, model, paths_i):
+    def __init__(self, model, paths_i, first_collision=False):
 
         self.model = model
 
@@ -39,7 +39,7 @@ class EvaluateCollisions:
         self.paths = paths
 
         # collision check
-        self.is_col, self.coll_list = collision_check(paths, first_collision=False, do_print=False)
+        self.is_col, self.coll_list = collision_check(paths, first_collision=first_collision, do_print=False)
 
         #
         self.merged_coll_list = self.merge_collisions_list(self.coll_list)

@@ -44,7 +44,7 @@ class AstarMultiID:
 
         # all_paths
         self.all_paths = all_paths
-        self.other_robots_v = [i for i in range(len(all_paths)) if i not in self.robots_v]
+        self.other_robots_v = [i for i in range(len(all_paths)) if i not in r_list]
 
         # plotter
         self.plotter = plotter

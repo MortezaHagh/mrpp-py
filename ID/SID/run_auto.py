@@ -3,9 +3,9 @@ import sys
 import json
 
 script_directory = os.path.dirname(os.path.abspath(sys.argv[0]))
-sys.path.append(os.path.join(script_directory, '..'))
+sys.path.append(os.path.join(script_directory, '../..'))
 
-from ID.SID import IDGroups
+from ID.SID.sid import IDGroups
 from common.evaluate import Evaluate
 from common.results import save_plot_result
 from common.create_multi_model import CreateMultiModel
@@ -19,7 +19,7 @@ with open(setting_path, 'r') as f:
 setting_result = settings["setting_result"]
 setting_model = settings["setting_model"]
 setting_method = settings["setting_method"]
-setting_result["mrpp"] = "AstarMultiID"
+setting_result["mrpp"] = "AstarMultiSID"
 print(" ==========================" + setting_result["mrpp"] + "========================== " )
 
 # ---------------------------------------------------------

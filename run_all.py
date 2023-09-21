@@ -13,7 +13,7 @@ path_AStarMulti = "/home/piotr/dev/MRPP/MRPP-Py/AstarMulti/run.py"
 path_PEAStar = "/home/piotr/dev/MRPP/MRPP-Py/PEAStar/run.py"
 path_EPEAStar = "/home/piotr/dev/MRPP/MRPP-Py/EPEAStar/run.py"
 path_AstarMultiOD = "/home/piotr/dev/MRPP/MRPP-Py/OD/run.py"
-path_AstarMultiID = "/home/piotr/dev/MRPP/MRPP-Py/ID/run.py"
+path_AstarMultiID = "/home/piotr/dev/MRPP/MRPP-Py/ID/SID/run.py"
 path_MStar = "/home/piotr/dev/MRPP/MRPP-Py/MStar/run.py"
 
 #

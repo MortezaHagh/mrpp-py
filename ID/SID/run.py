@@ -2,9 +2,9 @@ import os
 import sys
 
 script_directory = os.path.dirname(os.path.abspath(sys.argv[0]))
-sys.path.append(os.path.join(script_directory, '..'))
+sys.path.append(os.path.join(script_directory, '../..'))
 
-from ID.SID import IDGroups
+from ID.SID.sid import IDGroups
 from common.evaluate import Evaluate
 from common.results import save_plot_result
 from common.create_multi_model import CreateMultiModel
@@ -14,10 +14,10 @@ from common.create_multi_model import CreateMultiModel
 # adj_type: 4adj or 8adj
 # expand_method: random or heading
 # dist_type: manhattan or euclidean
-nr = 9
+nr = 8
 map_id = 2
 do_plot = False  # True False
-setting_result = {"mrpp": "AstarMultiID", "nr": nr, "map_id": map_id, "do_plot": do_plot, "do_save": False, "plot_dyno": False, "plot_anim": False, "auto": False}
+setting_result = {"mrpp": "AstarMultiSID", "nr": nr, "map_id": map_id, "do_plot": do_plot, "do_save": False, "plot_dyno": False, "plot_anim": False, "auto": False}
 setting_result["save_path"] = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Data"
 setting = {'adj_type': '4adj', 'dist_type': 'manhattan', 'expand_method': 'random'}
 setting_method = {"op_method": "fr", "increase_cost": False, "after_reached": True, "k2": -1, "rc_coeff":1.0, "rc_coeff":1.0}  # Basic - optimal - very slow ***

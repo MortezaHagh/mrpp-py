@@ -26,7 +26,7 @@ path_AStarMulti = "/home/piotr/dev/MRPP/MRPP-Py/AstarMulti/run_auto.py"
 path_PEAStar = "/home/piotr/dev/MRPP/MRPP-Py/PEAStar/run_auto.py"
 path_EPEAStar = "/home/piotr/dev/MRPP/MRPP-Py/EPEAStar/run_auto.py"
 path_AstarMultiOD = "/home/piotr/dev/MRPP/MRPP-Py/OD/run_auto.py"
-path_AstarMultiID = "/home/piotr/dev/MRPP/MRPP-Py/ID/run_auto.py"
+path_AstarMultiID = "/home/piotr/dev/MRPP/MRPP-Py/ID/SID/run_auto.py"
 path_MStar = "/home/piotr/dev/MRPP/MRPP-Py/MStar/run_auto.py"
 
 #

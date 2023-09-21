@@ -6,10 +6,10 @@
         "**/*.pyc": true,
         "**/LICENSE": true,
         "**/*gitignore": true,
-        "**/*pycache*":true
+        "**/*pycache*": true
     },
     "[python]": {
         "editor.defaultFormatter": "ms-python.autopep8"
     },
-    "python.formatting.provider": "none"
+    "python.formatting.provider": "autopep8"
 }

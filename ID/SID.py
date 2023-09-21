@@ -98,10 +98,9 @@ class IDGroups:
                         if not set(trg).isdisjoint(set(prg)):
                             collison_group_ids.append(iprg)
                             r_groups[-1] = list(set(r_groups[rg_ind]).union(set(prg)))
-                            break
+                            # break # imp todo
                 collison_group_ids = list(set(collison_group_ids))
-                free_group_ids = list(set(list(range(len(prev_r_groups)))
-                                          ).symmetric_difference(set(collison_group_ids)))
+                free_group_ids = list(set(list(range(len(prev_r_groups)))).symmetric_difference(set(collison_group_ids)))
 
                 # new_step
                 new_step = Steps(prev_r_groups, free_group_ids, counter, ID_groups)

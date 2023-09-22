@@ -7,17 +7,6 @@ from ID.EID.astar_multi_eid import AstarMultiID
 from common.evaluate_collision import EvaluateCollisions
 
 
-class Steps:
-    def __init__(self, r_groups, free_group_ids, counter, ID_groups):
-        self.step = counter
-        self.r_groups = [r_groups[i] for i in free_group_ids]
-        self.n_closed = []
-        self.n_final_open = []
-        for jjj in free_group_ids:
-            self.n_closed.append(ID_groups[jjj].n_closed)
-            self.n_final_open.append(ID_groups[jjj].n_final_open)
-
-
 class IDGroups:
     def __init__(self, model, setting_mrpp):
 
@@ -32,10 +21,7 @@ class IDGroups:
 
         # setting
         self.do_plot = False  # True False
-        self.k2 = setting_mrpp["k2"]
-        self.rc_coeff = setting_mrpp["rc_coeff"]
-        self.op_method = setting_mrpp["op_method"]
-        self.after_reached = setting_mrpp["after_reached"]
+        self.setting_mrpp = setting_mrpp
 
         # model
         self.model = model
@@ -45,24 +31,28 @@ class IDGroups:
         print("initializing MRPP ... ")
         self.initialize()
 
+        # MAIN MRPP ID
+        self.mrpp_id()
+
     # ID Groups ================================================
 
+    def mrpp_id(self):
+
+        # init
         counter = 0
         feasible = False
         ID_groups = []
-        all_steps = []
         paths = [None for i in self.robots_v]
         r_groups = [[i] for i in self.robots_v]
-        prev_r_groups = [[i] for i in self.robots_v]
+        r_all_groups = r_groups[:]
 
         # ------------------------------------------------------
         while not feasible:
 
             # Groups
-            ID_groups = []
             as_groups = [[self.as_list[i] for i in g] for g in r_groups]
             for i, cg in enumerate(r_groups):
-                ID_groups.append(AstarMultiID(model, setting_mrpp, as_groups[i], cg, paths, self.plotter))
+                ID_groups.append(AstarMultiID(self.model, self.setting_mrpp, as_groups[i], cg, paths, self.plotter))
 
                 # update paths
                 for j in range(len(cg)):
@@ -73,43 +63,44 @@ class IDGroups:
 
             # Evaluate Collisions
             feasible = True
-            free_group_ids = []
             collison_group_ids = []
-            prev_r_groups = r_groups[:]
             r_groups = []
 
-            #  evl collision
+            #  eval collision
             eval = EvaluateCollisions(self.model, paths, first_collision=True)
+
+            # update groups
             if eval.is_col:
                 feasible = False
-                temp_r_groups = eval.merged_coll_list
+                r_coll_groups = eval.merged_coll_list
 
-                # r_groups
-                for trg in temp_r_groups:
+                for r_coll_g in r_coll_groups:
                     rg_ind = -1
-                    for irg, rg in enumerate(r_groups):
-                        if not set(trg).isdisjoint(set(rg)):
-                            r_groups[irg] = list(set(trg).union(set(rg)))
-                            rg_ind = irg
+                    for i_rng, r_new_g in enumerate(r_groups):
+                        if not set(r_coll_g).isdisjoint(set(r_new_g)):
+                            r_groups[i_rng] = list(set(r_coll_g).union(set(r_new_g)))
+                            rg_ind = i_rng
                             break
                     if rg_ind == -1:
-                        r_groups.append(trg)
-                    for iprg, prg in enumerate(prev_r_groups):
-                        if not set(trg).isdisjoint(set(prg)):
-                            collison_group_ids.append(iprg)
-                            r_groups[-1] = list(set(r_groups[rg_ind]).union(set(prg)))
+                        r_groups.append(r_coll_g)
+                    for i_rpg, r_all_g in enumerate(r_all_groups):
+                        if not set(r_coll_g).isdisjoint(set(r_all_g)):
+                            collison_group_ids.append(i_rpg)
+                            r_groups[-1] = list(set(r_groups[rg_ind]).union(set(r_all_g)))
                             # break # imp todo
                 collison_group_ids = list(set(collison_group_ids))
-                free_group_ids = list(set(list(range(len(prev_r_groups)))
-                                          ).symmetric_difference(set(collison_group_ids)))
 
-                # new_step
-                new_step = Steps(prev_r_groups, free_group_ids, counter, ID_groups)
-                all_steps.append(new_step)
+                # update r_all_groups & ID_groups
+                collison_group_ids.sort()
+                collison_group_ids.reverse()
+                for rid in collison_group_ids:
+                    r_all_groups.pop(rid)
+                    ID_groups.pop(rid)
+                r_all_groups.extend(r_groups)
 
             # update counter - display
             counter += 1
-            self.display_info(eval.merged_coll_list, counter, r_groups, all_steps)
+            self.display_info(eval.merged_coll_list, counter, r_groups)
 
         # --------------------------------------------------
 
@@ -121,11 +112,10 @@ class IDGroups:
         self.end_time = time.process_time()
         self.sol.proc_time = round(self.end_time - self.start_time, 4)
 
-        # postprocess steps
-        new_step = Steps(prev_r_groups, list(range(len(prev_r_groups))), counter, ID_groups)
-        all_steps.append(new_step)
-        self.finalize_steps(all_steps)
-        print()
+        # postprocess
+        for g in ID_groups:
+            self.n_closed += g.n_closed
+            self.n_final_open += g.n_final_open
 
     # ========================================================
 
@@ -160,22 +150,7 @@ class IDGroups:
         self.n_expanded_2 += ID_groups.n_expanded_2
         self.n_unique += ID_groups.n_unique
 
-    def finalize_steps(self, all_steps):
-        for i1 in range(len(all_steps)-1, 0, -1):
-            for g1 in all_steps[i1].r_groups:
-                for i2 in range(i1-1, -1, -1):
-                    for i3 in range(len(all_steps[i2].r_groups)-1, -1, -1):
-                        if not set(g1).isdisjoint(set(all_steps[i2].r_groups[i3])):
-                            del all_steps[i2].r_groups[i3]
-                            del all_steps[i2].n_closed[i3]
-                            del all_steps[i2].n_final_open[i3]
-
-        for s1 in all_steps:
-            for i1 in range(len(s1.n_closed)):
-                self.n_closed += s1.n_closed[i1]
-                self.n_final_open += s1.n_final_open[i1]
-
-    def display_info(self, merged_coll_list, counter, r_groups, all_steps):
+    def display_info(self, merged_coll_list, counter, r_groups):
         print("EID, collisions:", merged_coll_list)
         print("EID, r_groups:", r_groups)
         print("EID, ==================================== ")

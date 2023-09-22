@@ -90,6 +90,16 @@ class IDGroups:
                             # break # imp todo
                 collison_group_ids = list(set(collison_group_ids))
 
+                # # try to solve conflicts
+                # coll_g_ind_1 = r_all_groups[collison_group_ids[0]]
+                # coll_g_ind_2 = r_all_groups[collison_group_ids[0]]
+                # if ID_groups[coll_g_ind_1].fix(r_coll_groups, 0):
+                #     pass
+                # elif ID_groups[coll_g_ind_2].fix(r_coll_groups, 1):
+                #     pass
+                # else:
+                #     pass
+
                 # update r_all_groups & ID_groups
                 collison_group_ids.sort()
                 collison_group_ids.reverse()

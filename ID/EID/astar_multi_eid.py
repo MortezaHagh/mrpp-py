@@ -18,7 +18,7 @@ class JTopNode(object):
 
 
 class AstarMultiID:
-    def __init__(self, model, setting_mrpp, as_list, r_list, all_paths, plotter):
+    def __init__(self, model, setting_mrpp, as_list, r_list, all_paths, fixed_paths=[], plotter=None):
 
         # statistics
         self.n_closed = 0
@@ -42,8 +42,9 @@ class AstarMultiID:
         self.robot_count = len(r_list)
         self.robots_v = [i for i in range(self.robot_count)]
 
-        # all_paths
+        # all_paths- fixed_paths
         self.all_paths = all_paths
+        self.fixed_paths = fixed_paths
         self.other_robots_v = [i for i in range(len(all_paths)) if i not in r_list]
 
         # plotter
@@ -271,6 +272,8 @@ class AstarMultiID:
             self.counter += 1
             self.add_open(new_nodej, self.counter, k2=self.k2)
 
+    # --------------------------------------------------------------------------------------------------------
+
     def check_coll(self, candid_neigh):
         robots = []
         robots_st = set()
@@ -293,6 +296,8 @@ class AstarMultiID:
             is_collide = True
         return [is_collide, robots_st]
 
+    # --------------------------------------------------------------------------------------------------------
+
     def add_open(self, nodej, counter, k2=1):
         self.n_opened += 1
         n_conflicts = self.cal_pred_collisions(nodej)
@@ -310,7 +315,7 @@ class AstarMultiID:
         elif self.op_method == "fhr":
             heappush(self.heap_open, ((nodej.f_cost, n_conflicts, -nodej.p_cost, np.random.rand()), nodej))
 
-    # ---------------------------------------------------------------
+    # --------------------------------------------------------------------------------------------------------
 
     def final_path(self):
         pathsj = []
@@ -334,27 +339,44 @@ class AstarMultiID:
 
         self.sol.paths = paths
 
+    # --------------------------------------------------------------------------------------------------------
+
     def cal_pred_collisions(self, nodej):
 
-        #
+        new_step = 0
         n_collisions = 0
+        step = nodej.step
         nodes = nodej.node
         p_nodes = nodej.p_node
-        step = nodej.step
-        new_step = 0
 
         for node, p_node in zip(nodes, p_nodes):
             for i in self.other_robots_v:
                 if self.all_paths[i] is None:
                     continue
                 max_step = len(self.all_paths[i])-1
-                new_step = step
-
                 new_step = min(step, max_step)
                 if node == self.all_paths[i][new_step]:    # collision type 2
                     n_collisions += 1
                 elif node == self.all_paths[i][new_step-1]:    # collision type 1
                     if p_node == self.all_paths[i][new_step]:
                         n_collisions += 1
-
         return n_collisions
+
+    def check_coll_with_paths(self, nodej):
+        new_step = 0
+        step = nodej.step
+        nodes = nodej.node
+        p_nodes = nodej.p_node
+        for node, p_node in zip(nodes, p_nodes):
+            for fp in self.fixed_paths:
+                max_step = len(fp)-1
+                new_step = min(step, max_step)
+                if node == fp[new_step]:    # collision type 2
+                    return True
+                elif node == fp[new_step-1]:    # collision type 1
+                    if p_node == fp[new_step]:
+                        return True
+        return False
+
+    def fix(self):
+        pass

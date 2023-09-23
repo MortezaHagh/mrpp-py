@@ -42,6 +42,7 @@ class IDGroups:
         counter = 0
         feasible = False
         ID_groups = []
+        prev_collison_group_ids = []
         paths = [None for i in self.robots_v]
         r_groups = [[i] for i in self.robots_v]
         r_all_groups = r_groups[:]
@@ -49,10 +50,11 @@ class IDGroups:
         # ------------------------------------------------------
         while not feasible:
 
-            # Groups
+            # MRPP for Groups
             as_groups = [[self.as_list[i] for i in g] for g in r_groups]
             for i, cg in enumerate(r_groups):
-                ID_groups.append(AstarMultiID(self.model, self.setting_mrpp, as_groups[i], cg, paths, self.plotter))
+                ID_groups.append(AstarMultiID(model=self.model, setting_mrpp=self.setting_mrpp, as_list=as_groups[i],
+                                              r_list=cg, all_paths=paths, fixed_paths=[], plotter=self.plotter))
 
                 # update paths
                 for j in range(len(cg)):
@@ -63,19 +65,22 @@ class IDGroups:
 
             # Evaluate Collisions
             feasible = True
-            collison_group_ids = []
             r_groups = []
+            collison_group_ids = []
 
-            #  eval collision
+            # eval collision
             eval = EvaluateCollisions(self.model, paths, first_collision=True)
 
-            # update groups
+            # update groups --------------------------------
             if eval.is_col:
                 feasible = False
                 r_coll_groups = eval.merged_coll_list
 
+                # create new r_groups - update r_all_groups
                 for r_coll_g in r_coll_groups:
                     rg_ind = -1
+
+                    # check if there is intersection between r_coll_g and r_groups
                     for i_rng, r_new_g in enumerate(r_groups):
                         if not set(r_coll_g).isdisjoint(set(r_new_g)):
                             r_groups[i_rng] = list(set(r_coll_g).union(set(r_new_g)))
@@ -83,6 +88,8 @@ class IDGroups:
                             break
                     if rg_ind == -1:
                         r_groups.append(r_coll_g)
+
+                    # check intersection between r_coll_g and last r_all_groups
                     for i_rpg, r_all_g in enumerate(r_all_groups):
                         if not set(r_coll_g).isdisjoint(set(r_all_g)):
                             collison_group_ids.append(i_rpg)
@@ -90,7 +97,7 @@ class IDGroups:
                             # break # imp todo
                 collison_group_ids = list(set(collison_group_ids))
 
-                # # try to solve conflicts
+                # try to solve conflicts
                 # coll_g_ind_1 = r_all_groups[collison_group_ids[0]]
                 # coll_g_ind_2 = r_all_groups[collison_group_ids[0]]
                 # if ID_groups[coll_g_ind_1].fix(r_coll_groups, 0):

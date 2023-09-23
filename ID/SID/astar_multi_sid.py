@@ -286,6 +286,8 @@ class AstarMultiID:
             is_collide = True
         return [is_collide, robots_st]
 
+    # --------------------------------------------------------------------------------------------------------
+
     def add_open(self, nodej, counter, k2=1):
         self.n_opened += 1
         if self.op_method == "fc":
@@ -301,7 +303,7 @@ class AstarMultiID:
         elif self.op_method == "fhr":
             heappush(self.heap_open, ((nodej.f_cost, -nodej.p_cost, np.random.rand()), nodej))
 
-    # ---------------------------------------------------------------
+    # --------------------------------------------------------------------------------------------------------
 
     def final_path(self):
         pathsj = []
@@ -324,3 +326,5 @@ class AstarMultiID:
             paths.append([p[i] for p in pathsj])
 
         self.sol.paths = paths
+
+    # --------------------------------------------------------------------------------------------------------

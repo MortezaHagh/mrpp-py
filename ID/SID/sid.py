@@ -49,7 +49,7 @@ class IDGroups:
         # ------------------------------------------------------
         while not feasible:
 
-            # Groups
+            # MRPP for Groups
             as_groups = [[self.as_list[i] for i in g] for g in r_groups]
             for i, cg in enumerate(r_groups):
                 ID_groups.append(AstarMultiID(self.model, self.setting_mrpp, as_groups[i], cg, self.plotter))
@@ -63,19 +63,22 @@ class IDGroups:
 
             # Evaluate Collisions
             feasible = True
-            collison_group_ids = []
             r_groups = []
+            collison_group_ids = []
 
-            #  eval collision
+            # eval collision
             eval = EvaluateCollisions(self.model, paths, first_collision=True)
 
-            # update groups
+            # update groups --------------------------------
             if eval.is_col:
                 feasible = False
                 r_coll_groups = eval.merged_coll_list
 
+                # create new r_groups - update r_all_groups
                 for r_coll_g in r_coll_groups:
                     rg_ind = -1
+
+                    # check if there is intersection between r_coll_g and r_groups
                     for i_rng, r_new_g in enumerate(r_groups):
                         if not set(r_coll_g).isdisjoint(set(r_new_g)):
                             r_groups[i_rng] = list(set(r_coll_g).union(set(r_new_g)))
@@ -83,6 +86,8 @@ class IDGroups:
                             break
                     if rg_ind == -1:
                         r_groups.append(r_coll_g)
+
+                    # check intersection between r_coll_g and last r_all_groups
                     for i_rpg, r_all_g in enumerate(r_all_groups):
                         if not set(r_coll_g).isdisjoint(set(r_all_g)):
                             collison_group_ids.append(i_rpg)

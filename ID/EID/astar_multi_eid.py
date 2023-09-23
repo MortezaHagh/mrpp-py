@@ -242,10 +242,12 @@ class AstarMultiID:
 
             # is_collide = False
             self.n_expanded_1 += 1
-            [is_collide, robots_st] = self.check_coll(new_nodej)
-            if (not is_collide):
-                self.n_expanded_2 += 1
-                self.update_open(new_nodej)
+            is_collide_fixed_paths = self.check_coll_with_fixes_paths(new_nodej)
+            if not is_collide_fixed_paths:
+                [is_collide, robots_st] = self.check_coll(new_nodej)
+                if not is_collide:
+                    self.n_expanded_2 += 1
+                    self.update_open(new_nodej)
 
     # ---------------------------------------------------------------
 
@@ -362,7 +364,7 @@ class AstarMultiID:
                         n_collisions += 1
         return n_collisions
 
-    def check_coll_with_paths(self, nodej):
+    def check_coll_with_fixes_paths(self, nodej):
         new_step = 0
         step = nodej.step
         nodes = nodej.node

@@ -18,7 +18,7 @@ class JTopNode(object):
 
 
 class AstarMultiID:
-    def __init__(self, model, setting_mrpp, as_list, r_list, all_paths, fixed_paths=[], plotter=None):
+    def __init__(self, model, setting_mrpp, as_list, r_list, all_paths, fixed_path_ids=[], plotter=None):
 
         # statistics
         self.n_closed = 0
@@ -44,7 +44,7 @@ class AstarMultiID:
 
         # all_paths- fixed_paths
         self.all_paths = all_paths
-        self.fixed_paths = fixed_paths
+        self.fixed_paths = [all_paths[i] for i in fixed_path_ids]
         self.other_robots_v = [i for i in range(len(all_paths)) if i not in r_list]
 
         # plotter
@@ -379,6 +379,3 @@ class AstarMultiID:
                     if p_node == fp[new_step]:
                         return True
         return False
-
-    def fix(self):
-        pass

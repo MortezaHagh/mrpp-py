@@ -16,14 +16,16 @@ from common.create_multi_model import CreateMultiModel
 # expand_method: random or heading
 # dist_type: manhattan or euclidean
 nr = 3
-map_id = 2
-do_plot = True  # True False
+map_id = 100
+do_plot = False  # True False
 setting_result = {"mrpp": "AstarMultiOD", "nr": nr, "map_id": map_id, "do_plot": do_plot, "do_save": False, "plot_dyno": False, "plot_anim": False, "auto": False}
 setting_result["save_path"] = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Data"
 setting = {'adj_type': '4adj', 'dist_type': 'manhattan', 'expand_method': 'random'}
 setting_method = {"op_method": "fr", "increase_cost": False, "after_reached": True, "k2": -1, "rc_coeff":1.0}  # Basic - optimal - very slow ***
 # setting_method = {"op_method": "fr", "increase_cost": True, "after_reached": False, "k2": -1, "do_caop": False, "do_cag": False, "rc_coeff":1.0} # Basic Fast - suboptimal - very fast
 # fc, fr, fpc, fhc, fpr, fhr
+
+print(" ==========================" + setting_result["mrpp"] + "========================== " )
 
 # ---------------------------------------------------------
 

@@ -1,3 +1,3 @@
-# SID: Independent Detection
+# EID: Enhanced Independent Detection
 
 ## to do

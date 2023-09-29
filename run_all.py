@@ -15,6 +15,7 @@ path_EPEAStar = "/home/piotr/dev/MRPP/MRPP-Py/EPEAStar/run.py"
 path_AstarMultiOD = "/home/piotr/dev/MRPP/MRPP-Py/OD/run.py"
 path_AstarMultiSID = "/home/piotr/dev/MRPP/MRPP-Py/ID/SID/run.py"
 path_AstarMultiEID = "/home/piotr/dev/MRPP/MRPP-Py/ID/EID/run.py"
+path_AstarMultiODID = "/home/piotr/dev/MRPP/MRPP-Py/ODID/run.py"
 path_MStar = "/home/piotr/dev/MRPP/MRPP-Py/MStar/run.py"
 
 #
@@ -25,4 +26,5 @@ os.system("python3 " + path_EPEAStar + " " + "abst")
 os.system("python3 " + path_AstarMultiOD)
 os.system("python3 " + path_AstarMultiSID)
 os.system("python3 " + path_AstarMultiEID)
+os.system("python3 " + path_AstarMultiODID)
 os.system("python3 " + path_MStar)

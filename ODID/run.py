@@ -17,7 +17,7 @@ from common.create_multi_model import CreateMultiModel
 nr = 20
 map_id = 100
 do_plot = True  # True False
-setting_result = {"mrpp": "AstarMultiEID", "nr": nr, "map_id": map_id, "do_plot": do_plot, "do_save": False, "plot_dyno": False, "plot_anim": False, "auto": False}
+setting_result = {"mrpp": "AstarMultiODID", "nr": nr, "map_id": map_id, "do_plot": do_plot, "do_save": False, "plot_dyno": False, "plot_anim": False, "auto": False}
 setting_result["save_path"] = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Data"
 setting = {'adj_type': '4adj', 'dist_type': 'manhattan', 'expand_method': 'random'}
 setting_method = {"op_method": "fhr", "increase_cost": False, "after_reached": True, "k2": -1, "rc_coeff":1.0, "rc_coeff":1.0}  # Basic - optimal - very slow ***

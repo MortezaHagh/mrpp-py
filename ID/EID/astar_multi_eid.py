@@ -163,10 +163,15 @@ class AstarMultiID:
     # ---------------------------------------------------------------
 
     def select_top_node(self):
-        c, top_node = heappop(self.heap_open)
-        self.top_nodej = top_node
-        self.closed_hashs.append(top_node.hasho)
-        self.n_closed += 1
+        try:
+            c, top_node = heappop(self.heap_open)
+            self.top_nodej = top_node
+            self.closed_hashs.append(top_node.hasho)
+            self.n_closed += 1
+        except:
+            print("failed to select_top_node!")
+            self.top_nodej.f_cost = np.inf
+            return False
         return True
 
     # ---------------------------------------------------------------
@@ -369,7 +374,10 @@ class AstarMultiID:
         step = nodej.step
         nodes = nodej.node
         p_nodes = nodej.p_node
+
         for node, p_node in zip(nodes, p_nodes):
+            if node == 463:
+                pass
             for fp in self.fixed_paths:
                 max_step = len(fp)-1
                 new_step = min(step, max_step)

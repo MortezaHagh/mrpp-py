@@ -42,9 +42,11 @@ class IDGroups:
         counter = 0
         feasible = False
         ID_groups = []
+        fixed_path_ids = []
         paths = [None for i in self.robots_v]
         r_groups = [[i] for i in self.robots_v]
         r_all_groups = r_groups[:]
+        conflict_record_list = []
 
         # ------------------------------------------------------
         while not feasible:
@@ -53,7 +55,7 @@ class IDGroups:
             as_groups = [[self.as_list[i] for i in g] for g in r_groups]
             for i, cg in enumerate(r_groups):
                 ID_groups.append(AstarMultiID(model=self.model, setting_mrpp=self.setting_mrpp, as_list=as_groups[i],
-                                              r_list=cg, all_paths=paths, fixed_path_ids=[], plotter=self.plotter))
+                                              r_list=cg, all_paths=paths, fixed_path_ids=fixed_path_ids, plotter=self.plotter))
 
                 # update paths
                 for j in range(len(cg)):
@@ -64,6 +66,8 @@ class IDGroups:
 
             # Evaluate Collisions
             feasible = True
+            r_groups = []
+            fixed_path_ids = []
 
             # eval collision
             eval = EvaluateCollisions(self.model, paths, first_collision=True)
@@ -72,16 +76,31 @@ class IDGroups:
             if eval.is_col:
                 feasible = False
 
-                #
+                # update conflcit
+                conflict_record_list.append(eval.merged_coll_list[0])
+
+                # update_groups
                 collison_group_ids, r_groups = self.update_groups(eval, r_all_groups)
 
+                # try to solve conflicts
+                fix_success, f_paths = self.solve_conflicts(ID_groups, paths, r_all_groups, collison_group_ids, eval)
+
                 # update r_all_groups & ID_groups
-                collison_group_ids.sort()
-                collison_group_ids.reverse()
-                for rid in collison_group_ids:
-                    r_all_groups.pop(rid)
-                    ID_groups.pop(rid)
-                r_all_groups.extend(r_groups)
+                if fix_success:
+                    r_groups = []
+                    paths = f_paths[:]
+                    # continue
+                else:
+                    collison_group_ids.sort()
+                    collison_group_ids.reverse()
+                    for rid in collison_group_ids:
+                        r_all_groups.pop(rid)
+                        ID_groups.pop(rid)
+                    r_all_groups.extend(r_groups)
+
+            print("r_all_groups")
+            print(r_all_groups)
+            print()
 
             # update counter - display
             counter += 1
@@ -161,6 +180,62 @@ class IDGroups:
         self.n_expanded_1 += ID_groups.n_expanded_1
         self.n_expanded_2 += ID_groups.n_expanded_2
         self.n_unique += ID_groups.n_unique
+
+    def solve_conflicts(self, ID_groups, paths, r_all_groups, collison_group_ids, eval):
+        fix_success = True
+        f_paths = paths[:]
+        coll_r_g_1 = r_all_groups[collison_group_ids[0]]
+        coll_r_g_2 = r_all_groups[collison_group_ids[1]]
+
+        # g2 is fixed
+        fixed_path_ids = coll_r_g_2[:]
+        f_as_groups = [self.as_list[i] for i in coll_r_g_1]
+        fix_id_g = AstarMultiID(model=self.model, setting_mrpp=self.setting_mrpp, as_list=f_as_groups,
+                                r_list=coll_r_g_1, all_paths=paths, fixed_path_ids=fixed_path_ids, plotter=self.plotter)
+
+        # update paths
+        for jj in range(len(coll_r_g_1)):
+            f_paths[coll_r_g_1[jj]] = fix_id_g.sol.paths[jj]
+
+        # eval
+        f_eval = EvaluateCollisions(self.model, f_paths, first_collision=False)
+
+        # check cost
+        flag_cost = False
+        if ID_groups[collison_group_ids[0]].top_nodej.f_cost < fix_id_g.top_nodej.f_cost:
+            flag_cost = True
+
+        # check feasibility
+        if (eval.merged_coll_list[0] in f_eval.merged_coll_list) or (flag_cost):
+            # g1 is fixed
+            fix_success = False
+            fixed_path_ids = coll_r_g_1[:]
+            f_as_groups = [self.as_list[i] for i in coll_r_g_2]
+            fix_id_g = AstarMultiID(model=self.model, setting_mrpp=self.setting_mrpp, as_list=f_as_groups,
+                                    r_list=coll_r_g_2, all_paths=paths, fixed_path_ids=fixed_path_ids, plotter=self.plotter)
+
+            # update paths
+            for jj in range(len(coll_r_g_2)):
+                f_paths[coll_r_g_2[jj]] = fix_id_g.sol.paths[jj]
+
+            # eval
+            f_eval = EvaluateCollisions(self.model, f_paths, first_collision=False)
+
+            # check cost
+            flag_cost = False
+            if ID_groups[collison_group_ids[1]].top_nodej.f_cost == fix_id_g.top_nodej.f_cost:
+                flag_cost = True
+
+            # check feasibility
+            if (eval.merged_coll_list[0] not in f_eval.merged_coll_list) and (not flag_cost):
+                fix_success = True
+
+        if fix_success:
+            print("EID, solve conflict: suceeded!")
+        else:
+            print("EID, solve conflict: failed!")
+
+        return fix_success, f_paths
 
     def display_info(self, merged_coll_list, counter, r_groups):
         print("EID, collisions:", merged_coll_list)

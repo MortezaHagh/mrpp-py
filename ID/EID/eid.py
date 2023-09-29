@@ -75,15 +75,18 @@ class IDGroups:
             # update groups --------------------------------
             if eval.is_col:
                 feasible = False
-
-                # update conflcit
-                conflict_record_list.append(eval.merged_coll_list[0])
+                fix_success = False
 
                 # update_groups
                 collison_group_ids, r_groups = self.update_groups(eval, r_all_groups)
 
                 # try to solve conflicts
-                fix_success, f_paths = self.solve_conflicts(ID_groups, paths, r_all_groups, collison_group_ids, eval)
+                if set(r_groups[0]) not in conflict_record_list:
+                    # update conflcit
+                    conflict_record_list.append(set(r_groups[0]))
+                    fix_success, f_paths = self.solve_conflicts(ID_groups, paths, r_all_groups, collison_group_ids, eval)
+                else:
+                    conflict_record_list.remove(set(r_groups[0]))
 
                 # update r_all_groups & ID_groups
                 if fix_success:
@@ -98,13 +101,9 @@ class IDGroups:
                         ID_groups.pop(rid)
                     r_all_groups.extend(r_groups)
 
-            print("r_all_groups")
-            print(r_all_groups)
-            print()
-
             # update counter - display
             counter += 1
-            self.display_info(eval.merged_coll_list, counter, r_groups)
+            # self.display_info(eval.merged_coll_list, counter, r_groups)
 
         # --------------------------------------------------
 
@@ -195,7 +194,7 @@ class IDGroups:
 
         # update paths
         for jj in range(len(coll_r_g_1)):
-            f_paths[coll_r_g_1[jj]] = fix_id_g.sol.paths[jj]
+            f_paths[coll_r_g_1[jj]] = fix_id_g.sol.paths[jj][:]
 
         # eval
         f_eval = EvaluateCollisions(self.model, f_paths, first_collision=False)
@@ -206,8 +205,10 @@ class IDGroups:
             flag_cost = True
 
         # check feasibility
-        if (eval.merged_coll_list[0] in f_eval.merged_coll_list) or (flag_cost):
+        f_eval_coll_sets_list = [set(f) for f in f_eval.merged_coll_list]
+        if (set(eval.merged_coll_list[0]) in f_eval_coll_sets_list) or (flag_cost):
             # g1 is fixed
+            f_paths = paths[:]
             fix_success = False
             fixed_path_ids = coll_r_g_1[:]
             f_as_groups = [self.as_list[i] for i in coll_r_g_2]
@@ -216,7 +217,7 @@ class IDGroups:
 
             # update paths
             for jj in range(len(coll_r_g_2)):
-                f_paths[coll_r_g_2[jj]] = fix_id_g.sol.paths[jj]
+                f_paths[coll_r_g_2[jj]] = fix_id_g.sol.paths[jj][:]
 
             # eval
             f_eval = EvaluateCollisions(self.model, f_paths, first_collision=False)
@@ -227,7 +228,7 @@ class IDGroups:
                 flag_cost = True
 
             # check feasibility
-            if (eval.merged_coll_list[0] not in f_eval.merged_coll_list) and (not flag_cost):
+            if (set(eval.merged_coll_list[0]) not in f_eval_coll_sets_list) and (not flag_cost):
                 fix_success = True
 
         if fix_success:

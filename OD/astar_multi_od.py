@@ -1,6 +1,5 @@
 import time
 import copy
-import itertools
 import numpy as np
 from common.astar import AStar
 from common.support import SolM
@@ -49,10 +48,10 @@ class AstarMultiOD:
         print("initializing MRPP ... ")
         self.initialize()
 
-        # astar_multi
+        # solve_mrpp
         print("starting MRPP")
         print(" ---------------------- ")
-        self.astar_multi()
+        self.astar_multi_od()
 
         # end process time
         self.end_time = time.process_time()
@@ -136,7 +135,7 @@ class AstarMultiOD:
     # ---------------------------------------------------------------
     # ---------------------------------------------------------------
 
-    def astar_multi(self):
+    def astar_multi_od(self):
         flag = True
         success = False
 

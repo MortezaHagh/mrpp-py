@@ -46,7 +46,7 @@ class AstarMulti:
         print("initializing MRPP ... ")
         self.initialize()
 
-        # astar_multi
+        # solve_mrpp
         print("starting MRPP")
         print(" ---------------------- ")
         self.astar_multi()

@@ -1,6 +1,5 @@
 import time
 import copy
-import itertools
 import numpy as np
 from common.astar import AStar
 from common.support import SolM

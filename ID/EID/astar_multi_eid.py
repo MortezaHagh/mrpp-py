@@ -245,7 +245,7 @@ class AstarMultiID:
             new_nodej.reached_c = reached_c[:]
             new_nodej.step = self.top_nodej.step + 1
 
-            # is_collide = False
+            # check collision
             self.n_expanded_1 += 1
             is_collide_fixed_paths = self.check_coll_with_fixes_paths(new_nodej)
             if not is_collide_fixed_paths:

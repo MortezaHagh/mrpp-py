@@ -232,7 +232,7 @@ class AstarMultiID:
             new_nodej.reached_i = reached_i[:]
             new_nodej.reached_c = reached_c[:]
 
-            # is_collide = False
+            # check collision
             self.n_expanded_1 += 1
             [is_collide, robots_st] = self.check_coll(new_nodej)
             if (not is_collide):

@@ -1,4 +1,3 @@
-import itertools
 import numpy as np
 from common.support import SolM
 from heapq import heappush, heappop
@@ -10,10 +9,13 @@ class JTopNode(object):
         self.p_hasho = None
         self.node = []
         self.p_node = []
+        self.m_node = []
+        self.m_hasho = []
         self.p_cost = 0
         self.f_cost = np.inf
         self.reached_i = []
         self.reached_c = []
+        self.last_r = 0
         self.step = 0
 
 
@@ -91,10 +93,13 @@ class AstarMultiODID:
         top_nodej.f_cost = sum(g_costs)
         top_nodej.node = self.start_nodes
         top_nodej.p_node = self.start_nodes
+        top_nodej.m_node = self.start_nodes
         top_nodej.hasho = hash(tuple(top_nodej.node))
         top_nodej.p_hasho = top_nodej.hasho
+        top_nodej.m_hasho = top_nodej.hasho
         top_nodej.reached_i = []
         top_nodej.reached_c = [0 for i in range(self.robot_count)]
+        top_nodej.last_r = self.robot_count
         self.top_nodej = top_nodej
 
         # heap_open *****************************************************************************
@@ -166,8 +171,9 @@ class AstarMultiODID:
         try:
             c, top_node = heappop(self.heap_open)
             self.top_nodej = top_node
-            self.closed_hashs.append(top_node.hasho)
-            self.n_closed += 1
+            if top_node.last_r == self.robot_count:  # todo
+                self.closed_hashs.append(top_node.hasho)
+                self.n_closed += 1
         except:
             print("failed to select_top_node!")
             self.top_nodej.f_cost = np.inf
@@ -178,102 +184,122 @@ class AstarMultiODID:
 
     def expand(self):
 
-        # neighbors
-        neighbors = [[neigh.node for neigh in self.model.neighbors[nodej]] for nodej in self.top_nodej.node]
-        costs = [[self.as_list[i].get_g_cost(n.node) for n in self.model.neighbors[nodej]]
-                 for i, nodej in enumerate(self.top_nodej.node)]
+        # r: current robot
+        r = self.top_nodej.last_r
+        flag_intermediate = True
 
-        # add stop moves
-        for i, node in enumerate(self.top_nodej.node):
-            neighbors[i].append(node)
-            costs[i].append(self.as_list[i].get_g_cost(node))
+        if r == self.robot_count - 1:
+            flag_intermediate = False
 
-        # create products
-        neighbors = list(itertools.product(*neighbors))
-        costs = list(itertools.product(*costs))
-        neighborsf = []
-        costsf = []
+        if r == self.robot_count:
+            r = 0
 
-        # remove collisions
-        for i, neigh in enumerate(neighbors):
-            if len(set(neigh)) == self.robot_count:
-                neighborsf.append(neigh)
-                costsf.append(costs[i])
-        costsf = [sum(c) for c in costsf]
+        r_node = self.top_nodej.node[r]
+        c_nodes = self.top_nodej.node
+        c_p_nodes = self.top_nodej.p_node
+        r_neigh_nodes = [n.node for n in self.model.neighbors[r_node]]
+        r_neigh_nodes.append(r_node)
 
-        # # # expand
-        for i in range(len(costsf)):
-            neigh_hash = hash(tuple(neighborsf[i]))
+        if c_nodes[0] == 583:
+            pass
+
+        # filter
+        for neighbor_node in r_neigh_nodes:
+            c_flag = True
+            for pr in self.robots_v[0:r]:
+                if neighbor_node == c_nodes[pr]:
+                    c_flag = False
+                    break
+                if r_node == c_nodes[pr]:
+                    if neighbor_node == c_p_nodes[pr] or neighbor_node == c_nodes[pr]:
+                        c_flag = False
+                        break
+
+            if not c_flag:
+                continue
+
+            f_nodes = c_nodes[:]
+            f_nodes[r] = neighbor_node
+            neigh_hash = hash(tuple(f_nodes))
 
             # check closed
-            if neigh_hash in self.closed_hashs:
+            if (not flag_intermediate) and neigh_hash in self.closed_hashs:
                 continue
 
-            # remove node itself from neighbors
-            if neigh_hash == self.top_nodej.hasho:
-                continue
+            f_cost = (self.top_nodej.f_cost - self.top_nodej.p_cost) + \
+                (self.as_list[r].get_g_cost(neighbor_node) - self.as_list[r].get_g_cost(r_node))
 
             # check number of reached robots
-            reached1 = set([j for j in self.robots_v if neighborsf[i][j] == self.goal_nodes[j]])
-            reached2 = set([j for j in self.robots_v if self.top_nodej.node[j] == self.goal_nodes[j]])
-            reached_i = list(reached1.intersection(reached2))
-            n_reached = len(reached_i)
-
+            reached1 = f_nodes[r] == self.goal_nodes[r]
+            reached2 = self.top_nodej.node[r] == self.goal_nodes[r]
+            n_reached = int(reached1 and reached2)
+            c_exit = 0
+            reached_i = self.top_nodej.reached_i[:]
+            reached_c = self.top_nodej.reached_c[:]
             if self.after_reached:
-                c_exit = 0
-                reached_c = self.top_nodej.reached_c[:]
-                for r in self.top_nodej.reached_i:
-                    if not r in reached_i:
-                        c_exit += reached_c[r]
+                if reached2:
+                    if reached1:
+                        reached_c[r] += 1
+                        reached_i.append(r)
+                        reached_i = list(set(reached_i))
+                    else:
+                        c_exit = reached_c[r]
                         reached_c[r] = 0
-
-                for r in reached_i:
-                    reached_c[r] += 1
-            else:
-                c_exit = 0
-                reached_c = []
+                        if r in reached_i:
+                            reached_i.remove(r)
 
             # new nodej
+            self.n_expanded_1 += 1
             new_nodej = JTopNode()
-            new_nodej.node = list(neighborsf[i])
+            new_nodej.node = list(f_nodes)
             new_nodej.hasho = neigh_hash
-            new_nodej.p_hasho = self.top_nodej.hasho
-            new_nodej.p_node = self.top_nodej.node
-            new_nodej.p_cost = self.top_nodej.p_cost + (self.robot_count - n_reached + c_exit)*self.rc_coeff
-            new_nodej.f_cost = costsf[i] + new_nodej.p_cost
+            new_nodej.p_hasho = self.top_nodej.m_hasho
+            new_nodej.m_hasho = self.top_nodej.m_hasho
+            new_nodej.p_node = self.top_nodej.m_node
+            new_nodej.m_node = self.top_nodej.m_node
+            new_nodej.p_cost = self.top_nodej.p_cost + (1 - n_reached + c_exit)*self.rc_coeff
+            new_nodej.f_cost = f_cost + new_nodej.p_cost
             new_nodej.reached_i = reached_i[:]
             new_nodej.reached_c = reached_c[:]
-            new_nodej.step = self.top_nodej.step + 1
+            new_nodej.step = self.top_nodej.step
+            new_nodej.last_r = r + 1
 
-            # is_collide = False
-            self.n_expanded_1 += 1
+            # check intermediate node -> main node
+            if new_nodej.last_r == self.robot_count:
+                new_nodej.m_hasho = neigh_hash
+                new_nodej.m_node = f_nodes
+                new_nodej.step = new_nodej.step + 1
+
+            # check collision
             is_collide_fixed_paths = self.check_coll_with_fixes_paths(new_nodej)
             if not is_collide_fixed_paths:
-                [is_collide, robots_st] = self.check_coll(new_nodej)
-                if not is_collide:
-                    self.n_expanded_2 += 1
-                    self.update_open(new_nodej)
+                # [is_collide, robots_st] = self.check_coll(new_nodej) // todo
+                # if (is_collide):
+                #     continue
+                self.n_expanded_2 += 1
+                self.update_open(new_nodej)
 
     # ---------------------------------------------------------------
 
     def update_open(self, new_nodej):
 
-        try:
-            ind = self.all_hashs.index(new_nodej.hasho)
-        except:
-            ind = -1
+        add_flag = True
+        if new_nodej.last_r == self.robot_count:
+            try:
+                ind = self.all_hashs.index(new_nodej.hasho)
+                add_flag = False
+            except:
+                ind = -1
 
-        add_flag = False
-        if ind > -1:
-            if new_nodej.f_cost < self.all[ind].f_cost:
-                self.all[ind] = new_nodej
-                self.n_reopened += 1
-                add_flag = True
-        else:
-            self.n_unique += 1
-            self.all.append(new_nodej)
-            self.all_hashs.append(new_nodej.hasho)
-            add_flag = True
+            if ind > -1:
+                if new_nodej.f_cost < self.all[ind].f_cost:
+                    self.all[ind] = new_nodej
+                    self.n_reopened += 1
+                    add_flag = True
+            else:
+                self.n_unique += 1
+                self.all.append(new_nodej)
+                self.all_hashs.append(new_nodej.hasho)
 
         if add_flag:
             self.counter += 1

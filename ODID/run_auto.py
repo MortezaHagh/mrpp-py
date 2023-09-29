@@ -3,7 +3,7 @@ import sys
 import json
 
 script_directory = os.path.dirname(os.path.abspath(sys.argv[0]))
-sys.path.append(os.path.join(script_directory, '../..'))
+sys.path.append(os.path.join(script_directory, '..'))
 
 from ODID.eid import IDGroups
 from common.evaluate import Evaluate

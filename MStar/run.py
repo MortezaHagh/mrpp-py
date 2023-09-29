@@ -26,6 +26,8 @@ setting_method = {"op_method": "fr", "increase_cost": False, "after_reached": Tr
 # setting_method = {"op_method": "fr", "increase_cost": False, "after_reached": True, "k2": -1, "do_caop": True, "do_cag": True, "rc_coeff":1.0} # Dev - suboptimal - fast
 # fc, fr, fpc, fhc, fpr, fhr
 
+print(" ==========================" + setting_result["mrpp"] + "========================== " )
+
 # ---------------------------------------------------------
 
 # model

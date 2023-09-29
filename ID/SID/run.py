@@ -14,7 +14,7 @@ from common.create_multi_model import CreateMultiModel
 # adj_type: 4adj or 8adj
 # expand_method: random or heading
 # dist_type: manhattan or euclidean
-nr = 15
+nr = 10
 map_id = 100
 do_plot = False  # True False
 setting_result = {"mrpp": "AstarMultiSID", "nr": nr, "map_id": map_id, "do_plot": do_plot, "do_save": False, "plot_dyno": False, "plot_anim": False, "auto": False}
@@ -23,6 +23,8 @@ setting = {'adj_type': '4adj', 'dist_type': 'manhattan', 'expand_method': 'rando
 setting_method = {"op_method": "fhr", "increase_cost": False, "after_reached": True, "k2": -1, "rc_coeff":1.0, "rc_coeff":1.0}  # Basic - optimal - very slow ***
 # setting_method = {"op_method": "fr", "increase_cost": True, "after_reached": False, "k2": -1, "do_caop": False, "do_cag": False, "rc_coeff":1.0} # Basic Fast - suboptimal - very fast
 # fc, fr, fpc, fhc, fpr, fhr
+
+print(" ==========================" + setting_result["mrpp"] + "========================== " )
 
 # ---------------------------------------------------------
 

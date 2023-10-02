@@ -85,16 +85,16 @@ class AStar:
                 feas_neighb.dir = neigh.dir
                 feas_neighb.node = neigh.node
                 feas_neighb.p_node = self.top_node.node
-                if self.top_node.node == self.model.robot.goal_node:
-                    dir_cost = 0
-                else:
-                    dir_cost = int(
-                        not (neigh.dir-self.top_node.dir) == 0)*self.dir_coeff
-                feas_neighb.g_cost = self.top_node.g_cost + neigh.cost + dir_cost
-                h_cost = cal_distance(
-                    self.xs, self.ys, neigh.x, neigh.y, self.model.dist_type)
-                feas_neighb.f_cost = feas_neighb.g_cost + h_cost*self.h_coeff  # + dir_cost
+                # if self.top_node.node == self.model.robot.goal_node:
+                #     dir_cost = 0
+                # else:
+                #     dir_cost = int(not (neigh.dir-self.top_node.dir) == 0)*self.dir_coeff
+
+                feas_neighb.g_cost = self.top_node.g_cost + neigh.cost  # + dir_cost
+                h_cost = cal_distance(self.xs, self.ys, neigh.x, neigh.y, self.model.dist_type)
+                feas_neighb.f_cost = feas_neighb.g_cost + h_cost*self.h_coeff
                 feas_neighbors.append(feas_neighb)
+
         return feas_neighbors
 
     # ---------------------------- update_open ----------------------------
@@ -119,7 +119,7 @@ class AStar:
 
     def select_top_node(self):
         inds = [op.ind for op in self.open.list if op.visited == False]
-        if len(inds) < 0:
+        if len(inds) <= 0:
             print(" error: Astar failed to find a path, impossible!")
             raise
 
@@ -127,8 +127,7 @@ class AStar:
         if self.model.expand_method == 'random' or self.top_node.node == self.model.robot.goal_node:
             min_ind = np.argmin(f_costs)
         elif self.model.expand_method == 'heading':
-            dtheta = [
-                abs(angle_diff(self.top_node.dir, self.open.list[ind].dir)) for ind in inds]
+            dtheta = [abs(angle_diff(self.top_node.dir, self.open.list[ind].dir)) for ind in inds]
             costs = [dtheta, f_costs]
             sorted_inds = np.lexsort(costs)
             min_ind = sorted_inds[0]
@@ -141,7 +140,6 @@ class AStar:
     # ------------------------------ optimal_path ---------------------------
 
     def optimal_path(self, start_node):
-        i = 1
         path_nodes = [start_node]
         parent_ind = self.open.nodes.index(start_node)
         parent_node = self.open.list[parent_ind].p_node
@@ -149,7 +147,6 @@ class AStar:
             path_nodes.append(parent_node)
             parent_ind = self.open.nodes.index(parent_node)
             parent_node = self.open.list[parent_ind].p_node
-            i += 1
 
         path_nodes.append(self.model.robot.goal_node)
         return path_nodes

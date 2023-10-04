@@ -3,7 +3,7 @@ import copy
 from common.astar import AStar
 from common.support import SolM
 from common.plottingM import Plotter
-from ID.EID.astar_multi_eid import AstarMultiID
+from ID.EID.asm_eid import AstarMultiID
 from common.evaluate_collision import EvaluateCollisions
 
 

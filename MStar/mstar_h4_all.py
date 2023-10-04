@@ -2,7 +2,7 @@ import time
 import copy
 import itertools
 import numpy as np
-from common.astar_3 import AStar
+from common.astar import AStar
 from common.support import SolM
 from common.plottingM import Plotter
 from heapq import heappush, heappop
@@ -210,7 +210,7 @@ class Mstar:
 
         for i in self.robots_v:
             node = self.top_nodej.node[i]
-            succs, succ_costs, other_succs = self.as_list[i].get_parent_node(node)
+            succs = self.as_list[i].get_parent_node(node)
             successors.append(succs)
 
             if i not in coll_set:

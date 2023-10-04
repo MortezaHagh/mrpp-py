@@ -2,8 +2,8 @@ import time
 import copy
 import itertools
 import numpy as np
-from astar_3 import AStar
-from support import SolM
+from common.astar_3 import AStar
+from common.support import SolM
 from common.plottingM import Plotter
 from heapq import heappush, heappop
 

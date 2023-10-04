@@ -145,7 +145,7 @@ class Evaluate:
         csv_path = os.path.join(setting_result["save_path"], name)
         with open(csv_path, 'a', newline='') as file:
             writer = csv.writer(file)
-            writer.writerow([setting_result["mrpp"], self.max_steps, self.total_steps, self.proc_time,
+            writer.writerow([setting_result["id"], setting_result["mrpp"], self.max_steps, self.total_steps, self.proc_time,
                             self.n_expanded_1, self.n_expanded_2, self.n_expanded_3, self.n_unique, self.n_opened, self.n_reopened, self.n_final_open, self.n_closed])
 
-# method,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_opened,n_reopened,n_final_open, n_closed
+# id, method,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_opened,n_reopened,n_final_open, n_closed

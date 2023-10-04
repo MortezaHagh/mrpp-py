@@ -28,9 +28,11 @@ setting_method = {"op_method": "fhr", "increase_cost": False, "after_reached": T
 # setting_method = {"op_method": "fr", "increase_cost": True, "after_reached": False, "k2": -1, "do_caop": False, "do_cag": False, "rc_coeff":1.0} # Basic Fast - suboptimal - very fast
 # fc, fr, fpc, fhc, fpr, fhr
 
+setting_result["id"] = "2"
 if len(sys.argv)>1:
     epeas_method = sys.argv[0]
     setting_result["mrpp"] = "EPEAStarAbst"
+    setting_result["id"] = "2.1"
 
 print(" ==========================" + setting_result["mrpp"] + "========================== " )
 

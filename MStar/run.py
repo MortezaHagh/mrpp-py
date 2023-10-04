@@ -28,6 +28,7 @@ setting_method = {"op_method": "fr", "increase_cost": False, "after_reached": Tr
 # do_caop: check all optimal paths
 # do_cag: check collision at goal
 
+setting_result["id"] = "3"
 print(" ==========================" + setting_result["mrpp"] + "========================== " )
 
 # ---------------------------------------------------------

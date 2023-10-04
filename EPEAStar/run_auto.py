@@ -24,10 +24,12 @@ setting_result = settings["setting_result"]
 setting_model = settings["setting_model"]
 setting_method = settings["setting_method"]
 setting_result["mrpp"] = "EPEAStar"
+setting_result["id"] = "2"
 
 if len(sys.argv)>1:
     epeas_method = sys.argv[0]
     setting_result["mrpp"] = "EPEAStarAbst"
+    setting_result["id"] = "2.1"
 
 print(" ==========================" + setting_result["mrpp"] + "========================== " )
 

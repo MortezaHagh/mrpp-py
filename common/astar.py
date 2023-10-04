@@ -151,7 +151,7 @@ class AStar:
         self.g_costs[top_node.node] = 0
         return top_node
 
-    # ----------------------------- for mstar -------------------------
+    # ----------------------------- for mrpp -------------------------
 
     def get_g_cost(self, node):
         if not node in self.open.nodes:
@@ -201,7 +201,9 @@ class AStar:
             # select new Top Node
             self.select_top_node()
 
-    def all_paths(self, inode):
+    # ----------------------------- for mstar -------------------------
+
+    def all_paths_from_node(self, inode):
         path_nodes = self.optimal_path(inode)
         path_costs = [self.g_costs[n] for n in path_nodes]
 
@@ -235,3 +237,8 @@ class AStar:
         all_path_costs.insert(0, path_costs)
 
         return all_path_nodes, all_path_costs
+
+    # ----------------------------- for ICTS -------------------------
+
+    def get_all_paths_with_cost(self, cost, prev_paths):
+        pass

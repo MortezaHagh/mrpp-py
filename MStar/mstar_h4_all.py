@@ -2,7 +2,7 @@ import time
 import copy
 import itertools
 import numpy as np
-from common.astar import AStar
+from common.astar_2 import AStar
 from common.support import SolM
 from common.plottingM import Plotter
 from heapq import heappush, heappop

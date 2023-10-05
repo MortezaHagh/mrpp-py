@@ -17,6 +17,9 @@ class AStar:
         self.model = model
         self.model.robot = model.robots[i]
 
+        #
+        self.op_neighbors = {}
+
         # p_nodes - g_costs
         self.p_nodes = [None for i in range(self.model.nodes.count)]
         self.g_costs = [None for i in range(self.model.nodes.count)]
@@ -298,4 +301,46 @@ class AStar:
     # -----------------------------  -------------------------
 
     def get_all_paths_with_cost(self, cost, prev_paths):
-        pass
+
+        #
+        self.ict_step_cost = 1
+        self.ict_max_cost = {}
+        self.ict_neighbors = {}
+        self.ict_neighbors_costs = {}
+
+        self.ict_closed = []
+
+        start_node = self.model.robot.start_node
+
+        # self.model.robot.goal_node
+
+    def get_all_paths_with_cost_subrut(self, start_node, level_cost, current_cost):
+
+        #
+        normal_neghbors = self.model.neighbors[self.top_node.node]
+        for neigh in normal_neghbors:
+            if self.g_costs[neigh.node] == level_cost:
+                self.ict_neighbors[(start_node, level_cost)].append(neigh.node)
+                self.ict_neighbors_costs[(start_node, level_cost)].append(self.g_costs[neigh.node])
+                # current_cost = self.g_costs[neigh.node]
+
+        if (self.get_max_cost(start_node) < level_cost):
+            self.ict_neighbors[(start_node, current_cost)].append(start_node)
+            self.ict_neighbors_costs[(start_node, current_cost)].append(level_cost)
+            self.ict_max_cost[start_node] = level_cost 
+
+        for node in self.ict_neighbors[start_node]:
+            self.get_all_paths_with_cost_subrut(start_node=node, level_cost=level_cost)
+
+        # check goal
+        if (start_node == self.model.robot.goal_node) and ():
+            # paths.append(new_path)
+            return
+
+    def get_max_cost(self, node):
+        #
+        try:
+            current_max_cost = self.ict_max_cost[node]
+        except:
+            self.ict_max_cost[node] = self.g_costs[node]
+        return self.g_costs[node]

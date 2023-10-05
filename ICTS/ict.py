@@ -7,6 +7,7 @@ class ICT:
     def __init__(self, path_costs):
 
         #
+        self.robot_count = len(path_costs)
         self.cost_step = 1
         self.open = []
         self.closed = []
@@ -22,12 +23,11 @@ class ICT:
         self.expand_ict_node(node)
         return node
 
-    def expand_ict_node(self, node):
-        # successors = []
-        for i, c in node:
-            new_successor = node[:]
-            new_successor[i] = c + self.cost_step
-            # successors.append(new_successor)
+    def expand_ict_node(self, ict_node):
+        for i in range(self.robot_count):
+            new_path_costs = ict_node.path_costs[:]
+            new_path_costs[i] += self.cost_step
+            new_successor = ICTNode(new_path_costs)
             if new_successor not in self.closed:
                 self.open.append(new_successor)
 

@@ -114,15 +114,11 @@ class AStar:
                 if neigh.f_cost < self.open.list[ind].f_cost:
                     self.open.list[ind] = neigh
                     self.open.list[ind].ind = ind
-                    self.g_costs[neigh.node] = neigh.g_cost
-                    self.p_nodes[neigh.node] = neigh.p_node
             else:
                 self.open.count += 1
                 self.open.list.append(neigh)
                 self.open.nodes.append(neigh.node)
                 self.open.list[-1].ind = self.open.count-1
-                self.g_costs[neigh.node] = neigh.g_cost
-                self.p_nodes[neigh.node] = neigh.p_node
 
     # ---------------------------- select_top_node ----------------------------
 
@@ -145,6 +141,8 @@ class AStar:
         self.top_node = self.open.list[top_ind]
         self.closed.count += 1
         self.closed.nodes.append(self.top_node.node)
+        self.g_costs[self.top_node.node] = self.top_node.g_cost
+        self.p_nodes[self.top_node.node] = self.top_node.p_node
 
     # ------------------------------ optimal_path ---------------------------
 
@@ -176,7 +174,7 @@ class AStar:
         self.g_costs[top_node.node] = 0
         return top_node
 
-    # ----------------------------- for mstar -------------------------
+    # ----------------------------- for mrpp -------------------------
 
     def get_g_cost(self, node):
         if self.g_costs[node] == None:
@@ -280,9 +278,9 @@ class AStar:
         if node == self.model.robot.goal_node:
             paths.append(new_path)
             return
-        
+
         # limit number of optimal paths
-        if len(paths)>1:
+        if len(paths) > 1:
             # print(len(paths))
             return
 
@@ -294,7 +292,7 @@ class AStar:
         for n in neigh_nodes:
             branch_path = copy.deepcopy(new_path)
             self.get_all_opt_paths_subrut(n, paths, branch_path)
-        
+
         return
 
     # -----------------------------  -------------------------

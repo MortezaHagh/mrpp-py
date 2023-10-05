@@ -200,6 +200,8 @@ class AStar:
     # ----------------------------- for mstar -------------------------
 
     def get_all_paths_from_node(self, inode):
+        ''' only branch at start node
+        '''
         path_nodes = self.optimal_path(inode)
         path_costs = [self.g_costs[n] for n in path_nodes]
 
@@ -233,8 +235,3 @@ class AStar:
         all_path_costs.insert(0, path_costs)
 
         return all_path_nodes, all_path_costs
-
-    # ----------------------------- for ICTS -------------------------
-
-    def get_all_paths_with_cost(self, cost, prev_paths):
-        pass

@@ -15,7 +15,7 @@ class AStar:
         # initialize
         self.model = model
         self.model.robot = model.robots[i]
-        self.initialize()# # astar
+        self.initialize()  # astar
         # self.astar()
 
     # -------------------------- initialize --------------------------
@@ -29,6 +29,7 @@ class AStar:
         top_node = self.create_top_node()
         self.top_node = top_node
         self.open = Open(top_node)
+        self.open.nodes = []
         self.g_costs[top_node.node] = 0
 
         # closed
@@ -171,7 +172,7 @@ class AStar:
                 self.explore(node)
         p_node = self.open.list[ind].p_node
         return p_node
-    
+
     def get_all_parent_nodes(self, node):
         if not node in self.open.nodes:
             self.explore(node)

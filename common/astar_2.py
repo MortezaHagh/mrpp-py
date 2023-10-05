@@ -26,8 +26,11 @@ class AStar:
                 continue
 
             if i == self.model.robot.goal_node:
-                self.p_nodes[i] = self.model.robot.goal_node
+                self.p_nodes[i] = i
                 self.g_costs[i] = 0
+                continue
+
+            if self.g_costs[i] is not None:
                 continue
 
             # run astar for this node as start
@@ -48,6 +51,7 @@ class AStar:
         top_node = self.create_top_node()
         self.top_node = top_node
         self.open = Open(top_node)
+        self.open.nodes = []
 
         # closed
         self.closed = Closed()
@@ -85,6 +89,7 @@ class AStar:
                 feas_neighb.dir = neigh.dir
                 feas_neighb.node = neigh.node
                 feas_neighb.p_node = self.top_node.node
+
                 # if self.top_node.node == self.model.robot.goal_node:
                 #     dir_cost = 0
                 # else:
@@ -101,7 +106,6 @@ class AStar:
 
     def update_open(self, neighbors):
         if neighbors == []:
-            # print("empty neighbors!")
             return
         for neigh in neighbors:
             if neigh.node in self.open.nodes:
@@ -109,11 +113,15 @@ class AStar:
                 if neigh.f_cost < self.open.list[ind].f_cost:
                     self.open.list[ind] = neigh
                     self.open.list[ind].ind = ind
+                    self.g_costs[neigh.node] = neigh.g_cost
+                    self.p_nodes[neigh.node] = neigh.p_node
             else:
                 self.open.count += 1
                 self.open.list.append(neigh)
                 self.open.nodes.append(neigh.node)
                 self.open.list[-1].ind = self.open.count-1
+                self.g_costs[neigh.node] = neigh.g_cost
+                self.p_nodes[neigh.node] = neigh.p_node
 
     # ---------------------------- select_top_node ----------------------------
 
@@ -141,12 +149,10 @@ class AStar:
 
     def optimal_path(self, start_node):
         path_nodes = [start_node]
-        parent_ind = self.open.nodes.index(start_node)
-        parent_node = self.open.list[parent_ind].p_node
+        parent_node = self.p_nodes[start_node]
         while parent_node != self.model.robot.goal_node:
             path_nodes.append(parent_node)
-            parent_ind = self.open.nodes.index(parent_node)
-            parent_node = self.open.list[parent_ind].p_node
+            parent_node = self.p_nodes[parent_node]
 
         path_nodes.append(self.model.robot.goal_node)
         return path_nodes
@@ -183,6 +189,21 @@ class AStar:
             raise
         return self.p_nodes[node]
 
+    def get_all_parent_nodes(self, node):
+        if self.p_nodes[node] == None:
+            print("none gcost")
+            raise
+
+        p_node = self.p_nodes[node]
+        p_cost = self.g_costs[p_node]
+        neighbors = self.model.neighbors[node]
+        neigh_nodes = [n.node for n in neighbors if self.g_costs[n.node] == p_cost]
+        if p_cost == 0:
+            neigh_nodes = []
+        else:
+            neigh_nodes.remove(p_node)
+        return p_node, p_cost, neigh_nodes
+
     def explore(self, node_number):
         while self.top_node.node != node_number:
 
@@ -194,3 +215,50 @@ class AStar:
 
             # select new Top Node
             self.select_top_node()
+
+    # ----------------------------- for mstar -------------------------
+
+    def all_paths_from_node(self, inode):
+        ''' only branch at start node
+        '''
+        path_nodes = self.optimal_path(inode)
+        path_costs = [self.g_costs[n] for n in path_nodes]
+
+        all_path_nodes = []
+        all_path_costs = []
+        inp_node = inode
+        inp_cost = self.g_costs[inode]
+        all_path_nodes_set = set(path_nodes)
+        p_node, p_cost, p_subs_nodes = self.get_all_parent_nodes(inp_node)
+        if len(p_subs_nodes) > 0:
+            all_path_nodes = [[inp_node] for j in range(len(p_subs_nodes))]
+            all_path_costs = [[inp_cost] for j in range(len(p_subs_nodes))]
+            for i, node in enumerate(p_subs_nodes):
+                while node != self.model.robot.goal_node:
+                    all_path_nodes[i].append(node)
+                    all_path_costs[i].append(p_cost)
+                    all_path_nodes_set.add(node)
+                    p_node, p_cost, neigh_nodes = self.get_all_parent_nodes(node)
+                    neigh_nodes.append(p_node)
+                    node = p_node
+                    while len(neigh_nodes) > 0:
+                        p_n = neigh_nodes.pop()
+                        if p_n in all_path_nodes_set:
+                            continue
+                        else:
+                            node = p_n
+                            break
+                all_path_nodes[i].append(self.model.robot.goal_node)
+                all_path_costs[i].append(0)
+        all_path_nodes.insert(0, path_nodes)
+        all_path_costs.insert(0, path_costs)
+
+        return all_path_nodes, all_path_costs
+
+    # ----------------------------- for ICTS -------------------------
+
+    def get_all_opt_paths(self):
+        pass
+
+    def get_all_paths_with_cost(self, cost, prev_paths):
+        pass

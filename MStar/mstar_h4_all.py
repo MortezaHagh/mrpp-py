@@ -2,7 +2,7 @@ import time
 import copy
 import itertools
 import numpy as np
-from common.astar import AStar
+from common.astar_2 import AStar
 from common.support import SolM
 from common.plottingM import Plotter
 from heapq import heappush, heappop
@@ -558,7 +558,7 @@ class Mstar:
                 c_r_neighbors_costs = [self.as_list[c_r].get_g_cost(n) for n in c_r_neighbors_nodes]
                 sort_inds = np.argsort(c_r_neighbors_costs)
 
-                # check other neghbors
+                # check other neghibors
                 for si in sort_inds:
                     min_node = c_r_neighbors_nodes[si]
                     min_cost = c_r_neighbors_costs[si]

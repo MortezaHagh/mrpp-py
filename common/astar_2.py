@@ -1,3 +1,4 @@
+import copy
 import numpy as np
 from common.angle_diff import angle_diff
 from common.cal_distance import cal_distance
@@ -218,7 +219,7 @@ class AStar:
 
     # ----------------------------- for mstar -------------------------
 
-    def all_paths_from_node(self, inode):
+    def get_all_paths_from_node(self, inode):
         ''' only branch at start node
         '''
         path_nodes = self.optimal_path(inode)
@@ -255,10 +256,40 @@ class AStar:
 
         return all_path_nodes, all_path_costs
 
-    # ----------------------------- for ICTS -------------------------
+    # ----------------------------- get all opt paths -------------------------
 
-    def get_all_opt_paths(self):
-        pass
+    def get_all_opt_paths(self, node_i):
+        paths = []
+        self.get_all_opt_paths_subrut(node=node_i, paths=paths)
+
+        # nodes costs
+        costs = []
+        for p in paths:
+            new_cost = [self.g_costs[i] for i in p]
+            costs.append(new_cost)
+
+        return paths, costs
+
+    def get_all_opt_paths_subrut(self, node, paths=[], new_path=[]):
+        ''' branch at each possible node
+        '''
+        new_path.append(node)
+
+        # check goal
+        if node == self.model.robot.goal_node:
+            paths.append(new_path)
+            return
+
+        # neighbors with min cost
+        p_node, p_cost, neigh_nodes = self.get_all_parent_nodes(node)
+        neigh_nodes.append(p_node)
+
+        # branching
+        for n in neigh_nodes:
+            branch_path = copy.deepcopy(new_path)
+            self.get_all_opt_paths_subrut(n, paths, branch_path)
+
+    # -----------------------------  -------------------------
 
     def get_all_paths_with_cost(self, cost, prev_paths):
         pass

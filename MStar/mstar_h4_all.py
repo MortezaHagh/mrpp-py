@@ -439,7 +439,8 @@ class Mstar:
         op_all = []
         cost_all = []
         for i in self.robots_v:
-            all_path_nodes, all_path_costs = self.as_list[i].all_paths_from_node(top_nodej.node[i])
+            # get_all_opt_paths - get_all_paths_from_node
+            all_path_nodes, all_path_costs = self.as_list[i].get_all_opt_paths(top_nodej.node[i])
             op_all.append(all_path_nodes)
             cost_all.append(all_path_costs)
         all_pathj_comb = list(itertools.product(*op_all))

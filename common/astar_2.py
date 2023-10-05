@@ -259,8 +259,9 @@ class AStar:
     # ----------------------------- get all opt paths -------------------------
 
     def get_all_opt_paths(self, node_i):
+        node = node_i
         paths = []
-        self.get_all_opt_paths_subrut(node=node_i, paths=paths)
+        self.get_all_opt_paths_subrut(node=node, paths=paths, new_path=[])
 
         # nodes costs
         costs = []
@@ -279,6 +280,11 @@ class AStar:
         if node == self.model.robot.goal_node:
             paths.append(new_path)
             return
+        
+        # limit number of optimal paths
+        if len(paths)>1:
+            # print(len(paths))
+            return
 
         # neighbors with min cost
         p_node, p_cost, neigh_nodes = self.get_all_parent_nodes(node)
@@ -288,6 +294,8 @@ class AStar:
         for n in neigh_nodes:
             branch_path = copy.deepcopy(new_path)
             self.get_all_opt_paths_subrut(n, paths, branch_path)
+        
+        return
 
     # -----------------------------  -------------------------
 

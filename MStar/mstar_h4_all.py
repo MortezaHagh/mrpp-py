@@ -436,13 +436,11 @@ class Mstar:
             top_nodej = copy.deepcopy(self.eval_col_nodej)
 
         # all optimal paths
-        op_all = []
-        cost_all = []
+        op_all = [None for r_i in self.robots_v]
+        cost_all = [None for r_i in self.robots_v]
         for i in self.robots_v:
             # get_all_opt_paths - get_all_paths_from_node
-            all_path_nodes, all_path_costs = self.as_list[i].get_all_opt_paths(top_nodej.node[i])
-            op_all.append(all_path_nodes)
-            cost_all.append(all_path_costs)
+            op_all[i], cost_all[i] = self.as_list[i].get_all_opt_paths(top_nodej.node[i])
         all_pathj_comb = list(itertools.product(*op_all))
         all_costj_comb = list(itertools.product(*cost_all))
 

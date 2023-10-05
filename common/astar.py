@@ -204,7 +204,7 @@ class AStar:
 
     # ----------------------------- for mstar -------------------------
 
-    def all_paths_from_node(self, inode):
+    def get_all_paths_from_node(self, inode):
         path_nodes = self.optimal_path(inode)
         path_costs = [self.g_costs[n] for n in path_nodes]
 

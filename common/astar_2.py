@@ -314,23 +314,36 @@ class AStar:
 
         # self.model.robot.goal_node
 
-    def get_all_paths_with_cost_subrut(self, start_node, level_cost, current_cost):
+    def get_all_paths_with_cost_subrut(self, start_node, level_cost, current_cost=None, step=1):
+
+        # 
+        c_max_c = self.get_max_cost(start_node)
+        if current_cost is None:
+            current_cost = self.g_costs[start_node]
+        
+        #
+        d_lc = level_cost - current_cost
+        if d_lc>1:
+            self.get_all_paths_with_cost_subrut(start_node, level_cost, current_cost = (current_cost+1), step=1)
+
+        # 
+        if d_lc==1:
+            self.ict_neighbors[(start_node, c_max_c)].append(start_node)
+            self.ict_neighbors_costs[(start_node, c_max_c)].append(level_cost)
+            self.ict_max_cost[start_node] = level_cost
+            self.get_all_paths_with_cost_subrut(start_node, level_cost, current_cost = level_cost, step=1)
 
         #
-        normal_neghbors = self.model.neighbors[self.top_node.node]
+        normal_neghbors = self.model.neighbors[start_node]
         for neigh in normal_neghbors:
-            if self.g_costs[neigh.node] == level_cost:
-                self.ict_neighbors[(start_node, level_cost)].append(neigh.node)
-                self.ict_neighbors_costs[(start_node, level_cost)].append(self.g_costs[neigh.node])
-                # current_cost = self.g_costs[neigh.node]
+            if self.g_costs[neigh.node] == (level_cost-step):
+                self.ict_neighbors[(start_node, current_cost)].append(neigh.node)
+                self.ict_neighbors_costs[(start_node, current_cost)].append(level_cost)
+                self.get_all_paths_with_cost_subrut(neigh.node, level_cost, current_cost = level_cost, step=(step+1))
 
-        if (self.get_max_cost(start_node) < level_cost):
-            self.ict_neighbors[(start_node, current_cost)].append(start_node)
-            self.ict_neighbors_costs[(start_node, current_cost)].append(level_cost)
-            self.ict_max_cost[start_node] = level_cost 
+        for neigh in normal_neghbors:
 
-        for node in self.ict_neighbors[start_node]:
-            self.get_all_paths_with_cost_subrut(start_node=node, level_cost=level_cost)
+            self.get_all_paths_with_cost_subrut(neigh.node, level_cost, current_cost = current_cost)
 
         # check goal
         if (start_node == self.model.robot.goal_node) and ():
@@ -343,4 +356,5 @@ class AStar:
             current_max_cost = self.ict_max_cost[node]
         except:
             self.ict_max_cost[node] = self.g_costs[node]
+            self.ict_neighbors[(node, self.g_costs[node])] = []
         return self.g_costs[node]

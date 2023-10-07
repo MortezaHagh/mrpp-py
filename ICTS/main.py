@@ -62,6 +62,8 @@ class Main:
 
             # current ict node
             current_ict_node = self.ict.get_ict_node()
+            for r in self.robots_v:
+                self.as_list[r].get_all_paths_with_cost(level_cost=current_ict_node[r])
 
             # create paths
             #

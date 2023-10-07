@@ -47,8 +47,6 @@ class AStar:
         self.init_ict()
         # init_level_cost = self.g_costs[self.model.robot.start_node]
         # self.get_all_paths_with_cost(level_cost=init_level_cost)
-        # self.get_all_paths_with_cost(level_cost=init_level_cost+1)
-        # self.get_all_paths_with_cost(level_cost=init_level_cost+2)
 
     # -------------------------- initialize --------------------------
 
@@ -81,7 +79,9 @@ class AStar:
             self.update_open(feas_neighbors)
 
             # select new Top Node
-            self.select_top_node()
+            flag_top_search = self.select_top_node()
+            if not flag_top_search:
+                return
 
         # optimal paths
         self.path_nodes = self.optimal_path(self.start_node)
@@ -136,7 +136,8 @@ class AStar:
         inds = [op.ind for op in self.open.list if op.visited == False]
         if len(inds) <= 0:
             print(" error: Astar failed to find a path, impossible!")
-            raise
+            return False
+            # raise
 
         f_costs = [self.open.list[ind].f_cost for ind in inds]
         if self.model.expand_method == 'random' or self.top_node.node == self.model.robot.goal_node:
@@ -153,7 +154,8 @@ class AStar:
         self.closed.nodes.append(self.top_node.node)
         self.g_costs[self.top_node.node] = self.top_node.g_cost
         self.p_nodes[self.top_node.node] = self.top_node.p_node
-
+        return True
+    
     # ------------------------------ optimal_path ---------------------------
 
     def optimal_path(self, start_node):
@@ -317,6 +319,7 @@ class AStar:
         #
         self.paths = []
         self.costs = []
+        self.branch_count = 0
 
         start_node = self.model.robot.start_node
         start_cost = self.g_costs[start_node]
@@ -324,9 +327,16 @@ class AStar:
         self.get_all_paths_with_cost_subrut((start_node, start_cost), level_cost=level_cost,
                                             step=1, p_cost=start_cost, path=[])
 
-        return
+        return self.paths
 
     def get_all_paths_with_cost_subrut(self, node_cost, level_cost, step=1, p_cost=None, path=[]):
+
+        # 
+        if len(self.paths)>5:
+            return
+        
+        if self.branch_count > 10:
+            return
 
         #
         start_node = node_cost[0]
@@ -352,12 +362,12 @@ class AStar:
         if (step == level_cost+1):
             if (start_node == self.model.robot.goal_node):
                 self.paths.append(path)
-                self.costs.append(p_cost)
-                print("goal ...")
-            else:
-                print("fail ...")
+                # self.costs.append(p_cost)
+                # print("goal ...")
+            # else:
+                # print("fail ...")
             return
-
+        
         # add next stall
         if d_lc == 1 and self.ict_max_cost[start_node] < level_cost:
             #
@@ -376,6 +386,7 @@ class AStar:
             if d_cost > 0:
                 new_p_cost = p_cost + d_cost
             if new_p_cost <= level_cost:
+                self.branch_count += 1
                 self.get_all_paths_with_cost_subrut(nc, level_cost, step=(step+1),
                                                     p_cost=new_p_cost, path=copy.deepcopy(path))
 

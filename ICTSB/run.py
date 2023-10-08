@@ -5,7 +5,7 @@ script_directory = os.path.dirname(os.path.abspath(sys.argv[0]))
 sys.path.append(os.path.join(script_directory, '..'))
 
 # astar_multi_closed - astar_multi
-from ICTS.icts import ICTS
+from ICTSB.icts import ICTS
 from common.evaluate import Evaluate
 from common.results import save_plot_result
 from common.create_multi_model import CreateMultiModel
@@ -15,8 +15,8 @@ from common.create_multi_model import CreateMultiModel
 # adj_type: 4adj or 8adj
 # expand_method: random or heading
 # dist_type: manhattan or euclidean
-nr = 1
-map_id = 100
+nr = 3
+map_id = 22
 do_plot = True  # True False
 setting_result = {"mrpp": "AstarMulti", "nr": nr, "map_id": map_id, "do_plot": do_plot, "do_save": False, "plot_dyno": False, "plot_anim": False, "auto": False}
 setting_result["save_path"] = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Data"

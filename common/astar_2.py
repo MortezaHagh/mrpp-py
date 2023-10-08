@@ -4,6 +4,8 @@ from common.angle_diff import angle_diff
 from common.cal_distance import cal_distance
 from common.support import Closed, TopNode, Open
 
+status_init_opt_paths = False
+
 
 class AStar:
     def __init__(self, model, i):
@@ -42,11 +44,6 @@ class AStar:
             self.astar()
             self.p_nodes[i] = self.top_node.p_node
             self.g_costs[i] = self.top_node.g_cost
-
-        # icts
-        self.init_ict()
-        # init_level_cost = self.g_costs[self.model.robot.start_node]
-        # self.get_all_paths_with_cost(level_cost=init_level_cost)
 
     # -------------------------- initialize --------------------------
 
@@ -155,7 +152,7 @@ class AStar:
         self.g_costs[self.top_node.node] = self.top_node.g_cost
         self.p_nodes[self.top_node.node] = self.top_node.p_node
         return True
-    
+
     # ------------------------------ optimal_path ---------------------------
 
     def optimal_path(self, start_node):
@@ -270,30 +267,34 @@ class AStar:
 
     def get_all_opt_paths(self, node_i):
         node = node_i
-        paths = []
-        self.get_all_opt_paths_subrut(node=node, paths=paths, new_path=[])
+        self.init_opt_paths = []
+        status_init_opt_paths = False
+        self.get_all_opt_paths_subrut(node=node, new_path=[])
 
         # nodes costs
         costs = []
-        for p in paths:
+        for p in self.init_opt_paths:
             new_cost = [self.g_costs[i] for i in p]
             costs.append(new_cost)
 
-        return paths, costs
+        return self.init_opt_paths, costs
 
-    def get_all_opt_paths_subrut(self, node, paths=[], new_path=[]):
+    def get_all_opt_paths_subrut(self, node, new_path=None):
         ''' branch at each possible node
         '''
+
+        global status_init_opt_paths
+
         new_path.append(node)
 
         # check goal
         if node == self.model.robot.goal_node:
-            paths.append(new_path)
+            self.init_opt_paths.append(new_path)
             return
 
         # limit number of optimal paths
-        if len(paths) > 1:
-            # print(len(paths))
+        if len(self.init_opt_paths) >= 1:
+            status_init_opt_paths = True
             return
 
         # neighbors with min cost
@@ -302,8 +303,9 @@ class AStar:
 
         # branching
         for n in neigh_nodes:
-            branch_path = copy.deepcopy(new_path)
-            self.get_all_opt_paths_subrut(n, paths, branch_path)
+            if not status_init_opt_paths:
+                branch_path = copy.deepcopy(new_path)
+                self.get_all_opt_paths_subrut(n, branch_path)
 
         return
 
@@ -331,12 +333,12 @@ class AStar:
 
     def get_all_paths_with_cost_subrut(self, node_cost, level_cost, step=1, p_cost=None, path=[]):
 
-        # 
-        if len(self.paths)>5:
+        #
+        if len(self.paths) >= 5:
             return
-        
-        if self.branch_count > 10:
-            return
+
+        # if self.branch_count > 10:
+        #     return
 
         #
         start_node = node_cost[0]
@@ -367,7 +369,7 @@ class AStar:
             # else:
                 # print("fail ...")
             return
-        
+
         # add next stall
         if d_lc == 1 and self.ict_max_cost[start_node] < level_cost:
             #

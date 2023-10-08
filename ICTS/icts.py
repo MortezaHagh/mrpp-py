@@ -51,8 +51,8 @@ class ICTS:
         # run astars
         g_costs = []
         for i, ast in enumerate(self.as_list):
-            ast.astar()
             g_costs.append(ast.get_g_cost(ast.model.robot.start_node))
+            ast.init_ict()
             all_opt_paths[i], all_opt_costs[i] = (ast.get_all_opt_paths(ast.model.robot.start_node))
 
         # start process time

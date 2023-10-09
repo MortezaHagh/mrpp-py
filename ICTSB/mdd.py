@@ -63,9 +63,6 @@ class MDD:
         bfso = BFS(self.depth, copy.deepcopy(bfso_i))
         front_list = bfso.front_list[:]
 
-        if self.depth == 23:
-            pass
-
         while front_list:
             current_front = front_list.pop(0)
             cur_node, cur_depth = current_front

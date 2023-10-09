@@ -5,7 +5,6 @@ import json
 script_directory = os.path.dirname(os.path.abspath(sys.argv[0]))
 sys.path.append(os.path.join(script_directory, '..'))
 
-# astar_multi_closed - astar_multi
 from ICTSB.icts import ICTS
 from common.evaluate import Evaluate
 from common.results import save_plot_result

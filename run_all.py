@@ -18,6 +18,7 @@ path_AstarMultiEID = "/home/piotr/dev/MRPP/MRPP-Py/ID/EID/run.py"
 path_AstarMultiODID = "/home/piotr/dev/MRPP/MRPP-Py/ODID/run.py"
 path_MStar = "/home/piotr/dev/MRPP/MRPP-Py/MStar/run.py"
 path_ICTSB = "/home/piotr/dev/MRPP/MRPP-Py/ICTSB/run.py"
+path_ICTSB_ID = "/home/piotr/dev/MRPP/MRPP-Py/ICTSB_ID/run.py"
 
 #
 os.system("python3 " + path_AStarMulti)
@@ -30,3 +31,4 @@ os.system("python3 " + path_AstarMultiEID)
 os.system("python3 " + path_AstarMultiODID)
 os.system("python3 " + path_MStar)
 os.system("python3 " + path_ICTSB)
+os.system("python3 " + path_ICTSB_ID)

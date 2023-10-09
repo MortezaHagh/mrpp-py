@@ -74,13 +74,11 @@ class ICTS:
     def icts(self):
 
         succeeded = False
-        ict_nodes = []
         while (len(self.ict.open) > 0):
 
             # get ict node and update
             curr_ict_node = self.ict.get_ict_node()
             curr_ict_cost = curr_ict_node.path_costs[:]
-            ict_nodes.append(curr_ict_cost)
 
             # check upper bound
             is_ub_valid = self.check_upper_bound(curr_ict_cost)

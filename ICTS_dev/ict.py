@@ -1,7 +1,4 @@
-import copy
-
 # IncresingCostTreeSearch
-
 
 class ICT:
     def __init__(self, path_costs):

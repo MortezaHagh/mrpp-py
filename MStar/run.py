@@ -15,8 +15,8 @@ from common.create_multi_model import CreateMultiModel
 # expand_method: random or heading
 # dist_type: manhattan or euclidean
 nr = 12
-map_id = 2
-do_plot = False  # True False
+map_id = 22
+do_plot = True  # True False
 setting_result = {"mrpp": "MStar", "nr": nr, "map_id": map_id, "do_plot": do_plot, "do_save": False, "plot_dyno": False, "plot_anim": False, "auto": False}
 setting_result["save_path"] = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Data"
 setting = {'adj_type': '4adj', 'dist_type': 'manhattan', 'expand_method': 'random'}

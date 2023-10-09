@@ -16,7 +16,7 @@ class ICT:
 
         # init
         self.open.append(ICTNode(path_costs))
-        self.closed.append(ICTNode(path_costs))
+        self.closed.append(path_costs)
 
     def get_ict_node(self):
         node = self.open.pop(0)
@@ -28,8 +28,9 @@ class ICT:
             new_path_costs = ict_node.path_costs[:]
             new_path_costs[i] += self.cost_step
             new_successor = ICTNode(new_path_costs)
-            if new_successor not in self.closed:
+            if new_path_costs not in self.closed:
                 self.open.append(new_successor)
+                self.closed.append(new_path_costs)
 
 
 class ICTNode:

@@ -2,9 +2,9 @@ import time
 import copy
 from ICTSB.ict import ICT
 from ICTSB.mdd import MDD
+from common.astar import AStar
 from common.support import SolM
-from common.astar_2 import AStar
-# from common.evaluate_collision import EvaluateCollisions
+from ICTSB.mdd import find_paths_in_joint_mdd
 
 
 class ICTS:
@@ -52,6 +52,9 @@ class ICTS:
         for i, ast in enumerate(self.as_list):
             g_costs.append(ast.get_g_cost(ast.model.robot.start_node))
 
+        # upper bound
+        self.upper_bound = (self.model.robot_count**2) * (self.model.nodes.count)
+
         # start process time
         self.end_time = 0
         self.start_time = time.process_time()
@@ -71,19 +74,21 @@ class ICTS:
     def icts(self):
 
         succeeded = False
+        ict_nodes = []
         while (len(self.ict.open) > 0):
 
             # get ict node and update
             curr_ict_node = self.ict.get_ict_node()
             curr_ict_cost = curr_ict_node.path_costs[:]
+            ict_nodes.append(curr_ict_cost)
 
             # check upper bound
-            # todo
+            is_ub_valid = self.check_upper_bound(curr_ict_cost)
+            if not is_ub_valid:
+                break
 
-            # find path with cost
-            succeeded, paths = self.find_path_by_cost(curr_ict_cost)
-
-            paths = []
+            # ######## find path with cost ------------------------
+            succeeded, paths_c = self.find_path_by_cost(curr_ict_cost)
 
             #
             if succeeded:
@@ -94,9 +99,7 @@ class ICTS:
         #
         if succeeded:
             print("mrpp: succeeded")
-            self.final_path(paths)
-            # self.n_final_open =
-            # self.n_closed =
+            self.final_path(paths_c)
         else:
             print("mrpp: failed")
 
@@ -104,26 +107,34 @@ class ICTS:
 
     def find_path_by_cost(self, curr_ict_cost):
         succeeded = False
-        curr_mdd_list = []
+        curr_mddo_list = []
         for i, c in enumerate(curr_ict_cost):
             key = (i, c)
             if key not in self.mdd_dict:
                 prev_key = (i, c-1)
                 if prev_key in self.mdd_dict:
                     prev_mdd = self.mdd_dict[prev_key]
-                    curr_mdd = MDD(model=self.model, id=i, depth=c, prev_mdd=prev_mdd)
+                    curr_mddo = MDD(model=self.model, id=i, depth=c, prev_mdd=prev_mdd)
                 else:
-                    curr_mdd = MDD(model=self.model, id=i, depth=c, prev_mdd=None)
-                self.mdd_dict[key] = curr_mdd
+                    curr_mddo = MDD(model=self.model, id=i, depth=c, prev_mdd=None)
+                self.mdd_dict[key] = curr_mddo
             else:
-                curr_mdd = self.mdd_dict[key]
-            curr_mdd_list.append(curr_mdd)
+                curr_mddo = self.mdd_dict[key]
+            curr_mddo_list.append(curr_mddo)
 
-            # find solution in joint mdd
-            sol_paths = []
-            # succeeded, sol_paths = sol_in_joint_mdd()
+        # find solution (paths) in joint mdd
+        sol_paths = []
+        succeeded, sol_paths = find_paths_in_joint_mdd(curr_mddo_list)
 
         return succeeded, sol_paths
 
-    def final_path(self, paths):
+    def check_upper_bound(self, curr_ict_cost):
+        return sum(curr_ict_cost) < self.upper_bound
+
+    def final_path(self, paths_c):
+        paths = [[] for i in self.robots_v]
+        for pc in paths_c:
+            for i in self.robots_v:
+                paths[i].append(pc[0][i])
+
         self.sol.paths = paths

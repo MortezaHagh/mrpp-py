@@ -1,5 +1,27 @@
 import copy
+import itertools
 from collections import defaultdict
+
+
+class BFS:
+    def __init__(self, depth, bfso=None):
+        self.depth = depth
+        self.visited_set = set()
+        self.pred_tree_dict = defaultdict(set)
+        self.pred_tree_next_dict = defaultdict(set)
+        self.front_set = set()
+        self.front_pred_dict = defaultdict(set)
+        self.front_list = []
+
+        #
+        if bfso is not None:
+            self.visited_set = bfso.visited_set
+            self.front_list = bfso.front_list
+            self.pred_tree_dict = bfso.pred_tree_next_dict
+            self.pred_tree_next_dict = bfso.pred_tree_next_dict
+
+
+# ----------------------------------------------------------------
 
 
 class MDD:
@@ -38,8 +60,11 @@ class MDD:
         return cur_bfso
 
     def bfs_operation(self, model, bfso_i):
-        bfso = BFS(self.depth, bfso_i)
+        bfso = BFS(self.depth, copy.deepcopy(bfso_i))
         front_list = bfso.front_list[:]
+
+        if self.depth == 23:
+            pass
 
         while front_list:
             current_front = front_list.pop(0)
@@ -99,21 +124,97 @@ class MDD:
             for succ in succs:
                 self.levels[succ[1]].add(succ[0])
 
-    # -----------------------------------------------------
+
+# -----------------------------------------------------
+
+def find_paths_in_joint_mdd(mddo_list):
+    # check feasibility
+    for mddo in mddo_list:
+        if not mddo.mdd:
+            return False
+
+    # init
+    depths = []
+    start_nodes = []
+    visited_set = set()
+    for mddo in mddo_list:
+        depths.append(mddo.depth)
+        start_nodes.append(mddo.start_node)
+    start_nodecj = (tuple(start_nodes), 0)
+
+    #
+    success = False
+    robots_count = len(mddo_list)
+    paths, visited_set = cal_paths_in_joint_mdd(mddo_list, None, start_nodecj, max(depths), visited_set, robots_count)
+    if paths != []:
+        success = True
+    return success, paths
 
 
-class BFS:
-    def __init__(self, depth, bfso=None):
-        self.depth = depth
-        self.visited_set = set()
-        self.pred_tree_dict = defaultdict(set)
-        self.pred_tree_next_dict = defaultdict(set)
-        self.front_set = set()
-        self.front_pred_dict = defaultdict(set)
-        self.front_list = []
+def cal_paths_in_joint_mdd(mddo_list, pred_nodej, curr_nodecj, max_depth, visited_set, robots_count):
+    curr_nodej = curr_nodecj[0]
+    curr_depth = curr_nodecj[1]
 
-        #
-        if bfso is not None:
-            self.visited_set = bfso.visited_set
-            self.pred_tree_dict = bfso.pred_tree_next_dict
-            self.front_list = bfso.front_list
+    # check collision
+    if pred_nodej and do_collide(pred_nodej, curr_nodej, robots_count):
+        return [], visited_set
+
+    #
+    if (curr_nodecj in visited_set) or (curr_depth > max_depth):
+        return [], visited_set
+    visited_set.add(curr_nodecj)
+
+    # check goal
+    if is_goal(curr_nodej, curr_depth, mddo_list):
+        return [curr_nodecj], visited_set
+
+    # dfs
+    partial_paths = [curr_nodecj]
+    joint_sussessors = get_joint_successors(mddo_list, curr_nodej, curr_depth)
+    for nodej in joint_sussessors:
+        succ_nodecj = (nodej, curr_depth+1)
+        if succ_nodecj not in visited_set:
+            p_paths, visited_set = cal_paths_in_joint_mdd(mddo_list, curr_nodej, succ_nodecj, max_depth, visited_set, robots_count)
+            if p_paths != []:
+                partial_paths.extend(p_paths)
+                return partial_paths, visited_set
+    return [], visited_set
+
+# ---------------------------------------------------
+
+
+def do_collide(pred_nodej, curr_nodej, robots_count):
+    if len(set(curr_nodej)) < robots_count:
+        return True
+
+    p12 = [(p, c) for p, c in zip(pred_nodej, curr_nodej) if p != c]
+    p21 = [(c, p) for c, p in zip(curr_nodej, pred_nodej) if p != c]
+    n_colls = set(p12).intersection(set(p21))
+    if len(n_colls) > 0:
+        return True
+
+    return False
+
+
+def is_goal(curr_nodej, curr_depth, mddo_list):
+    for i, node in enumerate(curr_nodej):
+        curr_mddo = mddo_list[i]
+        if (curr_depth < curr_mddo.depth) or (curr_mddo.goal_node != node):
+            return False
+    return True
+
+
+def get_joint_successors(mddo_list, curr_nodej, curr_depth):
+    successors_list = []
+    for i, node in enumerate(curr_nodej):
+        curr_mddo = mddo_list[i]
+        if (curr_mddo.goal_node == node) and (curr_depth >= curr_mddo.depth):
+            successors_list.append([curr_mddo.goal_node])
+            continue
+        curr_preds = curr_mddo.mdd[(node, curr_depth)]
+        curr_preds_nodes = [n[0] for n in curr_preds]
+        successors_list.append(curr_preds_nodes)
+
+    joint_successors = list(itertools.product(*successors_list))
+
+    return joint_successors

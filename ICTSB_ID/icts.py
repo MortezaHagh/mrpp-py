@@ -75,6 +75,7 @@ class ICTS:
 
         # sol
         self.sol = SolM()
+        self.curr_ict_cost = []
 
         # ICT
         self.ict = ICT(g_costs)
@@ -89,6 +90,7 @@ class ICTS:
             # get ict node and update
             curr_ict_node = self.ict.get_ict_node()
             curr_ict_cost = curr_ict_node.path_costs[:]
+            self.curr_max_ict_cost = max(curr_ict_cost)
 
             # check upper bound
             is_ub_valid = self.check_upper_bound(curr_ict_cost)
@@ -132,7 +134,7 @@ class ICTS:
 
         # find solution (paths) in joint mdd
         sol_paths = []
-        succeeded, sol_paths = find_paths_in_joint_mdd(curr_mddo_list)
+        succeeded, sol_paths = find_paths_in_joint_mdd(curr_mddo_list, self.fixed_paths)
 
         return succeeded, sol_paths
 

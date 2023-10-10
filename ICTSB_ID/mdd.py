@@ -124,7 +124,7 @@ class MDD:
 
 # -----------------------------------------------------
 
-def find_paths_in_joint_mdd(mddo_list):
+def find_paths_in_joint_mdd(mddo_list, fixed_paths):
     # check feasibility
     for mddo in mddo_list:
         if not mddo.mdd:
@@ -142,13 +142,13 @@ def find_paths_in_joint_mdd(mddo_list):
     #
     success = False
     robots_count = len(mddo_list)
-    paths, visited_set = cal_paths_in_joint_mdd(mddo_list, None, start_nodecj, max(depths), visited_set, robots_count)
+    paths, visited_set = cal_paths_in_joint_mdd(mddo_list, None, start_nodecj, max(depths), visited_set, robots_count, fixed_paths)
     if paths != []:
         success = True
     return success, paths
 
 
-def cal_paths_in_joint_mdd(mddo_list, pred_nodej, curr_nodecj, max_depth, visited_set, robots_count):
+def cal_paths_in_joint_mdd(mddo_list, pred_nodej, curr_nodecj, max_depth, visited_set, robots_count, fixed_paths):
     curr_nodej = curr_nodecj[0]
     curr_depth = curr_nodecj[1]
 
@@ -167,11 +167,12 @@ def cal_paths_in_joint_mdd(mddo_list, pred_nodej, curr_nodecj, max_depth, visite
 
     # dfs
     partial_paths = [curr_nodecj]
-    joint_sussessors = get_joint_successors(mddo_list, curr_nodej, curr_depth)
+    joint_sussessors = get_joint_successors(mddo_list, curr_nodej, curr_depth, fixed_paths)
     for nodej in joint_sussessors:
         succ_nodecj = (nodej, curr_depth+1)
         if succ_nodecj not in visited_set:
-            p_paths, visited_set = cal_paths_in_joint_mdd(mddo_list, curr_nodej, succ_nodecj, max_depth, visited_set, robots_count)
+            p_paths, visited_set = cal_paths_in_joint_mdd(mddo_list, curr_nodej, succ_nodecj,
+                                                          max_depth, visited_set, robots_count, fixed_paths)
             if p_paths != []:
                 partial_paths.extend(p_paths)
                 return partial_paths, visited_set
@@ -201,17 +202,44 @@ def is_goal(curr_nodej, curr_depth, mddo_list):
     return True
 
 
-def get_joint_successors(mddo_list, curr_nodej, curr_depth):
+def get_joint_successors(mddo_list, curr_nodej, curr_depth, fixed_paths):
     successors_list = []
     for i, node in enumerate(curr_nodej):
         curr_mddo = mddo_list[i]
+
         if (curr_mddo.goal_node == node) and (curr_depth >= curr_mddo.depth):
-            successors_list.append([curr_mddo.goal_node])
-            continue
-        curr_preds = curr_mddo.mdd[(node, curr_depth)]
-        curr_preds_nodes = [n[0] for n in curr_preds]
-        successors_list.append(curr_preds_nodes)
+            curr_preds_nodes = [curr_mddo.goal_node]
+        else:
+            curr_preds = curr_mddo.mdd[(node, curr_depth)]
+            curr_preds_nodes = [n[0] for n in curr_preds]
+
+        # check collision with fixed paths
+        final_pred_nodes = check_coll_with_fixes_paths(node, curr_depth, curr_preds_nodes, fixed_paths)
+        successors_list.append(final_pred_nodes)
 
     joint_successors = list(itertools.product(*successors_list))
 
     return joint_successors
+
+
+def check_coll_with_fixes_paths(curr_node, curr_depth, curr_preds_nodes, fixed_paths):
+    new_step = 0
+    step = curr_depth + 1
+    nodes = curr_preds_nodes
+    p_nodes = [curr_node for i in curr_preds_nodes]
+
+    final_pred_nodes = []
+    for node, p_node in zip(nodes, p_nodes):
+        flag = True
+        for fp in fixed_paths:
+            max_step = len(fp)-1
+            new_step = min(step, max_step)
+            if node == fp[new_step]:    # collision type 2
+                flag = False
+            elif node == fp[new_step-1]:    # collision type 1
+                if p_node == fp[new_step]:
+                    flag = False
+        if flag:
+            final_pred_nodes.append(node)
+
+    return final_pred_nodes

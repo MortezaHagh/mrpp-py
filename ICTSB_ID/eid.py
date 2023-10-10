@@ -7,6 +7,20 @@ from ICTSB_ID.icts import ICTS
 from common.evaluate_collision import EvaluateCollisions
 
 
+class FakeICTS:
+    def __init__(self, curr_max_ict_cost):
+        self.curr_max_ict_cost = curr_max_ict_cost
+
+        #
+        self.n_opened = 0
+        self.n_final_open = 0
+        self.n_reopened = 0
+        self.n_expanded_1 = 0
+        self.n_expanded_2 = 0
+        self.n_unique = 0
+        self.n_closed = 0
+
+
 class IDGroups:
     def __init__(self, model, setting_mrpp):
 
@@ -43,7 +57,8 @@ class IDGroups:
         feasible = False
         ID_groups = []
         fixed_path_ids = []
-        paths = [None for i in self.robots_v]
+        paths = self.init_paths
+        # paths = [None for i in self.robots_v]
         r_groups = [[i] for i in self.robots_v]
         r_all_groups = r_groups[:]
         conflict_record_list = []
@@ -54,15 +69,18 @@ class IDGroups:
             # MRPP for Groups
             as_groups = [[self.as_list[i] for i in g] for g in r_groups]
             for i, cg in enumerate(r_groups):
-                ID_groups.append(ICTS(model=self.model, setting_mrpp=self.setting_mrpp, as_list=as_groups[i],
-                                      r_list=cg, all_paths=paths, fixed_path_ids=fixed_path_ids, plotter=self.plotter))
+                if counter == 0:
+                    ID_groups.append(FakeICTS(len(paths[i])))
+                else:
+                    ID_groups.append(ICTS(model=self.model, setting_mrpp=self.setting_mrpp, as_list=as_groups[i],
+                                          r_list=cg, all_paths=paths, fixed_path_ids=fixed_path_ids, plotter=self.plotter))
 
-                # update paths
-                for j in range(len(cg)):
-                    paths[cg[j]] = ID_groups[-1].sol.paths[j]
+                    # update paths
+                    for j in range(len(cg)):
+                        paths[cg[j]] = ID_groups[-1].sol.paths[j]
 
-                # # update statistics
-                # self.update_statistics(ID_groups[-1])
+                # update statistics
+                self.update_statistics(ID_groups[-1])
 
             # Evaluate Collisions
             feasible = True
@@ -81,13 +99,13 @@ class IDGroups:
                 collison_group_ids, r_groups = self.update_groups(eval, r_all_groups)
 
                 # # try to solve conflicts
-                f_paths = []
-                # if set(r_groups[0]) not in conflict_record_list:
-                #     # update conflcit
-                #     conflict_record_list.append(set(r_groups[0]))
-                #     fix_success, f_paths = self.solve_conflicts(ID_groups, paths, r_all_groups, collison_group_ids, eval)
-                # else:
-                #     conflict_record_list.remove(set(r_groups[0]))
+                # f_paths = []
+                if set(r_groups[0]) not in conflict_record_list:
+                    # update conflcit
+                    conflict_record_list.append(set(r_groups[0]))
+                    fix_success, f_paths = self.solve_conflicts(ID_groups, paths, r_all_groups, collison_group_ids, eval)
+                else:
+                    conflict_record_list.remove(set(r_groups[0]))
 
                 # update r_all_groups & ID_groups
                 if fix_success:
@@ -136,12 +154,14 @@ class IDGroups:
 
         # A*s
         self.as_list = []
+        self.init_paths = []
         for i in range(self.model.robot_count):
             self.as_list.append(AStar(copy.copy(self.model), i))
 
         # run astars
         for ast in self.as_list:
             ast.astar()
+            self.init_paths.append(ast.path_nodes)
 
         # start process time
         self.end_time = 0
@@ -202,7 +222,7 @@ class IDGroups:
 
         # check cost
         flag_cost = False
-        if ID_groups[collison_group_ids[0]].top_nodej.f_cost < fix_id_g.top_nodej.f_cost:
+        if ID_groups[collison_group_ids[0]].curr_max_ict_cost < fix_id_g.curr_max_ict_cost:
             flag_cost = True
 
         # check feasibility
@@ -225,7 +245,7 @@ class IDGroups:
 
             # check cost
             flag_cost = False
-            if ID_groups[collison_group_ids[1]].top_nodej.f_cost == fix_id_g.top_nodej.f_cost:
+            if ID_groups[collison_group_ids[1]].curr_max_ict_cost == fix_id_g.curr_max_ict_cost:
                 flag_cost = True
 
             # check feasibility

@@ -1,5 +1,6 @@
 import copy
 import itertools
+import numpy as np
 from collections import defaultdict
 
 
@@ -124,7 +125,7 @@ class MDD:
 
 # -----------------------------------------------------
 
-def find_paths_in_joint_mdd(mddo_list, fixed_paths):
+def find_paths_in_joint_mdd(mddo_list, fixed_paths, other_paths):
     # check feasibility
     for mddo in mddo_list:
         if not mddo.mdd:
@@ -142,13 +143,15 @@ def find_paths_in_joint_mdd(mddo_list, fixed_paths):
     #
     success = False
     robots_count = len(mddo_list)
-    paths, visited_set = cal_paths_in_joint_mdd(mddo_list, None, start_nodecj, max(depths), visited_set, robots_count, fixed_paths)
+    paths, visited_set = cal_paths_in_joint_mdd(
+        mddo_list, None, start_nodecj, max(depths),
+        visited_set, robots_count, fixed_paths, other_paths)
     if paths != []:
         success = True
     return success, paths
 
 
-def cal_paths_in_joint_mdd(mddo_list, pred_nodej, curr_nodecj, max_depth, visited_set, robots_count, fixed_paths):
+def cal_paths_in_joint_mdd(mddo_list, pred_nodej, curr_nodecj, max_depth, visited_set, robots_count, fixed_paths, other_paths):
     curr_nodej = curr_nodecj[0]
     curr_depth = curr_nodecj[1]
 
@@ -167,12 +170,12 @@ def cal_paths_in_joint_mdd(mddo_list, pred_nodej, curr_nodecj, max_depth, visite
 
     # dfs
     partial_paths = [curr_nodecj]
-    joint_sussessors = get_joint_successors(mddo_list, curr_nodej, curr_depth, fixed_paths)
+    joint_sussessors = get_joint_successors(mddo_list, curr_nodej, curr_depth, fixed_paths, other_paths)
     for nodej in joint_sussessors:
         succ_nodecj = (nodej, curr_depth+1)
         if succ_nodecj not in visited_set:
             p_paths, visited_set = cal_paths_in_joint_mdd(mddo_list, curr_nodej, succ_nodecj,
-                                                          max_depth, visited_set, robots_count, fixed_paths)
+                                                          max_depth, visited_set, robots_count, fixed_paths, other_paths)
             if p_paths != []:
                 partial_paths.extend(p_paths)
                 return partial_paths, visited_set
@@ -202,7 +205,7 @@ def is_goal(curr_nodej, curr_depth, mddo_list):
     return True
 
 
-def get_joint_successors(mddo_list, curr_nodej, curr_depth, fixed_paths):
+def get_joint_successors(mddo_list, curr_nodej, curr_depth, fixed_paths, other_paths):
     successors_list = []
     for i, node in enumerate(curr_nodej):
         curr_mddo = mddo_list[i]
@@ -219,7 +222,24 @@ def get_joint_successors(mddo_list, curr_nodej, curr_depth, fixed_paths):
 
     joint_successors = list(itertools.product(*successors_list))
 
-    return joint_successors
+    if joint_successors:
+        sorted_joint_successors = sort_successors(curr_nodej, joint_successors, curr_depth, other_paths)
+    else:
+        sorted_joint_successors = []
+
+    return sorted_joint_successors
+
+
+def sort_successors(curr_nodej, joint_successors, curr_depth, other_paths):
+
+    n_pred_colls = []
+    for succ in joint_successors:
+        n_coll = cal_pred_collisions(curr_nodej, succ, curr_depth, other_paths)
+        n_pred_colls.append(n_coll)
+
+    sort_inds = np.argsort(n_pred_colls)
+    sorted_successors = [joint_successors[i] for i in sort_inds]
+    return sorted_successors
 
 
 def check_coll_with_fixes_paths(curr_node, curr_depth, curr_preds_nodes, fixed_paths):
@@ -243,3 +263,25 @@ def check_coll_with_fixes_paths(curr_node, curr_depth, curr_preds_nodes, fixed_p
             final_pred_nodes.append(node)
 
     return final_pred_nodes
+
+
+def cal_pred_collisions(curr_nodej, succ, curr_depth, other_paths):
+
+    new_step = 0
+    n_collisions = 0
+    step = curr_depth + 1
+    nodes = succ
+    p_nodes = curr_nodej
+
+    for node, p_node in zip(nodes, p_nodes):
+        for opath in other_paths:
+            if opath is None:
+                continue
+            max_step = len(opath)-1
+            new_step = min(step, max_step)
+            if node == opath[new_step]:    # collision type 2
+                n_collisions += 1
+            elif node == opath[new_step-1]:    # collision type 1
+                if p_node == opath[new_step]:
+                    n_collisions += 1
+    return n_collisions

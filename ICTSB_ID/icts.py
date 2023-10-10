@@ -33,6 +33,7 @@ class ICTS:
         self.all_paths = all_paths
         self.fixed_paths = [all_paths[i] for i in fixed_path_ids]
         self.other_robots_v = [i for i in range(len(all_paths)) if i not in r_list]
+        self.other_paths = [self.all_paths[i] for i in self.other_robots_v]
 
         # A* list
         self.as_list = as_list
@@ -134,7 +135,7 @@ class ICTS:
 
         # find solution (paths) in joint mdd
         sol_paths = []
-        succeeded, sol_paths = find_paths_in_joint_mdd(curr_mddo_list, self.fixed_paths)
+        succeeded, sol_paths = find_paths_in_joint_mdd(curr_mddo_list, self.fixed_paths, self.other_paths)
 
         return succeeded, sol_paths
 

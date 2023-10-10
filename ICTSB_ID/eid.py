@@ -3,8 +3,22 @@ import copy
 from common.astar import AStar
 from common.support import SolM
 from common.plottingM import Plotter
-from ODID.asm_odid import AstarMultiODID
+from ICTSB_ID.icts import ICTS
 from common.evaluate_collision import EvaluateCollisions
+
+
+class FakeICTS:
+    def __init__(self, curr_max_ict_cost):
+        self.curr_max_ict_cost = curr_max_ict_cost
+
+        #
+        self.n_opened = 0
+        self.n_final_open = 0
+        self.n_reopened = 0
+        self.n_expanded_1 = 0
+        self.n_expanded_2 = 0
+        self.n_unique = 0
+        self.n_closed = 0
 
 
 class IDGroups:
@@ -43,7 +57,7 @@ class IDGroups:
         feasible = False
         ID_groups = []
         fixed_path_ids = []
-        paths = [None for i in self.robots_v]
+        paths = self.init_paths
         r_groups = [[i] for i in self.robots_v]
         r_all_groups = r_groups[:]
         conflict_record_list = []
@@ -54,12 +68,15 @@ class IDGroups:
             # MRPP for Groups
             as_groups = [[self.as_list[i] for i in g] for g in r_groups]
             for i, cg in enumerate(r_groups):
-                ID_groups.append(AstarMultiODID(model=self.model, setting_mrpp=self.setting_mrpp, as_list=as_groups[i],
-                                                r_list=cg, all_paths=paths, fixed_path_ids=fixed_path_ids, plotter=self.plotter))
+                if counter == 0:
+                    ID_groups.append(FakeICTS(len(paths[i])))
+                else:
+                    ID_groups.append(ICTS(model=self.model, mddo_disct=self.mddo_disct, setting_mrpp=self.setting_mrpp,
+                                     as_list=as_groups[i], r_list=cg, all_paths=paths, fixed_path_ids=fixed_path_ids, plotter=self.plotter))
 
-                # update paths
-                for j in range(len(cg)):
-                    paths[cg[j]] = ID_groups[-1].sol.paths[j]
+                    # update paths
+                    for j in range(len(cg)):
+                        paths[cg[j]] = ID_groups[-1].sol.paths[j]
 
                 # update statistics
                 self.update_statistics(ID_groups[-1])
@@ -80,7 +97,8 @@ class IDGroups:
                 # update_groups
                 collison_group_ids, r_groups = self.update_groups(eval, r_all_groups)
 
-                # try to solve conflicts
+                # # try to solve conflicts
+                # f_paths = []
                 if set(r_groups[0]) not in conflict_record_list:
                     # update conflcit
                     conflict_record_list.append(set(r_groups[0]))
@@ -103,7 +121,7 @@ class IDGroups:
 
             # update counter - display
             counter += 1
-            # self.display_info(eval.merged_coll_list, counter, r_groups)
+            self.display_info(eval.merged_coll_list, counter, r_groups)
 
         # --------------------------------------------------
 
@@ -126,6 +144,7 @@ class IDGroups:
 
         #
         self.robots_v = list(range(self.model.robot_count))
+        self.mddo_disct = {}
 
         # plot
         self.plotter = None
@@ -135,12 +154,14 @@ class IDGroups:
 
         # A*s
         self.as_list = []
+        self.init_paths = []
         for i in range(self.model.robot_count):
             self.as_list.append(AStar(copy.copy(self.model), i))
 
         # run astars
         for ast in self.as_list:
             ast.astar()
+            self.init_paths.append(ast.path_nodes)
 
         # start process time
         self.end_time = 0
@@ -189,8 +210,8 @@ class IDGroups:
         # g2 is fixed
         fixed_path_ids = coll_r_g_2[:]
         f_as_groups = [self.as_list[i] for i in coll_r_g_1]
-        fix_id_g = AstarMultiODID(model=self.model, setting_mrpp=self.setting_mrpp, as_list=f_as_groups,
-                                  r_list=coll_r_g_1, all_paths=paths, fixed_path_ids=fixed_path_ids, plotter=self.plotter)
+        fix_id_g = ICTS(model=self.model, mddo_disct=self.mddo_disct, setting_mrpp=self.setting_mrpp, as_list=f_as_groups,
+                        r_list=coll_r_g_1, all_paths=paths, fixed_path_ids=fixed_path_ids, plotter=self.plotter)
 
         # update paths
         for jj in range(len(coll_r_g_1)):
@@ -201,7 +222,7 @@ class IDGroups:
 
         # check cost
         flag_cost = False
-        if ID_groups[collison_group_ids[0]].top_nodej.f_cost < fix_id_g.top_nodej.f_cost:
+        if ID_groups[collison_group_ids[0]].curr_max_ict_cost < fix_id_g.curr_max_ict_cost:
             flag_cost = True
 
         # check feasibility
@@ -212,8 +233,8 @@ class IDGroups:
             fix_success = False
             fixed_path_ids = coll_r_g_1[:]
             f_as_groups = [self.as_list[i] for i in coll_r_g_2]
-            fix_id_g = AstarMultiODID(model=self.model, setting_mrpp=self.setting_mrpp, as_list=f_as_groups,
-                                      r_list=coll_r_g_2, all_paths=paths, fixed_path_ids=fixed_path_ids, plotter=self.plotter)
+            fix_id_g = ICTS(model=self.model, mddo_disct=self.mddo_disct, setting_mrpp=self.setting_mrpp, as_list=f_as_groups,
+                            r_list=coll_r_g_2, all_paths=paths, fixed_path_ids=fixed_path_ids, plotter=self.plotter)
 
             # update paths
             for jj in range(len(coll_r_g_2)):
@@ -224,7 +245,7 @@ class IDGroups:
 
             # check cost
             flag_cost = False
-            if ID_groups[collison_group_ids[1]].top_nodej.f_cost == fix_id_g.top_nodej.f_cost:
+            if ID_groups[collison_group_ids[1]].curr_max_ict_cost == fix_id_g.curr_max_ict_cost:
                 flag_cost = True
 
             # check feasibility
@@ -232,13 +253,13 @@ class IDGroups:
                 fix_success = True
 
         if fix_success:
-            print("EID, solve conflict: suceeded!")
+            print("ICTSB-ID, solve conflict: suceeded!")
         else:
-            print("EID, solve conflict: failed!")
+            print("ICTSB-ID, solve conflict: failed!")
 
         return fix_success, f_paths
 
     def display_info(self, merged_coll_list, counter, r_groups):
-        print("EID, collisions:", merged_coll_list)
-        print("EID, r_groups:", r_groups)
-        print("EID, ==================================== ")
+        print("ICTSB-ID, collisions:", merged_coll_list)
+        print("ICTSB-ID, r_groups:", r_groups)
+        print("ICTSB-ID, ==================================== ")

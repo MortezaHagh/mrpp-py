@@ -29,7 +29,7 @@ class AStar:
         top_node = self.create_top_node()
         self.top_node = top_node
         self.open = Open(top_node)
-        self.open.nodes = []
+        self.open.nodes = [top_node.node]
         self.g_costs[top_node.node] = 0
 
         # closed
@@ -92,13 +92,11 @@ class AStar:
                 if neigh.f_cost < self.open.list[ind].f_cost:
                     self.open.list[ind] = neigh
                     self.open.list[ind].ind = ind
-                    self.g_costs[neigh.node] = neigh.g_cost
             else:
                 self.open.count += 1
                 self.open.list.append(neigh)
                 self.open.nodes.append(neigh.node)
                 self.open.list[-1].ind = self.open.count-1
-                self.g_costs[neigh.node] = neigh.g_cost
 
     # ---------------------------- select_top_node ----------------------------
 
@@ -121,6 +119,7 @@ class AStar:
         self.top_node = self.open.list[top_ind]
         self.closed.count += 1
         self.closed.nodes.append(self.top_node.node)
+        self.g_costs[self.top_node.node] = self.top_node.g_cost
 
     # ------------------------------ optimal_path ---------------------------
 
@@ -155,16 +154,12 @@ class AStar:
     # ----------------------------- for mrpp -------------------------
 
     def get_g_cost(self, node):
-        if not node in self.open.nodes:
+        if self.g_costs[node] is None:
             self.explore(node)
-        else:
-            ind = self.open.nodes.index(node)
-            if not self.open.list[ind].visited:
-                self.explore(node)
         return self.g_costs[node]*self.gcost_coeff
 
     def get_parent_node(self, node):
-        if not node in self.open.nodes:
+        if self.g_costs[node] is None:
             self.explore(node)
         else:
             ind = self.open.nodes.index(node)
@@ -204,7 +199,9 @@ class AStar:
 
     # ----------------------------- for mstar -------------------------
 
-    def all_paths_from_node(self, inode):
+    def get_all_paths_from_node(self, inode):
+        ''' only branch at start node
+        '''
         path_nodes = self.optimal_path(inode)
         path_costs = [self.g_costs[n] for n in path_nodes]
 
@@ -238,8 +235,3 @@ class AStar:
         all_path_costs.insert(0, path_costs)
 
         return all_path_nodes, all_path_costs
-
-    # ----------------------------- for ICTS -------------------------
-
-    def get_all_paths_with_cost(self, cost, prev_paths):
-        pass

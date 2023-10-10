@@ -402,8 +402,6 @@ class AstarMultiODID:
         p_nodes = nodej.p_node
 
         for node, p_node in zip(nodes, p_nodes):
-            if node == 463:
-                pass
             for fp in self.fixed_paths:
                 max_step = len(fp)-1
                 new_step = min(step, max_step)

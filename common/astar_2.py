@@ -1,7 +1,10 @@
+import copy
 import numpy as np
 from common.angle_diff import angle_diff
 from common.cal_distance import cal_distance
 from common.support import Closed, TopNode, Open
+
+status_init_opt_paths = False
 
 
 class AStar:
@@ -15,6 +18,9 @@ class AStar:
         # initialize
         self.model = model
         self.model.robot = model.robots[i]
+
+        #
+        self.op_neighbors = {}
 
         # p_nodes - g_costs
         self.p_nodes = [None for i in range(self.model.nodes.count)]
@@ -70,7 +76,9 @@ class AStar:
             self.update_open(feas_neighbors)
 
             # select new Top Node
-            self.select_top_node()
+            flag_top_search = self.select_top_node()
+            if not flag_top_search:
+                return
 
         # optimal paths
         self.path_nodes = self.optimal_path(self.start_node)
@@ -113,15 +121,11 @@ class AStar:
                 if neigh.f_cost < self.open.list[ind].f_cost:
                     self.open.list[ind] = neigh
                     self.open.list[ind].ind = ind
-                    self.g_costs[neigh.node] = neigh.g_cost
-                    self.p_nodes[neigh.node] = neigh.p_node
             else:
                 self.open.count += 1
                 self.open.list.append(neigh)
                 self.open.nodes.append(neigh.node)
                 self.open.list[-1].ind = self.open.count-1
-                self.g_costs[neigh.node] = neigh.g_cost
-                self.p_nodes[neigh.node] = neigh.p_node
 
     # ---------------------------- select_top_node ----------------------------
 
@@ -129,7 +133,8 @@ class AStar:
         inds = [op.ind for op in self.open.list if op.visited == False]
         if len(inds) <= 0:
             print(" error: Astar failed to find a path, impossible!")
-            raise
+            return False
+            # raise
 
         f_costs = [self.open.list[ind].f_cost for ind in inds]
         if self.model.expand_method == 'random' or self.top_node.node == self.model.robot.goal_node:
@@ -144,6 +149,9 @@ class AStar:
         self.top_node = self.open.list[top_ind]
         self.closed.count += 1
         self.closed.nodes.append(self.top_node.node)
+        self.g_costs[self.top_node.node] = self.top_node.g_cost
+        self.p_nodes[self.top_node.node] = self.top_node.p_node
+        return True
 
     # ------------------------------ optimal_path ---------------------------
 
@@ -175,7 +183,7 @@ class AStar:
         self.g_costs[top_node.node] = 0
         return top_node
 
-    # ----------------------------- for mstar -------------------------
+    # ----------------------------- for mrpp -------------------------
 
     def get_g_cost(self, node):
         if self.g_costs[node] == None:
@@ -218,7 +226,7 @@ class AStar:
 
     # ----------------------------- for mstar -------------------------
 
-    def all_paths_from_node(self, inode):
+    def get_all_paths_from_node(self, inode):
         ''' only branch at start node
         '''
         path_nodes = self.optimal_path(inode)
@@ -255,10 +263,48 @@ class AStar:
 
         return all_path_nodes, all_path_costs
 
-    # ----------------------------- for ICTS -------------------------
+    # ----------------------------- get all opt paths -------------------------
 
-    def get_all_opt_paths(self):
-        pass
+    def get_all_opt_paths(self, node_i):
+        node = node_i
+        self.init_opt_paths = []
+        status_init_opt_paths = False
+        self.get_all_opt_paths_subrut(node=node, new_path=[])
 
-    def get_all_paths_with_cost(self, cost, prev_paths):
-        pass
+        # nodes costs
+        costs = []
+        for p in self.init_opt_paths:
+            new_cost = [self.g_costs[i] for i in p]
+            costs.append(new_cost)
+
+        return self.init_opt_paths, costs
+
+    def get_all_opt_paths_subrut(self, node, new_path=None):
+        ''' branch at each possible node
+        '''
+
+        global status_init_opt_paths
+
+        new_path.append(node)
+
+        # check goal
+        if node == self.model.robot.goal_node:
+            self.init_opt_paths.append(new_path)
+            return
+
+        # limit number of optimal paths
+        if len(self.init_opt_paths) >= 1:
+            status_init_opt_paths = True
+            return
+
+        # neighbors with min cost
+        p_node, p_cost, neigh_nodes = self.get_all_parent_nodes(node)
+        neigh_nodes.append(p_node)
+
+        # branching
+        for n in neigh_nodes:
+            if not status_init_opt_paths:
+                branch_path = copy.deepcopy(new_path)
+                self.get_all_opt_paths_subrut(n, branch_path)
+
+        return

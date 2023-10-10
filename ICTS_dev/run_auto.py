@@ -5,7 +5,7 @@ import json
 script_directory = os.path.dirname(os.path.abspath(sys.argv[0]))
 sys.path.append(os.path.join(script_directory, '..'))
 
-from ODID.eid import IDGroups
+from ICTS_dev.icts import ICTS
 from common.evaluate import Evaluate
 from common.results import save_plot_result
 from common.create_multi_model import CreateMultiModel
@@ -19,8 +19,8 @@ with open(setting_path, 'r') as f:
 setting_result = settings["setting_result"]
 setting_model = settings["setting_model"]
 setting_method = settings["setting_method"]
-setting_result["mrpp"] = "AstarMultiODID"
-setting_result["id"] = "7"
+setting_result["mrpp"] = "ICTS-Dev"
+setting_result["id"] = "12"
 print(" ==========================" + setting_result["mrpp"] + "========================== " )
 
 # ---------------------------------------------------------
@@ -28,8 +28,8 @@ print(" ==========================" + setting_result["mrpp"] + "================
 # model
 model = CreateMultiModel(setting_model, map_id=setting_result["map_id"], nr=setting_result["nr"], has_dynamic_obsts=False, use_rnd=False)
 
-# ID
-mrpp_obj = IDGroups(model, setting_method)
+# ICTS
+mrpp_obj = ICTS(model, setting_method)
 
 # ----------------------------------------------------------
 

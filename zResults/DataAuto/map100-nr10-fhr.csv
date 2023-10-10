@@ -1,5 +1,6 @@
-method,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed
-AstarMultiSID,38,253,3.1221,46263,45646,0,22057,22189,132,20885,293
-AstarMultiEID,38,253,0.0343,585,585,0,538,538,0,297,251
-AstarMultiODID,38,253,0.1113,3148,3148,0,1114,2386,0,1075,272
-MStar,38,253,0.0788,2337,2300,0,1666,1710,44,1576,135
+id,method,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed
+5,AstarMultiSID,38,253,0.0307,1183,1179,0,947,947,0,609,245
+6,AstarMultiEID,38,253,0.04,599,599,0,543,543,0,299,254
+7,AstarMultiODEID,38,253,0.0365,1109,1109,0,550,553,3,302,261
+3,MStar,38,253,0.0827,2175,2140,0,1505,1541,36,1432,110
+8.1,ICTSB-ID,38,253,0.8,0,0,0,0,0,0,0,0

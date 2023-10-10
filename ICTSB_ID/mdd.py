@@ -50,8 +50,9 @@ class MDD:
         self.bfso = cur_bfso
 
         # mdd from bfs
-        if (self.bfs2mdd()):
-            self.generate_levels()
+        self.bfs2mdd()
+        # if (self.bfs2mdd()):
+        #     self.generate_levels()
 
     def generate_mdd_to_depth(self, model, prev_bfso=None):
         if prev_bfso is None:

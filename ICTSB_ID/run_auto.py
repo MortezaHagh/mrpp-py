@@ -20,7 +20,7 @@ setting_result = settings["setting_result"]
 setting_model = settings["setting_model"]
 setting_method = settings["setting_method"]
 setting_result["mrpp"] = "ICTSB-ID"
-setting_result["id"] = "9"
+setting_result["id"] = "8.1"
 print(" ==========================" + setting_result["mrpp"] + "========================== " )
 
 # ---------------------------------------------------------

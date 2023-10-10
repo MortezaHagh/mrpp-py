@@ -20,7 +20,7 @@ setting_result = settings["setting_result"]
 setting_model = settings["setting_model"]
 setting_method = settings["setting_method"]
 setting_result["mrpp"] = "AstarMultiODEID"
-setting_result["id"] = "7.1"
+setting_result["id"] = "7"
 print(" ==========================" + setting_result["mrpp"] + "========================== " )
 
 # ---------------------------------------------------------

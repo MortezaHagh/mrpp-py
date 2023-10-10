@@ -24,7 +24,7 @@ setting_method = {"op_method": "fhr", "increase_cost": False, "after_reached": T
 # setting_method = {"op_method": "fr", "increase_cost": True, "after_reached": False, "k2": -1, "do_caop": False, "do_cag": False, "rc_coeff":1.0} # Basic Fast - suboptimal - very fast
 # fc, fr, fpc, fhc, fpr, fhr
 
-setting_result["id"] = "7.1"
+setting_result["id"] = "7"
 print(" ==========================" + setting_result["mrpp"] + "========================== " )
 
 # ---------------------------------------------------------

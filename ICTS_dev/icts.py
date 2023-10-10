@@ -55,6 +55,9 @@ class ICTS:
             ast.init_ict()
             all_opt_paths[i], all_opt_costs[i] = (ast.get_all_opt_paths(ast.model.robot.start_node))
 
+        # upper bound
+        self.upper_bound = (self.model.robot_count**2) * (self.model.nodes.count)
+
         # start process time
         self.end_time = 0
         self.start_time = time.process_time()
@@ -65,6 +68,7 @@ class ICTS:
 
         # sol
         self.sol = SolM()
+        self.curr_ict_cost = []
 
         # ICT
         self.ict = ICT(g_costs)
@@ -107,8 +111,6 @@ class ICTS:
         if succeeded:
             print("mrpp: succeeded")
             self.final_path(current_paths)
-            # self.n_final_open =
-            # self.n_closed =
         else:
             print("mrpp: failed")
 

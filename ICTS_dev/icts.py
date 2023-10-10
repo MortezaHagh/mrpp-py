@@ -3,7 +3,7 @@ import copy
 import itertools
 from ICTS_dev.ict import ICT
 from common.support import SolM
-from common.astar_2 import AStar
+from ICTS_dev.astar_icts import AStar
 from common.evaluate_collision import EvaluateCollisions
 
 

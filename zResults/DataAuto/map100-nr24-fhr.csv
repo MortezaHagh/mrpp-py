@@ -1,4 +1,4 @@
 id,method,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed
-6,AstarMultiEID,40,550,0.633,4870,4866,0,3021,3095,74,2142,659
-7.1,AstarMultiODEID,40,550,0.2062,3162,3162,0,1423,1822,5,1016,609
-9,ICTSB-ID,40,569,21.8383,30,0,0,0,0,0,0,0
+6,AstarMultiEID,40,550,0.4706,3947,3938,0,2548,2589,41,1769,655
+7.1,AstarMultiODEID,40,550,0.3735,4162,4162,0,1738,2653,7,1480,672
+9,ICTSB-ID,40,569,16.9287,30,0,0,0,0,0,0,0

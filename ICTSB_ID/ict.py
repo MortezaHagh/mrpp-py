@@ -22,7 +22,17 @@ class ICT:
         return node
 
     def expand_ict_node(self, ict_node):
-        sorted_costs = ict_node.path_costs[:]
+        for i in range(self.robot_count):
+            new_path_costs = ict_node.path_costs[:]
+            new_path_costs[i] += self.cost_step
+            new_successor = ICTNode(new_path_costs)
+            if new_path_costs not in self.closed:
+                self.open.append(new_successor)
+                self.closed.append(new_path_costs)
+
+    # sort
+    def expand_ict_node_1(self, ict_node):
+        sorted_costs = sorted(ict_node.path_costs)
         for ci in sorted_costs:
             i = ict_node.path_costs.index(ci)
             new_path_costs = ict_node.path_costs[:]

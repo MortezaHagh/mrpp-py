@@ -8,12 +8,9 @@ from ICTSB_ID.mdd import find_paths_in_joint_mdd
 
 
 class ICTS:
-    def __init__(self, model, setting_mrpp, as_list, r_list, all_paths, fixed_path_ids=[], plotter=None):
+    def __init__(self, model, mddo_disct, setting_mrpp, as_list, r_list, all_paths, fixed_path_ids=[], plotter=None):
 
-        #
-        self.mdd_dict = {}
-
-        # statistics
+       # statistics
         self.n_closed = 0
         self.n_opened = 0
         self.n_reopened = 0
@@ -26,8 +23,12 @@ class ICTS:
         # model
         self.model = copy.deepcopy(model)
         self.model.robot_count = len(r_list)
+        self.r_list = r_list
         self.robots_v = [i for i in range(len(r_list))]
         self.model.robots = [self.model.robots[i] for i in r_list]
+
+        # For ICTS
+        self.mddo_dict = mddo_disct
 
         # all_paths- fixed_paths
         self.all_paths = all_paths
@@ -120,17 +121,18 @@ class ICTS:
         succeeded = False
         curr_mddo_list = []
         for i, c in enumerate(curr_ict_cost):
-            key = (i, c)
-            if key not in self.mdd_dict:
-                prev_key = (i, c-1)
-                if prev_key in self.mdd_dict:
-                    prev_mdd = self.mdd_dict[prev_key]
+            ind_r = self.r_list[i]
+            key = (ind_r, c)
+            if key not in self.mddo_dict:
+                prev_key = (ind_r, c-1)
+                if prev_key in self.mddo_dict:
+                    prev_mdd = self.mddo_dict[prev_key]
                     curr_mddo = MDD(model=self.model, id=i, depth=c, prev_mdd=prev_mdd)
                 else:
                     curr_mddo = MDD(model=self.model, id=i, depth=c, prev_mdd=None)
-                self.mdd_dict[key] = curr_mddo
+                self.mddo_dict[key] = curr_mddo
             else:
-                curr_mddo = self.mdd_dict[key]
+                curr_mddo = self.mddo_dict[key]
             curr_mddo_list.append(curr_mddo)
 
         # find solution (paths) in joint mdd

@@ -11,7 +11,7 @@ class ICTS:
     def __init__(self, model, setting_mrpp):
 
         #
-        self.mdd_dict = {}
+        self.mddo_dict = {}
 
         # statistics
         self.n_closed = 0
@@ -65,6 +65,7 @@ class ICTS:
 
         # sol
         self.sol = SolM()
+        self.curr_ict_cost = []
 
         # ICT
         self.ict = ICT(g_costs)
@@ -79,6 +80,7 @@ class ICTS:
             # get ict node and update
             curr_ict_node = self.ict.get_ict_node()
             curr_ict_cost = curr_ict_node.path_costs[:]
+            self.curr_max_ict_cost = max(curr_ict_cost)
 
             # check upper bound
             is_ub_valid = self.check_upper_bound(curr_ict_cost)
@@ -108,16 +110,16 @@ class ICTS:
         curr_mddo_list = []
         for i, c in enumerate(curr_ict_cost):
             key = (i, c)
-            if key not in self.mdd_dict:
+            if key not in self.mddo_dict:
                 prev_key = (i, c-1)
-                if prev_key in self.mdd_dict:
-                    prev_mdd = self.mdd_dict[prev_key]
+                if prev_key in self.mddo_dict:
+                    prev_mdd = self.mddo_dict[prev_key]
                     curr_mddo = MDD(model=self.model, id=i, depth=c, prev_mdd=prev_mdd)
                 else:
                     curr_mddo = MDD(model=self.model, id=i, depth=c, prev_mdd=None)
-                self.mdd_dict[key] = curr_mddo
+                self.mddo_dict[key] = curr_mddo
             else:
-                curr_mddo = self.mdd_dict[key]
+                curr_mddo = self.mddo_dict[key]
             curr_mddo_list.append(curr_mddo)
 
         # find solution (paths) in joint mdd

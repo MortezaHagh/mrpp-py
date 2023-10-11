@@ -61,6 +61,7 @@ class IDGroups:
         r_groups = [[i] for i in self.robots_v]
         r_all_groups = r_groups[:]
         conflict_record_list = []
+        self.all_ict_costs = dict()
 
         # ------------------------------------------------------
         while not feasible:
@@ -71,8 +72,9 @@ class IDGroups:
                 if counter == 0:
                     ID_groups.append(FakeICTS(len(paths[i])-1))
                 else:
-                    ID_groups.append(ICTS(model=self.model, mddo_dict=self.mddo_dict, setting_mrpp=self.setting_mrpp,
-                                     as_list=as_groups[i], r_list=cg, all_paths=paths, fixed_path_ids=fixed_path_ids, plotter=self.plotter))
+                    ID_groups.append(ICTS(model=self.model, mddo_dict=self.mddo_dict, setting_mrpp=self.setting_mrpp, as_list=as_groups[i],
+                                          r_list=cg, all_paths=paths, fixed_path_ids=fixed_path_ids, all_ict_costs=self.all_ict_costs,
+                                          goal_max_ict_cost=None, plotter=self.plotter))
 
                     # update paths
                     for j in range(len(cg)):
@@ -209,48 +211,62 @@ class IDGroups:
 
         # g2 is fixed
         fixed_path_ids = coll_r_g_2[:]
+        gmictc = ID_groups[collison_group_ids[0]].curr_max_ict_cost
         f_as_groups = [self.as_list[i] for i in coll_r_g_1]
-        fix_id_g = ICTS(model=self.model, mddo_dict=self.mddo_dict, setting_mrpp=self.setting_mrpp, as_list=f_as_groups,
-                        r_list=coll_r_g_1, all_paths=paths, fixed_path_ids=fixed_path_ids, plotter=self.plotter)
+        fix_id_g = ICTS(model=self.model, mddo_dict=self.mddo_dict, setting_mrpp=self.setting_mrpp, as_list=f_as_groups, r_list=coll_r_g_1,
+                        all_paths=paths, fixed_path_ids=fixed_path_ids, all_ict_costs=self.all_ict_costs,
+                        goal_max_ict_cost=gmictc, plotter=self.plotter)
 
-        # update paths
-        for jj in range(len(coll_r_g_1)):
-            f_paths[coll_r_g_1[jj]] = fix_id_g.sol.paths[jj][:]
-
-        # eval
-        f_eval = EvaluateCollisions(self.model, f_paths, first_collision=False)
-
-        # check cost
-        flag_cost = False
-        if ID_groups[collison_group_ids[0]].curr_max_ict_cost < fix_id_g.curr_max_ict_cost:
-            flag_cost = True
-
-        # check feasibility
-        f_eval_coll_sets_list = [set(f) for f in f_eval.merged_coll_list]
-        if (set(eval.merged_coll_list[0]) in f_eval_coll_sets_list) or (flag_cost):
-            # g1 is fixed
-            f_paths = paths[:]
-            fix_success = False
-            fixed_path_ids = coll_r_g_1[:]
-            f_as_groups = [self.as_list[i] for i in coll_r_g_2]
-            fix_id_g = ICTS(model=self.model, mddo_dict=self.mddo_dict, setting_mrpp=self.setting_mrpp, as_list=f_as_groups,
-                            r_list=coll_r_g_2, all_paths=paths, fixed_path_ids=fixed_path_ids, plotter=self.plotter)
-
+        flag_cost_ok = True
+        flag_eval_ok = True
+        if fix_id_g.sol.paths:
             # update paths
-            for jj in range(len(coll_r_g_2)):
-                f_paths[coll_r_g_2[jj]] = fix_id_g.sol.paths[jj][:]
+            for jj in range(len(coll_r_g_1)):
+                f_paths[coll_r_g_1[jj]] = fix_id_g.sol.paths[jj][:]
 
             # eval
             f_eval = EvaluateCollisions(self.model, f_paths, first_collision=False)
 
             # check cost
-            flag_cost = False
-            if ID_groups[collison_group_ids[1]].curr_max_ict_cost == fix_id_g.curr_max_ict_cost:
-                flag_cost = True
+            if ID_groups[collison_group_ids[0]].curr_max_ict_cost < fix_id_g.curr_max_ict_cost:
+                flag_cost_ok = False
 
             # check feasibility
-            if (set(eval.merged_coll_list[0]) not in f_eval_coll_sets_list) and (not flag_cost):
-                fix_success = True
+            f_eval_coll_sets_list = [set(f) for f in f_eval.merged_coll_list]
+            if (set(eval.merged_coll_list[0]) in f_eval_coll_sets_list):
+                flag_eval_ok = False
+
+        if (not flag_eval_ok) or (not flag_cost_ok):
+            # g1 is fixed
+            f_paths = paths[:]
+            fix_success = False
+            fixed_path_ids = coll_r_g_1[:]
+            gmictc = ID_groups[collison_group_ids[1]].curr_max_ict_cost
+            f_as_groups = [self.as_list[i] for i in coll_r_g_2]
+            fix_id_g = ICTS(model=self.model, mddo_dict=self.mddo_dict, setting_mrpp=self.setting_mrpp, as_list=f_as_groups,
+                            r_list=coll_r_g_2, all_paths=paths, fixed_path_ids=fixed_path_ids, all_ict_costs=self.all_ict_costs,
+                            goal_max_ict_cost=gmictc, plotter=self.plotter)
+
+            flag_cost_ok = True
+            flag_eval_ok = True
+            if fix_id_g.sol.paths:
+                # update paths
+                for jj in range(len(coll_r_g_2)):
+                    f_paths[coll_r_g_2[jj]] = fix_id_g.sol.paths[jj][:]
+
+                # eval
+                f_eval = EvaluateCollisions(self.model, f_paths, first_collision=False)
+
+                # check cost
+                if ID_groups[collison_group_ids[1]].curr_max_ict_cost < fix_id_g.curr_max_ict_cost:
+                    flag_cost_ok = False
+
+                if (set(eval.merged_coll_list[0]) in f_eval_coll_sets_list):
+                    flag_eval_ok = False
+
+                # check feasibility
+                if (flag_eval_ok) and (flag_cost_ok):
+                    fix_success = True
 
         if fix_success:
             print("ICTSB-ID, solve conflict: suceeded!")

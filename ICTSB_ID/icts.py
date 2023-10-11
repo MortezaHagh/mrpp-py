@@ -8,7 +8,8 @@ from ICTSB_ID.mdd import find_paths_in_joint_mdd
 
 
 class ICTS:
-    def __init__(self, model, mddo_dict, setting_mrpp, as_list, r_list, all_paths, fixed_path_ids=[], plotter=None):
+    def __init__(self, model, mddo_dict, setting_mrpp, as_list, r_list, all_paths, fixed_path_ids=[],
+                 all_ict_costs=None, goal_max_ict_cost=False, plotter=None):
 
        # statistics
         self.n_closed = 0
@@ -21,11 +22,15 @@ class ICTS:
         self.n_unique = 0
 
         # model
+        self.r_list = r_list
         self.model = copy.deepcopy(model)
         self.model.robot_count = len(r_list)
-        self.r_list = r_list
         self.robots_v = [i for i in range(len(r_list))]
         self.model.robots = [self.model.robots[i] for i in r_list]
+
+        # setting
+        self.goal_max_ict_cost = goal_max_ict_cost
+        self.all_ict_costs = all_ict_costs
 
         # For ICTS
         self.mddo_dict = mddo_dict
@@ -54,10 +59,8 @@ class ICTS:
 
     def initialize(self):
 
-        # Initialize Astars
-        self.as_list = []
-        for i in range(self.model.robot_count):
-            self.as_list.append(AStar(copy.copy(self.model), i))
+        #
+        self.curr_max_ict_cost = None
 
         # run astars
         g_costs = []
@@ -80,7 +83,13 @@ class ICTS:
         self.curr_ict_cost = []
 
         # ICT
-        self.ict = ICT(g_costs)
+        ict_cost = []
+        for i, r_ind in enumerate(self.r_list):
+            if r_ind in self.all_ict_costs:
+               ict_cost.append(self.all_ict_costs[r_ind])
+            else:
+                ict_cost.append(g_costs[i])
+        self.ict = ICT(ict_cost)
 
     # icts ----------------------------------------------------------------
 
@@ -93,6 +102,10 @@ class ICTS:
             curr_ict_node = self.ict.get_ict_node()
             curr_ict_cost = curr_ict_node.path_costs[:]
             self.curr_max_ict_cost = max(curr_ict_cost)
+
+            if self.goal_max_ict_cost:
+                if self.goal_max_ict_cost < self.curr_max_ict_cost:
+                    break
 
             # check upper bound
             is_ub_valid = self.check_upper_bound(curr_ict_cost)

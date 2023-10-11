@@ -34,14 +34,14 @@ path_ICTSB = "/home/piotr/dev/MRPP/MRPP-Py/ICTSB/run_auto.py"
 path_ICTSB_ID = "/home/piotr/dev/MRPP/MRPP-Py/ICTSB_ID/run_auto.py"
 
 #
-os.system("python3 " + path_AStarMulti)
-os.system("python3 " + path_PEAStar)
-os.system("python3 " + path_EPEAStar)
-os.system("python3 " + path_EPEAStar + " " + "abst")
-os.system("python3 " + path_AstarMultiOD)
-os.system("python3 " + path_AstarMultiSID)
+# os.system("python3 " + path_AStarMulti)
+# os.system("python3 " + path_PEAStar)
+# os.system("python3 " + path_EPEAStar)
+# os.system("python3 " + path_EPEAStar + " " + "abst")
+# os.system("python3 " + path_AstarMultiOD)
+# os.system("python3 " + path_AstarMultiSID)
 os.system("python3 " + path_AstarMultiEID)
 os.system("python3 " + path_AstarMultiODEID)
-os.system("python3 " + path_MStar)
-os.system("python3 " + path_ICTSB)
+# os.system("python3 " + path_MStar)
+# os.system("python3 " + path_ICTSB)
 os.system("python3 " + path_ICTSB_ID)

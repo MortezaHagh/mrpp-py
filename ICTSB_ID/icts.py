@@ -64,8 +64,8 @@ class ICTS:
 
         # run astars
         g_costs = []
-        for i, ast in enumerate(self.as_list):
-            g_costs.append(ast.get_g_cost(ast.model.robot.start_node))
+        for i in self.robots_v:
+            g_costs.append(self.as_list[i].get_g_cost(self.model.robots[i].start_node))
 
         # upper bound
         self.upper_bound = (self.model.robot_count**2) * (self.model.nodes.count)
@@ -74,22 +74,20 @@ class ICTS:
         self.end_time = 0
         self.start_time = time.process_time()
 
-        # starts - goals
-        self.goal_nodes = [r.goal_node for r in self.model.robots]
-        self.start_nodes = [r.start_node for r in self.model.robots]
-
         # sol
         self.sol = SolM()
         self.curr_ict_cost = []
 
         # ICT
-        ict_cost = []
-        for i, r_ind in enumerate(self.r_list):
-            if r_ind in self.all_ict_costs:
-               ict_cost.append(self.all_ict_costs[r_ind])
-            else:
-                ict_cost.append(g_costs[i])
-        self.ict = ICT(ict_cost)
+        # ict_cost = []
+        # for i, r_ind in enumerate(self.r_list):
+        #     if r_ind in self.all_ict_costs:
+        #         ict_cost.append(self.all_ict_costs[r_ind])
+        #     else:
+        #         ict_cost.append(g_costs[i])
+        # self.ict = ICT(ict_cost)
+        self.ict = ICT(g_costs)
+
 
     # icts ----------------------------------------------------------------
 
@@ -102,6 +100,9 @@ class ICTS:
             curr_ict_node = self.ict.get_ict_node()
             curr_ict_cost = curr_ict_node.path_costs[:]
             self.curr_max_ict_cost = max(curr_ict_cost)
+
+            for i, r_ind in enumerate(self.r_list):
+                self.all_ict_costs[r_ind] = curr_ict_cost[i]
 
             if self.goal_max_ict_cost:
                 if self.goal_max_ict_cost < self.curr_max_ict_cost:

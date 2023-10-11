@@ -69,9 +69,9 @@ class IDGroups:
             as_groups = [[self.as_list[i] for i in g] for g in r_groups]
             for i, cg in enumerate(r_groups):
                 if counter == 0:
-                    ID_groups.append(FakeICTS(len(paths[i])))
+                    ID_groups.append(FakeICTS(len(paths[i])-1))
                 else:
-                    ID_groups.append(ICTS(model=self.model, mddo_disct=self.mddo_disct, setting_mrpp=self.setting_mrpp,
+                    ID_groups.append(ICTS(model=self.model, mddo_dict=self.mddo_dict, setting_mrpp=self.setting_mrpp,
                                      as_list=as_groups[i], r_list=cg, all_paths=paths, fixed_path_ids=fixed_path_ids, plotter=self.plotter))
 
                     # update paths
@@ -144,7 +144,7 @@ class IDGroups:
 
         #
         self.robots_v = list(range(self.model.robot_count))
-        self.mddo_disct = {}
+        self.mddo_dict = {}
 
         # plot
         self.plotter = None
@@ -210,7 +210,7 @@ class IDGroups:
         # g2 is fixed
         fixed_path_ids = coll_r_g_2[:]
         f_as_groups = [self.as_list[i] for i in coll_r_g_1]
-        fix_id_g = ICTS(model=self.model, mddo_disct=self.mddo_disct, setting_mrpp=self.setting_mrpp, as_list=f_as_groups,
+        fix_id_g = ICTS(model=self.model, mddo_dict=self.mddo_dict, setting_mrpp=self.setting_mrpp, as_list=f_as_groups,
                         r_list=coll_r_g_1, all_paths=paths, fixed_path_ids=fixed_path_ids, plotter=self.plotter)
 
         # update paths
@@ -233,7 +233,7 @@ class IDGroups:
             fix_success = False
             fixed_path_ids = coll_r_g_1[:]
             f_as_groups = [self.as_list[i] for i in coll_r_g_2]
-            fix_id_g = ICTS(model=self.model, mddo_disct=self.mddo_disct, setting_mrpp=self.setting_mrpp, as_list=f_as_groups,
+            fix_id_g = ICTS(model=self.model, mddo_dict=self.mddo_dict, setting_mrpp=self.setting_mrpp, as_list=f_as_groups,
                             r_list=coll_r_g_2, all_paths=paths, fixed_path_ids=fixed_path_ids, plotter=self.plotter)
 
             # update paths

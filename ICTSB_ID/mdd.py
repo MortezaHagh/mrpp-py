@@ -38,8 +38,8 @@ class MDD:
         #
         if prev_mdd:
             if (prev_mdd.depth < depth):  # todo
-                if (prev_mdd.id == id):  # todo
-                    self.generate_mdd(model, prev_mdd.bfso)
+                # if (prev_mdd.id == id):  # todo
+                self.generate_mdd(model, prev_mdd.bfso)
         else:
             self.generate_mdd(model)
 
@@ -130,7 +130,7 @@ def find_paths_in_joint_mdd(mddo_list, fixed_paths, other_paths):
     # check feasibility
     for mddo in mddo_list:
         if not mddo.mdd:
-            return False
+            return False, []
 
     # init
     depths = []

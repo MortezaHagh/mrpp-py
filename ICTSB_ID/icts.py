@@ -8,7 +8,7 @@ from ICTSB_ID.mdd import find_paths_in_joint_mdd
 
 
 class ICTS:
-    def __init__(self, model, mddo_disct, setting_mrpp, as_list, r_list, all_paths, fixed_path_ids=[], plotter=None):
+    def __init__(self, model, mddo_dict, setting_mrpp, as_list, r_list, all_paths, fixed_path_ids=[], plotter=None):
 
        # statistics
         self.n_closed = 0
@@ -28,7 +28,7 @@ class ICTS:
         self.model.robots = [self.model.robots[i] for i in r_list]
 
         # For ICTS
-        self.mddo_dict = mddo_disct
+        self.mddo_dict = mddo_dict
 
         # all_paths- fixed_paths
         self.all_paths = all_paths

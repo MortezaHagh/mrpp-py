@@ -200,13 +200,13 @@ class IDGroups:
         f_eval = EvaluateCollisions(self.model, f_paths, first_collision=False)
 
         # check cost
-        flag_cost = False
+        flag_cost_ok = True
         if ID_groups[collison_group_ids[0]].top_nodej.f_cost < fix_id_g.top_nodej.f_cost:
-            flag_cost = True
+            flag_cost = False
 
         # check feasibility
         f_eval_coll_sets_list = [set(f) for f in f_eval.merged_coll_list]
-        if (set(eval.merged_coll_list[0]) in f_eval_coll_sets_list) or (flag_cost):
+        if (set(eval.merged_coll_list[0]) in f_eval_coll_sets_list) or (not flag_cost_ok):
             # g1 is fixed
             f_paths = paths[:]
             fix_success = False
@@ -223,12 +223,12 @@ class IDGroups:
             f_eval = EvaluateCollisions(self.model, f_paths, first_collision=False)
 
             # check cost
-            flag_cost = False
+            flag_cost_ok = False
             if ID_groups[collison_group_ids[1]].top_nodej.f_cost == fix_id_g.top_nodej.f_cost:
-                flag_cost = True
+                flag_cost_ok = True
 
             # check feasibility
-            if (set(eval.merged_coll_list[0]) not in f_eval_coll_sets_list) and (not flag_cost):
+            if (set(eval.merged_coll_list[0]) not in f_eval_coll_sets_list) and (flag_cost_ok):
                 fix_success = True
 
         if fix_success:

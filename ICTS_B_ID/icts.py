@@ -104,7 +104,6 @@ class ICTS:
             if self.goal_max_ict_cost:
                 if self.goal_max_ict_cost < self.curr_max_ict_cost:
                     break
-            
             else:
                 for i, r_ind in enumerate(self.r_list):
                     self.all_ict_costs[r_ind] = curr_ict_cost[i]

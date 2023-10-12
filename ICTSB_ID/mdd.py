@@ -257,9 +257,11 @@ def check_coll_with_fixes_paths(curr_node, curr_depth, curr_preds_nodes, fixed_p
             new_step = min(step, max_step)
             if node == fp[new_step]:    # collision type 2
                 flag = False
+                break
             elif node == fp[new_step-1]:    # collision type 1
                 if p_node == fp[new_step]:
                     flag = False
+                    break
         if flag:
             final_pred_nodes.append(node)
 

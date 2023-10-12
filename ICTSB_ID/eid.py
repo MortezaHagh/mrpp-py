@@ -217,8 +217,8 @@ class IDGroups:
                         all_paths=paths, fixed_path_ids=fixed_path_ids, all_ict_costs=self.all_ict_costs,
                         goal_max_ict_cost=gmictc, plotter=self.plotter)
 
-        flag_cost_ok = True
-        flag_eval_ok = True
+        flag_cost_ok = False
+        flag_eval_ok = False
         if fix_id_g.sol.paths:
             # update paths
             for jj in range(len(coll_r_g_1)):
@@ -228,13 +228,13 @@ class IDGroups:
             f_eval = EvaluateCollisions(self.model, f_paths, first_collision=False)
 
             # check cost
-            if ID_groups[collison_group_ids[0]].curr_max_ict_cost < fix_id_g.curr_max_ict_cost:
-                flag_cost_ok = False
+            if ID_groups[collison_group_ids[0]].curr_max_ict_cost >= fix_id_g.curr_max_ict_cost:
+                flag_cost_ok = True
 
             # check feasibility
             f_eval_coll_sets_list = [set(f) for f in f_eval.merged_coll_list]
-            if (set(eval.merged_coll_list[0]) in f_eval_coll_sets_list):
-                flag_eval_ok = False
+            if (set(eval.merged_coll_list[0]) not in f_eval_coll_sets_list):
+                flag_eval_ok = True
 
         if (not flag_eval_ok) or (not flag_cost_ok):
             # g1 is fixed
@@ -247,8 +247,8 @@ class IDGroups:
                             r_list=coll_r_g_2, all_paths=paths, fixed_path_ids=fixed_path_ids, all_ict_costs=self.all_ict_costs,
                             goal_max_ict_cost=gmictc, plotter=self.plotter)
 
-            flag_cost_ok = True
-            flag_eval_ok = True
+            flag_cost_ok = False
+            flag_eval_ok = False
             if fix_id_g.sol.paths:
                 # update paths
                 for jj in range(len(coll_r_g_2)):
@@ -258,11 +258,13 @@ class IDGroups:
                 f_eval = EvaluateCollisions(self.model, f_paths, first_collision=False)
 
                 # check cost
-                if ID_groups[collison_group_ids[1]].curr_max_ict_cost < fix_id_g.curr_max_ict_cost:
-                    flag_cost_ok = False
+                if ID_groups[collison_group_ids[1]].curr_max_ict_cost >= fix_id_g.curr_max_ict_cost:
+                    flag_cost_ok = True
 
-                if (set(eval.merged_coll_list[0]) in f_eval_coll_sets_list):
-                    flag_eval_ok = False
+                # check feasibility
+                f_eval_coll_sets_list = [set(f) for f in f_eval.merged_coll_list]
+                if (set(eval.merged_coll_list[0]) not in f_eval_coll_sets_list):
+                    flag_eval_ok = True
 
                 # check feasibility
                 if (flag_eval_ok) and (flag_cost_ok):

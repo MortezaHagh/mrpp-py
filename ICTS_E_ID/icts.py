@@ -21,6 +21,9 @@ class ICTS:
         self.n_final_open = 0
         self.n_unique = 0
 
+        # settings
+        self.max_time = setting_mrpp["max_time"]
+
         # model
         self.r_list = r_list
         self.model = copy.deepcopy(model)
@@ -33,6 +36,7 @@ class ICTS:
         self.all_ict_costs = all_ict_costs
         self.mddo_dict = mddo_dict
         self.start_time = start_time
+        self.curr_max_ict_cost = None
 
         # all_paths- fixed_paths
         self.all_paths = all_paths
@@ -50,13 +54,7 @@ class ICTS:
         print("ICTS: starting MRPP", self.r_list)
         self.icts()
 
-        # end process time
-        self.end_time = time.process_time()
-
     def initialize(self):
-
-        #
-        self.curr_max_ict_cost = None
 
         # run astars
         g_costs = []
@@ -86,6 +84,10 @@ class ICTS:
 
         succeeded = False
         while (len(self.ict.open) > 0):
+
+            # check time
+            if (time.process_time() - self.start_time) > self.max_time:
+                break
 
             # get ict node and update
             curr_ict_node = self.ict.get_ict_node()

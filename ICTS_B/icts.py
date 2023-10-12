@@ -23,6 +23,9 @@ class ICTS:
         self.n_final_open = 0
         self.n_unique = 0
 
+        # settings
+        self.max_time = setting_mrpp["max_time"]
+
         # model
         self.model = model
         self.robots_v = list(range(self.model.robot_count))

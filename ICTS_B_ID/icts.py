@@ -9,7 +9,7 @@ from ICTS_B_ID.mdd import find_paths_in_joint_mdd
 
 class ICTS:
     def __init__(self, model, mddo_dict, setting_mrpp, as_list, r_list, all_paths, fixed_path_ids=[],
-                 all_ict_costs=None, goal_max_ict_cost=False, plotter=None):
+                 all_ict_costs=None, goal_max_ict_cost=False, start_time=None):
 
        # statistics
         self.n_closed = 0
@@ -20,6 +20,8 @@ class ICTS:
         self.n_expanded_3 = 0
         self.n_final_open = 0
         self.n_unique = 0
+        # settings
+        self.max_time = setting_mrpp["max_time"]
 
         # model
         self.r_list = r_list
@@ -28,12 +30,12 @@ class ICTS:
         self.robots_v = [i for i in range(len(r_list))]
         self.model.robots = [self.model.robots[i] for i in r_list]
 
-        # setting
+        # For ICTS
         self.goal_max_ict_cost = goal_max_ict_cost
         self.all_ict_costs = all_ict_costs
-
-        # For ICTS
         self.mddo_dict = mddo_dict
+        self.start_time = start_time
+        self.curr_max_ict_cost = None
 
         # all_paths- fixed_paths
         self.all_paths = all_paths
@@ -45,22 +47,13 @@ class ICTS:
         self.as_list = as_list
 
         # initialize
-        print("initializing MRPP ... ")
         self.initialize()
 
         # solve_mrpp
-        print("starting MRPP", self.r_list)
-        print(" ---------------------- ")
+        print("ICTS: starting MRPP", self.r_list)
         self.icts()
 
-        # end process time
-        self.end_time = time.process_time()
-        self.sol.proc_time = round(self.end_time - self.start_time, 4)
-
     def initialize(self):
-
-        #
-        self.curr_max_ict_cost = None
 
         # run astars
         g_costs = []
@@ -69,10 +62,6 @@ class ICTS:
 
         # upper bound
         self.upper_bound = (self.model.robot_count**2) * (self.model.nodes.count)
-
-        # start process time
-        self.end_time = 0
-        self.start_time = time.process_time()
 
         # sol
         self.sol = SolM()
@@ -94,6 +83,10 @@ class ICTS:
 
         succeeded = False
         while (len(self.ict.open) > 0):
+
+            # check time
+            if (time.process_time() - self.start_time) > self.max_time:
+                break
 
             # get ict node and update
             curr_ict_node = self.ict.get_ict_node()
@@ -124,10 +117,11 @@ class ICTS:
 
         #
         if succeeded:
-            print("mrpp: succeeded")
+            # print("mrpp: succeeded")
             self.final_path(paths_c)
         else:
-            print("mrpp: failed")
+            # print("mrpp: failed")
+            pass
 
     # ----------------------------------------------------------------
 

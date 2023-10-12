@@ -21,6 +21,7 @@
         "increase_cost": false,
         "after_reached": true,
         "k2": -1,
-        "rc_coeff": 1.0
+        "rc_coeff": 1.0,
+        "max_time": 60
     }
 }

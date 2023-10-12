@@ -10,7 +10,7 @@ class BFS:
         self.pred_tree_dict = defaultdict(set)
         self.pred_tree_next_dict = defaultdict(set)
         self.front_set = set()
-        self.front_pred_dict = defaultdict(set)
+        # self.front_pred_dict = defaultdict(set)
         self.front_list = []
 
         #
@@ -81,7 +81,7 @@ class MDD:
                         bfso.visited_set.add(succ_front)
                 if next_depth == self.depth + 1:
                     bfso.front_set.add(succ_front)
-                    bfso.front_pred_dict[succ_front].add(current_front)
+                    # bfso.front_pred_dict[succ_front].add(current_front)
                     bfso.pred_tree_next_dict[succ_front].add(current_front)
 
         new_front_list = list(bfso.front_set)

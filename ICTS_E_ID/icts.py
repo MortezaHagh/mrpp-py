@@ -104,7 +104,6 @@ class ICTS:
             if self.goal_max_ict_cost:
                 if self.goal_max_ict_cost < self.curr_max_ict_cost:
                     break
-            
             else:
                 for i, r_ind in enumerate(self.r_list):
                     self.all_ict_costs[r_ind] = curr_ict_cost[i]
@@ -142,9 +141,9 @@ class ICTS:
                 prev_key = (ind_r, c-1)
                 if prev_key in self.mddo_dict:
                     prev_mdd = self.mddo_dict[prev_key]
-                    curr_mddo = MDD(model=self.model, id=i, depth=c, prev_mdd=prev_mdd)
+                    curr_mddo = MDD(model=self.model, id=i, depth=c, prev_mdd=prev_mdd, astaro=self.as_list[i])
                 else:
-                    curr_mddo = MDD(model=self.model, id=i, depth=c, prev_mdd=None)
+                    curr_mddo = MDD(model=self.model, id=i, depth=c, prev_mdd=None, astaro=self.as_list[i])
                 self.mddo_dict[key] = curr_mddo
             else:
                 curr_mddo = self.mddo_dict[key]

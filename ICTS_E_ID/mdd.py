@@ -21,17 +21,11 @@ class BFS:
             self.pred_tree_dict = bfso.pred_tree_next_dict
             self.pred_tree_next_dict = bfso.pred_tree_next_dict
 
-
-init_path = []
-init_bfso = BFS(0)
-init_bfso.depth = len(init_path)-1
-
-
 # ----------------------------------------------------------------
 
 
 class MDD:
-    def __init__(self, model, id, depth, prev_mdd=None):
+    def __init__(self, model, id, depth, prev_mdd=None, astaro=None):
         self.id = id
         self.depth = depth
         self.bfso = {}
@@ -44,14 +38,14 @@ class MDD:
         if prev_mdd:
             if (prev_mdd.depth < depth):  # todo
                 # if (prev_mdd.id == id):  # todo
-                self.generate_mdd(model, prev_mdd.bfso)
+                self.generate_mdd(model=model, prev_bfso=prev_mdd.bfso, astaro=astaro)
         else:
-            self.generate_mdd(model)
+            self.generate_mdd(model=model, astaro=astaro)
 
     # -----------------------------------------------------
 
-    def generate_mdd(self, model, prev_bfso=None):
-        cur_bfso = self.generate_mdd_to_depth(model, prev_bfso)
+    def generate_mdd(self, model, prev_bfso=None, astaro=None):
+        cur_bfso = self.generate_mdd_to_depth(model=model, prev_bfso=prev_bfso, astaro=astaro)
         self.bfso = cur_bfso
 
         # mdd from bfs
@@ -59,14 +53,14 @@ class MDD:
         # if (self.bfs2mdd()):
         #     self.generate_levels()
 
-    def generate_mdd_to_depth(self, model, prev_bfso=None):
+    def generate_mdd_to_depth(self, model, prev_bfso=None, astaro=None):
         if prev_bfso is None:
             prev_bfso = BFS(depth=0)
             prev_bfso.front_list.append((self.start_node, 0))
-        cur_bfso = self.bfs_operation(model, prev_bfso)
+        cur_bfso = self.bfs_operation(model, prev_bfso, astaro)
         return cur_bfso
 
-    def bfs_operation(self, model, bfso_i):
+    def bfs_operation(self, model, bfso_i, astaro=None):
         bfso = BFS(self.depth, copy.deepcopy(bfso_i))
         front_list = bfso.front_list[:]
 
@@ -75,7 +69,10 @@ class MDD:
             cur_node, cur_depth = current_front
             next_depth = cur_depth + 1
 
-            successors = model.neighbors[cur_node]
+            successorso = model.neighbors[cur_node]
+            if astaro:
+                successors = [s for s in successorso if astaro.get_g_cost(s.node) <= (self.depth+2)]
+
             succ_fronts = [(s.node, next_depth) for s in successors]
             succ_fronts.append((cur_node, next_depth))
             for succ_front in succ_fronts:

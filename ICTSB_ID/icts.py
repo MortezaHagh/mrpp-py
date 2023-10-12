@@ -104,10 +104,10 @@ class ICTS:
             if self.goal_max_ict_cost:
                 if self.goal_max_ict_cost < self.curr_max_ict_cost:
                     break
-
-            #
-            for i, r_ind in enumerate(self.r_list):
-                self.all_ict_costs[r_ind] = curr_ict_cost[i]
+            
+            else:
+                for i, r_ind in enumerate(self.r_list):
+                    self.all_ict_costs[r_ind] = curr_ict_cost[i]
 
             # check upper bound
             is_ub_valid = self.check_upper_bound(curr_ict_cost)

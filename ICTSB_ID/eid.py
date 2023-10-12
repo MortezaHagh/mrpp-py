@@ -209,9 +209,17 @@ class IDGroups:
         coll_r_g_1 = r_all_groups[collison_group_ids[0]]
         coll_r_g_2 = r_all_groups[collison_group_ids[1]]
 
+        #
+        c1 = ID_groups[collison_group_ids[0]].curr_max_ict_cost
+        c2 = ID_groups[collison_group_ids[1]].curr_max_ict_cost
+        gmictcs = [c1, c2]
+
+        #
+        max_feas_cost = max(gmictcs)
+
         # g2 is fixed
         fixed_path_ids = coll_r_g_2[:]
-        gmictc = ID_groups[collison_group_ids[0]].curr_max_ict_cost
+        gmictc = max_feas_cost  # gmictcs[0]
         f_as_groups = [self.as_list[i] for i in coll_r_g_1]
         fix_id_g = ICTS(model=self.model, mddo_dict=self.mddo_dict, setting_mrpp=self.setting_mrpp, as_list=f_as_groups, r_list=coll_r_g_1,
                         all_paths=paths, fixed_path_ids=fixed_path_ids, all_ict_costs=self.all_ict_costs,
@@ -228,7 +236,7 @@ class IDGroups:
             f_eval = EvaluateCollisions(self.model, f_paths, first_collision=False)
 
             # check cost
-            if ID_groups[collison_group_ids[0]].curr_max_ict_cost >= fix_id_g.curr_max_ict_cost:
+            if gmictc >= fix_id_g.curr_max_ict_cost:
                 flag_cost_ok = True
 
             # check feasibility
@@ -241,7 +249,7 @@ class IDGroups:
             f_paths = paths[:]
             fix_success = False
             fixed_path_ids = coll_r_g_1[:]
-            gmictc = ID_groups[collison_group_ids[1]].curr_max_ict_cost
+            gmictc = max_feas_cost  # gmictcs[1]
             f_as_groups = [self.as_list[i] for i in coll_r_g_2]
             fix_id_g = ICTS(model=self.model, mddo_dict=self.mddo_dict, setting_mrpp=self.setting_mrpp, as_list=f_as_groups,
                             r_list=coll_r_g_2, all_paths=paths, fixed_path_ids=fixed_path_ids, all_ict_costs=self.all_ict_costs,
@@ -258,7 +266,7 @@ class IDGroups:
                 f_eval = EvaluateCollisions(self.model, f_paths, first_collision=False)
 
                 # check cost
-                if ID_groups[collison_group_ids[1]].curr_max_ict_cost >= fix_id_g.curr_max_ict_cost:
+                if gmictc >= fix_id_g.curr_max_ict_cost:
                     flag_cost_ok = True
 
                 # check feasibility

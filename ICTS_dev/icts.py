@@ -35,7 +35,6 @@ class ICTS:
 
         # end process time
         self.end_time = time.process_time()
-        self.sol.proc_time = round(self.end_time - self.start_time, 4)
 
     def initialize(self):
 
@@ -59,7 +58,6 @@ class ICTS:
         self.upper_bound = (self.model.robot_count**2) * (self.model.nodes.count)
 
         # start process time
-        self.end_time = 0
         self.start_time = time.process_time()
 
         # starts - goals

@@ -54,16 +54,16 @@ class ICT:
             self.closed.append(new_path_costs)
         else:
             raise
-            max_cost = max(ict_node.path_costs)
-            max_ind = ict_node.path_costs.index(max_cost)
-            new_path_costs = ict_node.path_costs[:]
-            new_path_costs[min_ind] += self.cost_step
-            new_successor = ICTNode(new_path_costs)
-            if new_path_costs not in self.closed:
-                self.open.append(new_successor)
-                self.closed.append(new_path_costs)
-            else:
-                raise
+            # max_cost = max(ict_node.path_costs)
+            # max_ind = ict_node.path_costs.index(max_cost)
+            # new_path_costs = ict_node.path_costs[:]
+            # new_path_costs[min_ind] += self.cost_step
+            # new_successor = ICTNode(new_path_costs)
+            # if new_path_costs not in self.closed:
+            #     self.open.append(new_successor)
+            #     self.closed.append(new_path_costs)
+            # else:
+            #     raise
 
 
 class ICTNode:

@@ -21,7 +21,6 @@ class BFS:
             self.pred_tree_dict = bfso.pred_tree_next_dict
             self.pred_tree_next_dict = bfso.pred_tree_next_dict
 
-
 # ----------------------------------------------------------------
 
 

@@ -74,7 +74,7 @@ class IDGroups:
                 else:
                     ID_groups.append(ICTS(model=self.model, mddo_dict=self.mddo_dict, setting_mrpp=self.setting_mrpp, as_list=as_groups[i],
                                           r_list=cg, all_paths=paths, fixed_path_ids=fixed_path_ids, all_ict_costs=self.all_ict_costs,
-                                          goal_max_ict_cost=None, plotter=self.plotter))
+                                          goal_max_ict_cost=None, start_time=self.start_time))
 
                     # update paths
                     for j in range(len(cg)):
@@ -204,6 +204,10 @@ class IDGroups:
         self.n_unique += ID_groups.n_unique
 
     def solve_conflicts(self, ID_groups, paths, r_all_groups, collison_group_ids, eval):
+
+        print("ICTS: Solving conflicts", collison_group_ids)
+
+        #
         fix_success = True
         f_paths = paths[:]
         coll_r_g_1 = r_all_groups[collison_group_ids[0]]
@@ -223,7 +227,7 @@ class IDGroups:
         f_as_groups = [self.as_list[i] for i in coll_r_g_1]
         fix_id_g = ICTS(model=self.model, mddo_dict=self.mddo_dict, setting_mrpp=self.setting_mrpp, as_list=f_as_groups, r_list=coll_r_g_1,
                         all_paths=paths, fixed_path_ids=fixed_path_ids, all_ict_costs=self.all_ict_costs,
-                        goal_max_ict_cost=gmictc, plotter=self.plotter)
+                        goal_max_ict_cost=gmictc, start_time=self.start_time)
 
         flag_cost_ok = False
         flag_eval_ok = False
@@ -253,7 +257,7 @@ class IDGroups:
             f_as_groups = [self.as_list[i] for i in coll_r_g_2]
             fix_id_g = ICTS(model=self.model, mddo_dict=self.mddo_dict, setting_mrpp=self.setting_mrpp, as_list=f_as_groups,
                             r_list=coll_r_g_2, all_paths=paths, fixed_path_ids=fixed_path_ids, all_ict_costs=self.all_ict_costs,
-                            goal_max_ict_cost=gmictc, plotter=self.plotter)
+                            goal_max_ict_cost=gmictc, start_time=self.start_time)
 
             flag_cost_ok = False
             flag_eval_ok = False
@@ -279,13 +283,13 @@ class IDGroups:
                     fix_success = True
 
         if fix_success:
-            print("ICTSB-ID, solve conflict: suceeded!")
+            print("ICTS, solve conflict: suceeded!")
         else:
-            print("ICTSB-ID, solve conflict: failed!")
+            print("ICTS, solve conflict: failed!")
 
         return fix_success, f_paths
 
     def display_info(self, merged_coll_list, counter, r_groups):
-        print("ICTSB-ID, collisions:", merged_coll_list)
-        print("ICTSB-ID, r_groups:", r_groups)
-        print("ICTSB-ID, ==================================== ")
+        print("ICTS, collisions:", merged_coll_list)
+        print("ICTS, r_groups:", r_groups)
+        print("ICTS, ----------------------- ")

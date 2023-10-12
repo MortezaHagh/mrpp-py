@@ -59,10 +59,6 @@ class ICTS:
         self.end_time = 0
         self.start_time = time.process_time()
 
-        # starts - goals
-        self.goal_nodes = [r.goal_node for r in self.model.robots]
-        self.start_nodes = [r.start_node for r in self.model.robots]
-
         # sol
         self.sol = SolM()
         self.curr_ict_cost = []

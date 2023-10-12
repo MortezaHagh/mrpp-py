@@ -200,9 +200,6 @@ class AstarMultiODID:
         r_neigh_nodes = [n.node for n in self.model.neighbors[r_node]]
         r_neigh_nodes.append(r_node)
 
-        if c_nodes[0] == 583:
-            pass
-
         # filter
         for neighbor_node in r_neigh_nodes:
             c_flag = True

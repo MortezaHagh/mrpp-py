@@ -69,20 +69,18 @@ class MDD:
             cur_node, cur_depth = current_front
             next_depth = cur_depth + 1
 
-            successorso = model.neighbors[cur_node]
-            if astaro:
-                successors = [s for s in successorso if astaro.get_g_cost(s.node) <= (self.depth+2)]
-
+            successors = model.neighbors[cur_node]
             succ_fronts = [(s.node, next_depth) for s in successors]
             succ_fronts.append((cur_node, next_depth))
             for succ_front in succ_fronts:
-                if next_depth <= self.depth:
+                if (next_depth <= self.depth) and (astaro.get_g_cost(succ_front[0]) <= (self.depth+1-succ_front[1])):
                     bfso.pred_tree_dict[succ_front].add(current_front)
                     bfso.pred_tree_next_dict[succ_front].add(current_front)
                     if not succ_front in bfso.visited_set:
                         front_list.append(succ_front)
                         bfso.visited_set.add(succ_front)
-                if next_depth == self.depth + 1:
+                # if next_depth == self.depth + 1:
+                else:
                     bfso.front_set.add(succ_front)
                     # bfso.front_pred_dict[succ_front].add(current_front)
                     bfso.pred_tree_next_dict[succ_front].add(current_front)

@@ -1,10 +1,10 @@
 import time
 import copy
-from ICTSB.ict import ICT
-from ICTSB.mdd import MDD
+from ICTS_B.ict import ICT
+from ICTS_B.mdd import MDD
 from common.astar import AStar
 from common.support import SolM
-from ICTSB.mdd import find_paths_in_joint_mdd
+from ICTS_B.mdd import find_paths_in_joint_mdd
 
 
 class ICTS:

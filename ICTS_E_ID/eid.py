@@ -3,7 +3,7 @@ import copy
 from common.astar import AStar
 from common.support import SolM
 from common.plottingM import Plotter
-from ICTSB_ID.icts import ICTS
+from ICTS_E_ID.icts import ICTS
 from common.evaluate_collision import EvaluateCollisions
 
 

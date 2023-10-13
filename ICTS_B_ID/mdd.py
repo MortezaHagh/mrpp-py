@@ -36,8 +36,8 @@ class MDD:
 
         #
         if prev_mdd:
-            if (prev_mdd.depth < depth):  # todo
-                # if (prev_mdd.id == id):  # todo
+            if (prev_mdd.depth < depth):
+                # if (prev_mdd.id == id):
                 self.generate_mdd(model, prev_mdd.bfso)
         else:
             self.generate_mdd(model)

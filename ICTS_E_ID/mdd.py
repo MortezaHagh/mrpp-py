@@ -36,8 +36,8 @@ class MDD:
 
         #
         if prev_mdd:
-            if (prev_mdd.depth < depth):  # todo
-                # if (prev_mdd.id == id):  # todo
+            if (prev_mdd.depth < depth):
+                # if (prev_mdd.id == id):
                 self.generate_mdd(model=model, prev_bfso=prev_mdd.bfso, astaro=astaro)
         else:
             self.generate_mdd(model=model, astaro=astaro)
@@ -73,7 +73,7 @@ class MDD:
             succ_fronts = [(s.node, next_depth) for s in successors]
             succ_fronts.append((cur_node, next_depth))
             for succ_front in succ_fronts:
-                if (next_depth <= self.depth) and (astaro.get_g_cost(succ_front[0]) <= (self.depth+1-succ_front[1])):
+                if (next_depth <= self.depth) and (astaro.get_g_cost(succ_front[0]) <= (self.depth+0-succ_front[1])):
                     bfso.pred_tree_dict[succ_front].add(current_front)
                     bfso.pred_tree_next_dict[succ_front].add(current_front)
                     if not succ_front in bfso.visited_set:
@@ -234,13 +234,17 @@ def get_joint_successors(mddo_list, curr_nodej, curr_depth, fixed_paths, other_p
 def sort_successors(curr_nodej, joint_successors, curr_depth, other_paths):
 
     n_pred_colls = []
+    feas_succs = []
     for succ in joint_successors:
         n_coll = cal_pred_collisions(curr_nodej, succ, curr_depth, other_paths)
         n_pred_colls.append(n_coll)
+        if n_coll == 0:
+            feas_succs.append(succ)
 
+    # # todo
     sort_inds = np.argsort(n_pred_colls)
     sorted_successors = [joint_successors[i] for i in sort_inds]
-    return sorted_successors
+    return sorted_successors  # sorted_successors feas_succs
 
 
 def check_coll_with_fixes_paths(curr_node, curr_depth, curr_preds_nodes, fixed_paths):

@@ -174,7 +174,7 @@ class AstarMultiOD:
     def select_top_node(self):
         c, top_node = heappop(self.heap_open)
         self.top_nodej = top_node
-        if top_node.last_r == self.model.robot_count:  # todo
+        if top_node.last_r == self.model.robot_count:
             self.closed_hashs.append(top_node.hasho)
             self.n_closed += 1
         return True
@@ -262,9 +262,6 @@ class AstarMultiOD:
             if new_nodej.last_r == self.model.robot_count:
                 new_nodej.m_hasho = neigh_hash
                 new_nodej.m_node = f_nodes
-                # [is_collide, robots_st] = self.check_coll(new_nodej) // todo
-                # if (is_collide):
-                #     continue
             self.n_expanded_2 += 1
             self.update_open(new_nodej)
 

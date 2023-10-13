@@ -192,7 +192,6 @@ class IDGroups:
                 if not set(r_coll_g).isdisjoint(set(r_all_g)):
                     collison_group_ids.append(i_rpg)
                     r_groups[-1] = list(set(r_groups[rg_ind]).union(set(r_all_g)))
-                    # break # imp todo
         collison_group_ids = list(set(collison_group_ids))
         return collison_group_ids, r_groups
 

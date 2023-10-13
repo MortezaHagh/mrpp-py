@@ -171,7 +171,7 @@ class AstarMultiODID:
         try:
             c, top_node = heappop(self.heap_open)
             self.top_nodej = top_node
-            if top_node.last_r == self.robot_count:  # todo
+            if top_node.last_r == self.robot_count:
                 self.closed_hashs.append(top_node.hasho)
                 self.n_closed += 1
         except:
@@ -270,9 +270,6 @@ class AstarMultiODID:
             # check collision
             is_collide_fixed_paths = self.check_coll_with_fixes_paths(new_nodej)
             if not is_collide_fixed_paths:
-                # [is_collide, robots_st] = self.check_coll(new_nodej) // todo
-                # if (is_collide):
-                #     continue
                 self.n_expanded_2 += 1
                 self.update_open(new_nodej)
 

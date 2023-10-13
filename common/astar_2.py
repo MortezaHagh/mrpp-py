@@ -26,6 +26,12 @@ class AStar:
         self.p_nodes = [None for i in range(self.model.nodes.count)]
         self.g_costs = [None for i in range(self.model.nodes.count)]
 
+        # run astar for start node
+        self.initialize(self.model.robot.start_node)
+        self.astar()
+        self.p_nodes[self.model.robot.start_node] = self.top_node.p_node
+        self.g_costs[self.model.robot.start_node] = self.top_node.g_cost
+
         # for all nodes
         for i in range(self.model.nodes.count):
             if i in self.model.obsts.nodes:
@@ -80,8 +86,9 @@ class AStar:
             if not flag_top_search:
                 return
 
-        # optimal paths
-        self.path_nodes = self.optimal_path(self.start_node)
+        if self.start_node==self.model.robot.start_node:
+            # optimal paths
+            self.path_nodes = self.optimal_path(self.start_node)
 
         # # create sol
         # self.create_sol()

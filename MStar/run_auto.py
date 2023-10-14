@@ -20,14 +20,14 @@ setting_result = settings["setting_result"]
 setting_model = settings["setting_model"]
 setting_method = settings["setting_method"]
 setting_result["mrpp"] = "MStar"
-
 setting_result["id"] = "3"
+
 print(" ==========================" + setting_result["mrpp"] + "========================== " )
 
 # ---------------------------------------------------------
 
 # model
-model = CreateMultiModel(setting_model, map_id=setting_result["map_id"], nr=setting_result["nr"], has_dynamic_obsts=False, use_rnd=False)
+model = CreateMultiModel(setting_model, map_id=setting_result["map_id"], nr=setting_result["nr"])
 
 # Mstar
 mrpp_obj = Mstar(model, setting_method)

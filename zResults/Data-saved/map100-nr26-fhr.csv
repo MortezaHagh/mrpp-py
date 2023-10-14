@@ -1,3 +1,0 @@
-id,method,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed
-7,AstarMultiODEID,44,617,0.1896,3921,3921,0,1635,2286,10,1255,734
-8.2,ICTS-E-ID,44,622,1.069,7,0,0,0,0,0,0,0

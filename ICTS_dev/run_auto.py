@@ -21,12 +21,13 @@ setting_model = settings["setting_model"]
 setting_method = settings["setting_method"]
 setting_result["mrpp"] = "ICTS-Dev"
 setting_result["id"] = "12"
+
 print(" ==========================" + setting_result["mrpp"] + "========================== " )
 
 # ---------------------------------------------------------
 
 # model
-model = CreateMultiModel(setting_model, map_id=setting_result["map_id"], nr=setting_result["nr"], has_dynamic_obsts=False, use_rnd=False)
+model = CreateMultiModel(setting_model, map_id=setting_result["map_id"], nr=setting_result["nr"])
 
 # ICTS
 mrpp_obj = ICTS(model, setting_method)

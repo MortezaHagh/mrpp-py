@@ -21,12 +21,13 @@ setting_model = settings["setting_model"]
 setting_method = settings["setting_method"]
 setting_result["mrpp"] = "ICTS-E-ID"
 setting_result["id"] = "8.2"
+
 print(" ==========================" + setting_result["mrpp"] + "========================== " )
 
 # ---------------------------------------------------------
 
 # model
-model = CreateMultiModel(setting_model, map_id=setting_result["map_id"], nr=setting_result["nr"], has_dynamic_obsts=False, use_rnd=False)
+model = CreateMultiModel(setting_model, map_id=setting_result["map_id"], nr=setting_result["nr"])
 
 # ICTSB-ID
 mrpp_obj = IDGroups(model, setting_method)

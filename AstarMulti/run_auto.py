@@ -13,7 +13,7 @@ from common.create_multi_model import CreateMultiModel
 
 
 # # settings ---------------------------------------------
-setting_path = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Settings/settings.json"
+setting_path = "/home/piotr/dev/MRPP/MRPP-Py/settings.json"
 with open(setting_path, 'r') as f:
     settings = json.load(f)
 

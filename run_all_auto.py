@@ -3,7 +3,7 @@ import csv
 import json
 
 # # settings ---------------------------------------------
-setting_path = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Settings/settings.json"
+setting_path = "/home/piotr/dev/MRPP/MRPP-Py/settings.json"
 with open(setting_path, 'r') as f:
     settings = json.load(f)
 
@@ -35,16 +35,16 @@ path_ICTS_B_ID = "/home/piotr/dev/MRPP/MRPP-Py/ICTS_B_ID/run_auto.py"
 path_ICTS_E_ID = "/home/piotr/dev/MRPP/MRPP-Py/ICTS_E_ID/run_auto.py"
 
 #
-os.system("python3 " + path_AStarMulti)
-os.system("python3 " + path_PEAStar)
-os.system("python3 " + path_EPEAStar)
-os.system("python3 " + path_EPEAStar + " " + "abst")
-os.system("python3 " + path_AstarMultiOD)
-os.system("python3 " + path_AstarMultiSID)
-os.system("python3 " + path_MStar)
-os.system("python3 " + path_ICTS_B)
+# os.system("python3 " + path_AStarMulti)
+# os.system("python3 " + path_PEAStar)
+# os.system("python3 " + path_EPEAStar)
+# os.system("python3 " + path_EPEAStar + " " + "abst")
+# os.system("python3 " + path_AstarMultiOD)
+# os.system("python3 " + path_AstarMultiSID)
+# os.system("python3 " + path_MStar)
+# os.system("python3 " + path_ICTS_B)
 
-os.system("python3 " + path_AstarMultiEID)
+# os.system("python3 " + path_AstarMultiEID)
 os.system("python3 " + path_AstarMultiODEID)
-os.system("python3 " + path_ICTS_B_ID)
+# os.system("python3 " + path_ICTS_B_ID)
 os.system("python3 " + path_ICTS_E_ID)

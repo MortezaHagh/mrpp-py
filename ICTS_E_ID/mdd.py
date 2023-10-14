@@ -244,7 +244,7 @@ def sort_successors(curr_nodej, joint_successors, curr_depth, other_paths):
     # # todo
     sort_inds = np.argsort(n_pred_colls)
     sorted_successors = [joint_successors[i] for i in sort_inds]
-    return sorted_successors  # sorted_successors feas_succs
+    return feas_succs  # sorted_successors feas_succs
 
 
 def check_coll_with_fixes_paths(curr_node, curr_depth, curr_preds_nodes, fixed_paths):

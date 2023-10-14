@@ -19,21 +19,13 @@ class JTopNode(object):
 class AstarMultiID:
     def __init__(self, model, setting_mrpp, as_list, r_list, plotter):
 
-        # statistics
-        self.n_closed = 0
-        self.n_opened = 0
-        self.n_reopened = 0
-        self.n_expanded_1 = 0
-        self.n_expanded_2 = 0
-        self.n_final_open = 0
-        self.n_unique = 0
-
         # setting
         self.do_plot = False  # True False
         self.k2 = setting_mrpp["k2"]
         self.rc_coeff = setting_mrpp["rc_coeff"]
         self.op_method = setting_mrpp["op_method"]
         self.after_reached = setting_mrpp["after_reached"]
+        self.max_time = setting_mrpp["max_time"]
 
         # model
         self.model = model
@@ -56,11 +48,19 @@ class AstarMultiID:
         # print(" ---------------------- ")
         self.solve_mrpp()
 
-    # ---------------------------------------------------------------
-
     def initialize(self):
 
+        # statistics
+        self.n_closed = 0
+        self.n_opened = 0
+        self.n_reopened = 0
+        self.n_expanded_1 = 0
+        self.n_expanded_2 = 0
+        self.n_final_open = 0
+        self.n_unique = 0
+
         #
+        self.counter = 0
         self.n_reached = 0
 
         # run astars
@@ -91,23 +91,8 @@ class AstarMultiID:
         top_nodej.reached_c = [0 for i in range(self.robot_count)]
         self.top_nodej = top_nodej
 
-        # heap_open *****************************************************************************
-        self.counter = 0
-
-        if self.op_method == "fc":
-            self.heap_open = [((top_nodej.f_cost, self.k2*self.counter), top_nodej)]
-        elif self.op_method == "fr":
-            self.heap_open = [((top_nodej.f_cost, np.random.rand()), top_nodej)]
-        elif self.op_method == "fpc":
-            self.heap_open = [((top_nodej.f_cost, top_nodej.p_cost, self.k2*self.counter), top_nodej)]
-        elif self.op_method == "fhc":
-            self.heap_open = [((top_nodej.f_cost, -top_nodej.p_cost, self.k2*self.counter), top_nodej)]
-        elif self.op_method == "fpr":
-            self.heap_open = [((top_nodej.f_cost, top_nodej.p_cost, np.random.rand()), top_nodej)]
-        elif self.op_method == "fhr":
-            self.heap_open = [((top_nodej.f_cost, -top_nodej.p_cost, np.random.rand()), top_nodej)]
-
-        # *********************************************************************************************
+        # init heap open
+        self.init_heap_open(top_nodej)
 
         # all - closed
         self.all = []
@@ -161,8 +146,6 @@ class AstarMultiID:
         self.closed_hashs.append(top_node.hasho)
         self.n_closed += 1
         return True
-
-    # ---------------------------------------------------------------
 
     def expand(self):
 
@@ -239,8 +222,6 @@ class AstarMultiID:
                 self.n_expanded_2 += 1
                 self.update_open(new_nodej)
 
-    # ---------------------------------------------------------------
-
     def update_open(self, new_nodej):
 
         try:
@@ -286,8 +267,6 @@ class AstarMultiID:
             is_collide = True
         return [is_collide, robots_st]
 
-    # --------------------------------------------------------------------------------------------------------
-
     def add_open(self, nodej, counter, k2=1):
         self.n_opened += 1
         if self.op_method == "fc":
@@ -302,8 +281,6 @@ class AstarMultiID:
             heappush(self.heap_open, ((nodej.f_cost, nodej.p_cost, np.random.rand()), nodej))
         elif self.op_method == "fhr":
             heappush(self.heap_open, ((nodej.f_cost, -nodej.p_cost, np.random.rand()), nodej))
-
-    # --------------------------------------------------------------------------------------------------------
 
     def final_path(self):
         pathsj = []
@@ -327,4 +304,16 @@ class AstarMultiID:
 
         self.sol.paths = paths
 
-    # --------------------------------------------------------------------------------------------------------
+    def init_heap_open(self, nodej):
+        if self.op_method == "fc":
+            self.heap_open = [((nodej.f_cost, self.k2*self.counter), nodej)]
+        elif self.op_method == "fr":
+            self.heap_open = [((nodej.f_cost, np.random.rand()), nodej)]
+        elif self.op_method == "fpc":
+            self.heap_open = [((nodej.f_cost, nodej.p_cost, self.k2*self.counter), nodej)]
+        elif self.op_method == "fhc":
+            self.heap_open = [((nodej.f_cost, -nodej.p_cost, self.k2*self.counter), nodej)]
+        elif self.op_method == "fpr":
+            self.heap_open = [((nodej.f_cost, nodej.p_cost, np.random.rand()), nodej)]
+        elif self.op_method == "fhr":
+            self.heap_open = [((nodej.f_cost, -nodej.p_cost, np.random.rand()), nodej)]

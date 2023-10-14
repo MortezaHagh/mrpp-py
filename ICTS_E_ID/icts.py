@@ -11,19 +11,6 @@ class ICTS:
     def __init__(self, model, mddo_dict, setting_mrpp, as_list, r_list, all_paths, fixed_path_ids=[],
                  all_ict_costs=None, goal_max_ict_cost=False, start_time=None):
 
-       # statistics
-        self.n_closed = 0
-        self.n_opened = 0
-        self.n_reopened = 0
-        self.n_expanded_1 = 0
-        self.n_expanded_2 = 0
-        self.n_expanded_3 = 0
-        self.n_final_open = 0
-        self.n_unique = 0
-
-        # settings
-        self.max_time = setting_mrpp["max_time"]
-
         # model
         self.r_list = r_list
         self.model = copy.deepcopy(model)
@@ -31,12 +18,13 @@ class ICTS:
         self.robots_v = [i for i in range(len(r_list))]
         self.model.robots = [self.model.robots[i] for i in r_list]
 
-        # For ICTS
+        # For ICTS - settings
         self.goal_max_ict_cost = goal_max_ict_cost
         self.all_ict_costs = all_ict_costs
         self.mddo_dict = mddo_dict
         self.start_time = start_time
         self.curr_max_ict_cost = None
+        self.max_time = setting_mrpp["max_time"]
 
         # all_paths- fixed_paths
         self.all_paths = all_paths
@@ -55,6 +43,16 @@ class ICTS:
         self.icts()
 
     def initialize(self):
+
+        # statistics
+        self.n_closed = 0
+        self.n_opened = 0
+        self.n_reopened = 0
+        self.n_expanded_1 = 0
+        self.n_expanded_2 = 0
+        self.n_expanded_3 = 0
+        self.n_final_open = 0
+        self.n_unique = 0
 
         # run astars
         g_costs = []
@@ -85,7 +83,7 @@ class ICTS:
         succeeded = False
         while (len(self.ict.open) > 0):
 
-            # check time
+            # check proc time
             if (time.process_time() - self.start_time) > self.max_time:
                 break
 
@@ -119,6 +117,7 @@ class ICTS:
         #
         if succeeded:
             # print("mrpp: succeeded")
+            self.sol.succeeded = True
             self.final_path(paths_c)
         else:
             # print("mrpp: failed")

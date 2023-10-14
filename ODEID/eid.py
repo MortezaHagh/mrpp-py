@@ -22,6 +22,7 @@ class IDGroups:
         # setting
         self.do_plot = False  # True False
         self.setting_mrpp = setting_mrpp
+        self.max_time = setting_mrpp["max_time"]
 
         # model
         self.model = model
@@ -50,6 +51,11 @@ class IDGroups:
 
         # ------------------------------------------------------
         while not feasible:
+
+            #
+            if (time.process_time()-self.start_time) > self.max_time:
+                feasible = False
+                break
 
             # MRPP for Groups
             as_groups = [[self.as_list[i] for i in g] for g in r_groups]
@@ -110,6 +116,7 @@ class IDGroups:
         # Sol and path
         self.sol = SolM()
         self.sol.paths = paths
+        self.sol.succeeded = feasible
 
         # end process time
         self.end_time = time.process_time()

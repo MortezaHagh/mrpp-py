@@ -23,6 +23,33 @@ class JTopNode(object):
 class PEAstarMulti:
     def __init__(self, model, setting_mrpp):
 
+        # setting
+        self.do_plot = False  # True False
+        self.k2 = setting_mrpp["k2"]
+        self.rc_coeff = setting_mrpp["rc_coeff"]
+        self.op_method = setting_mrpp["op_method"]
+        self.after_reached = setting_mrpp["after_reached"]
+        self.max_time = setting_mrpp["max_time"]
+
+        # model
+        self.model = model
+        self.robots_v = list(range(self.model.robot_count))
+
+        # initialize
+        print("initializing MRPP ... ")
+        self.initialize()
+
+        # solve_mrpp
+        print("starting MRPP")
+        print(" ---------------------- ")
+        self.peastar_multi()
+
+        # end process time
+        self.end_time = time.process_time()
+        self.sol.proc_time = round(self.end_time - self.start_time, 4)
+
+    def initialize(self):
+
         # statistics
         self.n_closed = 0
         self.n_opened = 0
@@ -33,34 +60,8 @@ class PEAstarMulti:
         self.n_final_open = 0
         self.n_unique = 0
 
-        # setting
-        self.do_plot = False  # True False
-        self.k2 = setting_mrpp["k2"]
-        self.rc_coeff = setting_mrpp["rc_coeff"]
-        self.op_method = setting_mrpp["op_method"]
-        self.after_reached = setting_mrpp["after_reached"]
-        # model
-        self.model = model
-        self.robots_v = list(range(self.model.robot_count))
-
-        # initialize
-        print("initializing MRPP ... ")
-        self.initialize()
-
-        # PEAstar Multi
-        print("starting MRPP")
-        print(" ---------------------- ")
-        self.peastar_multi()
-
-        # end process time
-        self.end_time = time.process_time()
-        self.sol.proc_time = round(self.end_time - self.start_time, 4)
-
-    # ---------------------------------------------------------------
-
-    def initialize(self):
-
-        # 
+        #
+        self.counter = 0
         self.n_reached = 0
 
         # plot
@@ -103,23 +104,8 @@ class PEAstarMulti:
         top_nodej.reached_c = [0 for i in range(self.model.robot_count)]
         self.top_nodej = top_nodej
 
-        # heap_open *****************************************************************************
-        self.counter = 0
-
-        if self.op_method == "fc":
-            self.heap_open = [((top_nodej.f_cost, self.k2*self.counter), top_nodej)]
-        elif self.op_method == "fr":
-            self.heap_open = [((top_nodej.f_cost, np.random.rand()), top_nodej)]
-        elif self.op_method == "fpc":
-            self.heap_open = [((top_nodej.f_cost, top_nodej.p_cost, self.k2*self.counter), top_nodej)]
-        elif self.op_method == "fhc":
-            self.heap_open = [((top_nodej.f_cost, -top_nodej.p_cost, self.k2*self.counter), top_nodej)]
-        elif self.op_method == "fpr":
-            self.heap_open = [((top_nodej.f_cost, top_nodej.p_cost, np.random.rand()), top_nodej)]
-        elif self.op_method == "fhr":
-            self.heap_open = [((top_nodej.f_cost, -top_nodej.p_cost, np.random.rand()), top_nodej)]
-
-        # *********************************************************************************************
+        # init heap open
+        self.init_heap_open(top_nodej)
 
         # all - closed
         self.all = []
@@ -136,6 +122,10 @@ class PEAstarMulti:
         success = False
 
         while flag:
+
+            # check proc time
+            if (time.process_time()-self.start_time) > self.max_time:
+                break
 
             # select top node
             flag = self.select_top_node()
@@ -158,6 +148,7 @@ class PEAstarMulti:
         self.sol = SolM()
         if success:
             print("mrpp: succeeded")
+            self.sol.succeeded = True
             self.final_path()
             self.n_final_open = len(self.heap_open)
             self.n_closed = len(self.closed_hashs)
@@ -174,11 +165,9 @@ class PEAstarMulti:
         self.n_closed += 1
         return True
 
-    # ---------------------------------------------------------------
-
     def expand(self):
 
-        # 
+        #
         FN = np.inf
 
         # neighbors
@@ -260,8 +249,8 @@ class PEAstarMulti:
                 else:
                     self.n_expanded_3 += 1
                     self.update_open(new_nodej)
-        
-        # update topnode cost or add to closed 
+
+        # update topnode cost or add to closed
         if FN is not np.inf:
             self.n_reopened += 1
             self.counter += 1
@@ -270,8 +259,6 @@ class PEAstarMulti:
         else:
             self.closed_hashs.append(self.top_nodej.hasho)
             self.n_closed += 1
-
-    # ---------------------------------------------------------------
 
     def update_open(self, new_nodej):
 
@@ -336,8 +323,6 @@ class PEAstarMulti:
         elif self.op_method == "fhr":
             heappush(self.heap_open, ((nodej.f_cost, -nodej.p_cost, np.random.rand()), nodej))
 
-    # ---------------------------------------------------------------
-
     def final_path(self):
         pathsj = []
         path = self.top_nodej.node
@@ -359,3 +344,17 @@ class PEAstarMulti:
             paths.append([p[i] for p in pathsj])
 
         self.sol.paths = paths
+
+    def init_heap_open(self, nodej):
+        if self.op_method == "fc":
+            self.heap_open = [((nodej.f_cost, self.k2*self.counter), nodej)]
+        elif self.op_method == "fr":
+            self.heap_open = [((nodej.f_cost, np.random.rand()), nodej)]
+        elif self.op_method == "fpc":
+            self.heap_open = [((nodej.f_cost, nodej.p_cost, self.k2*self.counter), nodej)]
+        elif self.op_method == "fhc":
+            self.heap_open = [((nodej.f_cost, -nodej.p_cost, self.k2*self.counter), nodej)]
+        elif self.op_method == "fpr":
+            self.heap_open = [((nodej.f_cost, nodej.p_cost, np.random.rand()), nodej)]
+        elif self.op_method == "fhr":
+            self.heap_open = [((nodej.f_cost, -nodej.p_cost, np.random.rand()), nodej)]

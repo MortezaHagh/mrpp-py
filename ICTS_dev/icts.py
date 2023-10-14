@@ -10,15 +10,8 @@ from common.evaluate_collision import EvaluateCollisions
 class ICTS:
     def __init__(self, model, setting_mrpp):
 
-        # statistics
-        self.n_closed = 0
-        self.n_opened = 0
-        self.n_reopened = 0
-        self.n_expanded_1 = 0
-        self.n_expanded_2 = 0
-        self.n_expanded_3 = 0
-        self.n_final_open = 0
-        self.n_unique = 0
+        # settings
+        self.max_time = setting_mrpp["max_time"]
 
         # model
         self.model = model
@@ -35,8 +28,19 @@ class ICTS:
 
         # end process time
         self.end_time = time.process_time()
+        self.sol.proc_time = round(self.end_time - self.start_time, 4)
 
     def initialize(self):
+
+        # statistics
+        self.n_closed = 0
+        self.n_opened = 0
+        self.n_reopened = 0
+        self.n_expanded_1 = 0
+        self.n_expanded_2 = 0
+        self.n_expanded_3 = 0
+        self.n_final_open = 0
+        self.n_unique = 0
 
         # Initialize Astars
         self.as_list = []
@@ -58,11 +62,8 @@ class ICTS:
         self.upper_bound = (self.model.robot_count**2) * (self.model.nodes.count)
 
         # start process time
+        self.end_time = 0
         self.start_time = time.process_time()
-
-        # starts - goals
-        self.goal_nodes = [r.goal_node for r in self.model.robots]
-        self.start_nodes = [r.start_node for r in self.model.robots]
 
         # sol
         self.sol = SolM()
@@ -78,8 +79,9 @@ class ICTS:
         succeeded = False
         while (len(self.ict.open) > 0):
 
-            #
-            succeeded = False
+            # check proc time
+            if (time.process_time() - self.start_time) > self.max_time:
+                break
 
             # get ict node and update
             paths = []
@@ -108,6 +110,7 @@ class ICTS:
         #
         if succeeded:
             print("mrpp: succeeded")
+            self.sol.succeeded = True
             self.final_path(current_paths)
         else:
             print("mrpp: failed")

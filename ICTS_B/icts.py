@@ -10,25 +10,15 @@ from ICTS_B.mdd import find_paths_in_joint_mdd
 class ICTS:
     def __init__(self, model, setting_mrpp):
 
-        #
-        self.mddo_dict = {}
-
-        # statistics
-        self.n_closed = 0
-        self.n_opened = 0
-        self.n_reopened = 0
-        self.n_expanded_1 = 0
-        self.n_expanded_2 = 0
-        self.n_expanded_3 = 0
-        self.n_final_open = 0
-        self.n_unique = 0
-
         # settings
         self.max_time = setting_mrpp["max_time"]
 
         # model
         self.model = model
         self.robots_v = list(range(self.model.robot_count))
+
+        #
+        self.mddo_dict = {}
 
         # initialize
         print("initializing MRPP ... ")
@@ -44,6 +34,16 @@ class ICTS:
         self.sol.proc_time = round(self.end_time - self.start_time, 4)
 
     def initialize(self):
+
+        # statistics
+        self.n_closed = 0
+        self.n_opened = 0
+        self.n_reopened = 0
+        self.n_expanded_1 = 0
+        self.n_expanded_2 = 0
+        self.n_expanded_3 = 0
+        self.n_final_open = 0
+        self.n_unique = 0
 
         # Initialize Astars
         self.as_list = []
@@ -76,6 +76,10 @@ class ICTS:
         succeeded = False
         while (len(self.ict.open) > 0):
 
+            # check proc time
+            if (time.process_time() - self.start_time) > self.max_time:
+                break
+
             # get ict node and update
             curr_ict_node = self.ict.get_ict_node()
             curr_ict_cost = curr_ict_node.path_costs[:]
@@ -98,6 +102,7 @@ class ICTS:
         #
         if succeeded:
             print("mrpp: succeeded")
+            self.sol.succeeded = True
             self.final_path(paths_c)
         else:
             print("mrpp: failed")

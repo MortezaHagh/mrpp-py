@@ -20,21 +20,13 @@ class JTopNode(object):
 class AstarMultiID:
     def __init__(self, model, setting_mrpp, as_list, r_list, all_paths, fixed_path_ids=[], plotter=None):
 
-        # statistics
-        self.n_closed = 0
-        self.n_opened = 0
-        self.n_reopened = 0
-        self.n_expanded_1 = 0
-        self.n_expanded_2 = 0
-        self.n_final_open = 0
-        self.n_unique = 0
-
         # setting
         self.do_plot = False  # True False
         self.k2 = setting_mrpp["k2"]
         self.rc_coeff = setting_mrpp["rc_coeff"]
         self.op_method = setting_mrpp["op_method"]
         self.after_reached = setting_mrpp["after_reached"]
+        self.max_time = setting_mrpp["max_time"]
 
         # model
         self.model = model
@@ -62,11 +54,19 @@ class AstarMultiID:
         # print(" ---------------------- ")
         self.solve_mrpp()
 
-    # ---------------------------------------------------------------
-
     def initialize(self):
 
+        # statistics
+        self.n_closed = 0
+        self.n_opened = 0
+        self.n_reopened = 0
+        self.n_expanded_1 = 0
+        self.n_expanded_2 = 0
+        self.n_final_open = 0
+        self.n_unique = 0
+
         #
+        self.counter = 0
         self.n_reached = 0
 
         # run astars
@@ -97,24 +97,8 @@ class AstarMultiID:
         top_nodej.reached_c = [0 for i in range(self.robot_count)]
         self.top_nodej = top_nodej
 
-        # heap_open *****************************************************************************
-        self.counter = 0
-        n_conflicts = 0
-
-        if self.op_method == "fc":
-            self.heap_open = [((top_nodej.f_cost, n_conflicts, self.k2*self.counter), top_nodej)]
-        elif self.op_method == "fr":
-            self.heap_open = [((top_nodej.f_cost, n_conflicts, np.random.rand()), top_nodej)]
-        elif self.op_method == "fpc":
-            self.heap_open = [((top_nodej.f_cost, n_conflicts, top_nodej.p_cost, self.k2*self.counter), top_nodej)]
-        elif self.op_method == "fhc":
-            self.heap_open = [((top_nodej.f_cost, n_conflicts, -top_nodej.p_cost, self.k2*self.counter), top_nodej)]
-        elif self.op_method == "fpr":
-            self.heap_open = [((top_nodej.f_cost, n_conflicts, top_nodej.p_cost, np.random.rand()), top_nodej)]
-        elif self.op_method == "fhr":
-            self.heap_open = [((top_nodej.f_cost, n_conflicts, -top_nodej.p_cost, np.random.rand()), top_nodej)]
-
-        # *********************************************************************************************
+        # init heap open
+        self.init_heap_open(top_nodej, 0)
 
         # all - closed
         self.all = []
@@ -173,8 +157,6 @@ class AstarMultiID:
             self.top_nodej.f_cost = np.inf
             return False
         return True
-
-    # ---------------------------------------------------------------
 
     def expand(self):
 
@@ -254,8 +236,6 @@ class AstarMultiID:
                     self.n_expanded_2 += 1
                     self.update_open(new_nodej)
 
-    # ---------------------------------------------------------------
-
     def update_open(self, new_nodej):
 
         try:
@@ -279,8 +259,6 @@ class AstarMultiID:
             self.counter += 1
             self.add_open(new_nodej, self.counter, k2=self.k2)
 
-    # --------------------------------------------------------------------------------------------------------
-
     def check_coll(self, candid_neigh):
         robots = []
         robots_st = set()
@@ -303,8 +281,6 @@ class AstarMultiID:
             is_collide = True
         return [is_collide, robots_st]
 
-    # --------------------------------------------------------------------------------------------------------
-
     def add_open(self, nodej, counter, k2=1):
         self.n_opened += 1
         n_conflicts = self.cal_pred_collisions(nodej)
@@ -321,8 +297,6 @@ class AstarMultiID:
             heappush(self.heap_open, ((nodej.f_cost, n_conflicts, nodej.p_cost, np.random.rand()), nodej))
         elif self.op_method == "fhr":
             heappush(self.heap_open, ((nodej.f_cost, n_conflicts, -nodej.p_cost, np.random.rand()), nodej))
-
-    # --------------------------------------------------------------------------------------------------------
 
     def final_path(self):
         pathsj = []
@@ -345,8 +319,6 @@ class AstarMultiID:
             paths.append([p[i] for p in pathsj])
 
         self.sol.paths = paths
-
-    # --------------------------------------------------------------------------------------------------------
 
     def cal_pred_collisions(self, nodej):
 
@@ -385,3 +357,17 @@ class AstarMultiID:
                     if p_node == fp[new_step]:
                         return True
         return False
+
+    def init_heap_open(self, nodej, n_conflicts):
+        if self.op_method == "fc":
+            self.heap_open = [((nodej.f_cost, n_conflicts, self.k2*self.counter), nodej)]
+        elif self.op_method == "fr":
+            self.heap_open = [((nodej.f_cost, n_conflicts, np.random.rand()), nodej)]
+        elif self.op_method == "fpc":
+            self.heap_open = [((nodej.f_cost, n_conflicts, nodej.p_cost, self.k2*self.counter), nodej)]
+        elif self.op_method == "fhc":
+            self.heap_open = [((nodej.f_cost, n_conflicts, -nodej.p_cost, self.k2*self.counter), nodej)]
+        elif self.op_method == "fpr":
+            self.heap_open = [((nodej.f_cost, n_conflicts, nodej.p_cost, np.random.rand()), nodej)]
+        elif self.op_method == "fhr":
+            self.heap_open = [((nodej.f_cost, n_conflicts, -nodej.p_cost, np.random.rand()), nodej)]

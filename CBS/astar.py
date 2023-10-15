@@ -1,14 +1,28 @@
 import numpy as np
 from common.angle_diff import angle_diff
 from common.cal_distance import cal_distance
-from common.support import Closed, TopNode, Open
+from common.support import Closed, Open
 from heapq import heappop, heappush
+
+
+class TopNode(object):
+    def __init__(self):
+        self.ind = 0
+        self.dir = 0
+        self.node = 0
+        self.p_node = 0
+        self.g_cost = np.inf
+        self.f_cost = np.inf
+        self.visited = False
+        self.step = 0
+
 
 class Start:
     def __init__(self, node, x, y):
         self.node = node
         self.x = x
         self.y = y
+
 
 class AStar:
     def __init__(self, model, i):
@@ -32,13 +46,13 @@ class AStar:
             self.start = Start(self.model.goal_node, self.model.xt, self.model.yt)
             self.goal = Start(self.model.start_node, self.model.xs, self.model.ys)
         else:
-            self.start = Start(self.model.goal_node, self.model.xt, self.model.yt) 
+            self.start = Start(self.model.start_node, self.model.xs, self.model.ys)
             self.goal = Start(self.model.goal_node, self.model.xt, self.model.yt)
 
         # pcat: probabilistic conflict avoidance table
         # dcat: deterministic conflict avoidance table
-        self.pcat = []
-        self.dcat = []
+        self.pcat = None
+        self.dcat = None
 
         # g_costs of nodes
         self.g_costs = [None for i in range(self.model.nodes.count)]
@@ -93,6 +107,7 @@ class AStar:
                 feas_neighb.g_cost = self.top_node.g_cost + neigh.cost  # + dir_cost
                 h_cost = cal_distance(self.goal.x, self.goal.y, neigh.x, neigh.y, self.model.dist_type)
                 feas_neighb.f_cost = feas_neighb.g_cost + h_cost*self.h_coeff
+                feas_neighb.step = self.top_node.step + 1
                 feas_neighbors.append(feas_neighb)
 
         return feas_neighbors
@@ -121,11 +136,6 @@ class AStar:
         f_costs = [self.open.list[ind].f_cost for ind in inds]
         if self.model.expand_method == 'random' or self.top_node.node == self.model.robot.goal_node:
             min_ind = np.argmin(f_costs)
-        elif self.model.expand_method == 'heading':
-            dtheta = [abs(angle_diff(self.top_node.dir, self.open.list[ind].dir)) for ind in inds]
-            costs = [dtheta, f_costs]
-            sorted_inds = np.lexsort(costs)
-            min_ind = sorted_inds[0]
         top_ind = inds[min_ind]
         self.open.list[top_ind].visited = True
         self.top_node = self.open.list[top_ind]
@@ -142,7 +152,7 @@ class AStar:
             parent_ind = self.open.nodes.index(parent_node)
             parent_node = self.open.list[parent_ind].p_node
 
-        path_nodes.append(self.model.robot.goal_node)
+        path_nodes.append(self.start.node)
         return path_nodes
 
     def create_top_node(self):

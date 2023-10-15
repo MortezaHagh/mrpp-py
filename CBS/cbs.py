@@ -1,8 +1,8 @@
 import time
 import copy
-from CBS.ct import CT, Constraint
-from common.astar import AStar
+from CBS.astar import AStar
 from common.support import SolM
+from CBS.ct import CT, Constraint
 from common.collision_check import collision_check
 
 
@@ -48,11 +48,11 @@ class CBS:
 
         # run astars
         g_costs = []
-        init_sol = []
+        init_paths = []
         for i, ast in enumerate(self.as_list):
             ast.astar()
             g_costs.append(ast.get_g_cost(ast.model.robot.start_node))
-            init_sol.append(ast.path_nodes)
+            init_paths.append(ast.path_nodes)
 
         # upper bound
         self.upper_bound = (self.model.robot_count**2) * (self.model.nodes.count)
@@ -66,7 +66,7 @@ class CBS:
         self.curr_ict_cost = []
 
         # ICT
-        self.ct = CT(init_sol)
+        self.ct = CT(init_paths)
         self.count = 0
 
     # cbs ----------------------------------------------------------------
@@ -80,25 +80,28 @@ class CBS:
             if (time.process_time() - self.start_time) > self.max_time:
                 break
 
-            # get ict node and update
+            # get ct node
             curr_ct_node = self.ct.get_ct_node()
+
+            # create pcat: probabilistic conflict avoidance table
+            # create dcat: deterministic conflict avoidance table
+            self.create_pcat(curr_ct_node.paths)
+            self.create_dcat(curr_ct_node.constraints)
 
             # collision check
             is_col, coll_list, coll_steps = collision_check(curr_ct_node.sols, first_collision=True, do_print=False)
-
-            #
             if not is_col:
                 succeeded = True
                 break
 
-            #
-            new_ct_node_1, new_ct_node_2 = self.create_next_ct_node(curr_ct_node, coll_list, coll_steps)
+            # bext ct nodes
+            new_ct_nodes = self.create_next_ct_node(curr_ct_node, coll_list, coll_steps)
 
             # low-level search
+            #
 
             # update ct list
-            self.add_ct_node(new_ct, self.count)
-
+            self.add_ct_node(new_ct_nodes, self.count)
 
         #
         if succeeded:
@@ -129,3 +132,27 @@ class CBS:
         new_ct_node_2.constraints.append(cons2)
 
         return new_ct_node_1, new_ct_node_2
+
+    def create_pcat(self, paths):
+        '''probabilistic conflict avoidance table
+        '''
+
+        #
+        max_len = 0
+        for p in paths:
+            max_len = max(len(p), max_len)
+
+        #
+        pcat = [[] for i in range(max_len)]
+        for path in paths:
+            for i, p in enumerate(path):
+                pcat[i].append(p)
+        return pcat
+
+    def create_dcat(self, constraints):
+        '''deterministic conflict avoidance table
+        '''
+
+        dcat = {}
+        for c in constraints:
+            dcat[c.step] = c.node

@@ -18,8 +18,6 @@ class AStar:
         self.initialize()  # astar
         # self.astar()
 
-    # -------------------------- initialize --------------------------
-
     def initialize(self):
 
         # g_costs of nodes
@@ -57,8 +55,6 @@ class AStar:
         # # create sol
         # self.create_sol()
 
-    # ---------------------------- expand ----------------------------
-
     def expand(self):
         feas_neighbors = []
         neghbors = self.model.neighbors[self.top_node.node]
@@ -81,8 +77,6 @@ class AStar:
 
         return feas_neighbors
 
-    # ---------------------------- update_open ----------------------------
-
     def update_open(self, neighbors):
         if neighbors == []:
             return
@@ -97,8 +91,6 @@ class AStar:
                 self.open.list.append(neigh)
                 self.open.nodes.append(neigh.node)
                 self.open.list[-1].ind = self.open.count-1
-
-    # ---------------------------- select_top_node ----------------------------
 
     def select_top_node(self):
         inds = [op.ind for op in self.open.list if op.visited == False]
@@ -121,8 +113,6 @@ class AStar:
         self.closed.nodes.append(self.top_node.node)
         self.g_costs[self.top_node.node] = self.top_node.g_cost
 
-    # ------------------------------ optimal_path ---------------------------
-
     def optimal_path(self, start_node):
         path_nodes = [start_node]
         parent_ind = self.open.nodes.index(start_node)
@@ -134,8 +124,6 @@ class AStar:
 
         path_nodes.append(self.model.robot.goal_node)
         return path_nodes
-
-    # ----------------------------- create_top_node -------------------------
 
     def create_top_node(self):
         top_node = TopNode()
@@ -150,8 +138,6 @@ class AStar:
         top_node.f_cost = h_cost * self.h_coeff
         self.g_costs[top_node.node] = 0
         return top_node
-
-    # ----------------------------- for mrpp -------------------------
 
     def get_g_cost(self, node):
         if self.g_costs[node] is None:

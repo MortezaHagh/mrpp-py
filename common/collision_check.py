@@ -10,6 +10,8 @@ def collision_check(paths, first_collision=False, do_print=False):
     inds = inds[-1::-1]
 
     coll_lists = [[] for i in range(robot_count)]
+    coll_steps = [[] for i in range(robot_count)]
+    collision_step = None
 
     # collision check
     flag = False
@@ -46,12 +48,14 @@ def collision_check(paths, first_collision=False, do_print=False):
                             print("collision type 3, robot", inds[i], "and ", inds[j], "in", k)
 
                 if collision_flag_2:
+                    collision_step = k
                     collision_flag_1 = True
                     if first_collision:
                         break
 
             if collision_flag_1:
                 coll_lists[inds[i]].append(inds[j])
+                coll_steps[inds[i]].append(collision_step)
                 if first_collision:
                     break
         #
@@ -59,11 +63,15 @@ def collision_check(paths, first_collision=False, do_print=False):
             coll_lists[inds[i]].append(inds[i])
             coll_lists[inds[i]] = list(set(coll_lists[inds[i]]))
             if first_collision:
-                return flag, coll_lists
-            # break
+                # return flag, coll_lists, coll_steps
+                break
 
     if not flag:
         if do_print:
             print(" No Collision!")
 
-    return flag, coll_lists
+    # cleanup
+    coll_lists = [cl for cl in coll_lists if cl]
+    coll_steps = [cs for cs in coll_steps if cs]
+
+    return flag, coll_lists, coll_steps

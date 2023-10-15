@@ -21,12 +21,12 @@ class ICTS:
         self.mddo_dict = {}
 
         # initialize
-        print("initializing MRPP ... ")
+        # print("initializing MRPP ... ")
         self.initialize()
 
         # solve_mrpp
-        print("starting MRPP")
-        print(" ---------------------- ")
+        # print("starting MRPP")
+        # print(" ---------------------- ")
         self.icts()
 
         # end process time

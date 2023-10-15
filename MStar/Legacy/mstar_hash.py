@@ -38,7 +38,7 @@ class Mstar:
         self.model = model
 
         # initialize
-        print("initializing MRPP ... ")
+        # print("initializing MRPP ... ")
         self.initialize()
 
         # MRPP

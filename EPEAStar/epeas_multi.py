@@ -37,12 +37,12 @@ class EPEAstarMulti:
         self.robots_v = list(range(self.model.robot_count))
 
         # initialize
-        print("initializing MRPP ... ")
+        # print("initializing MRPP ... ")
         self.initialize()
 
         # EPEAstar Multi
-        print("starting MRPP")
-        print(" ---------------------- ")
+        # print("starting MRPP")
+        # print(" ---------------------- ")
         self.epeastar_multi()
 
         # end process time

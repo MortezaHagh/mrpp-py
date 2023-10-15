@@ -6,7 +6,7 @@ from common.create_model_multi import CreateModel
 class CreateMultiModel(CreateModel):
     def __init__(self, setting, map_id=1, nr=10):
         CreateModel.__init__(self, map_id=map_id, nr=nr)
-        print('Create M* Model from Base Model')
+        # print('Create M* Model from Base Model')
 
         # settings
         if setting['adj_type'] == '4adj':

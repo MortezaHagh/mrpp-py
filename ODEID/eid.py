@@ -29,7 +29,7 @@ class IDGroups:
         self.robot_v = [i for i in range(self.model.robot_count)]
 
         # initialize
-        print("initializing MRPP ... ")
+        # print("initializing MRPP ... ")
         self.initialize()
 
         # MAIN MRPP ID

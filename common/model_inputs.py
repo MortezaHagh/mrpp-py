@@ -5,7 +5,7 @@ import numpy as np
 
 class ModelInputs():
     def __init__(self, map_id=2, nr=10):
-        print("Inputs for creating model")
+        # print("Inputs for creating model")
 
         #
         self.method = "coords"  # coords

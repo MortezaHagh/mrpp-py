@@ -18,12 +18,12 @@ class ICTS:
         self.robots_v = list(range(self.model.robot_count))
 
         # initialize
-        print("initializing MRPP ... ")
+        # print("initializing MRPP ... ")
         self.initialize()
 
         # solve_mrpp
-        print("starting MRPP")
-        print(" ---------------------- ")
+        # print("starting MRPP")
+        # print(" ---------------------- ")
         self.icts()
 
         # end process time

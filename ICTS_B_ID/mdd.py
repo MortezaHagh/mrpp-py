@@ -243,7 +243,6 @@ def sort_successors(curr_nodej, joint_successors, curr_depth, other_paths):
 
 
 def check_coll_with_fixes_paths(curr_node, curr_depth, curr_preds_nodes, fixed_paths):
-    new_step = 0
     step = curr_depth + 1
     nodes = curr_preds_nodes
     p_nodes = [curr_node for i in curr_preds_nodes]
@@ -253,12 +252,17 @@ def check_coll_with_fixes_paths(curr_node, curr_depth, curr_preds_nodes, fixed_p
         flag = True
         for fp in fixed_paths:
             max_step = len(fp)-1
-            new_step = min(step, max_step)
-            if node == fp[new_step]:    # collision type 2
+            if step > max_step:
+                curr_step = max_step
+                prev_step = max_step
+            else:
+                curr_step = step
+                prev_step = step-1
+            if node == fp[curr_step]:    # collision type 2
                 flag = False
                 break
-            elif node == fp[new_step-1]:    # collision type 1
-                if p_node == fp[new_step]:
+            elif node == fp[prev_step]:    # collision type 1
+                if p_node == fp[curr_step]:
                     flag = False
                     break
         if flag:
@@ -269,7 +273,6 @@ def check_coll_with_fixes_paths(curr_node, curr_depth, curr_preds_nodes, fixed_p
 
 def cal_pred_collisions(curr_nodej, succ, curr_depth, other_paths):
 
-    new_step = 0
     n_collisions = 0
     step = curr_depth + 1
     nodes = succ
@@ -280,10 +283,15 @@ def cal_pred_collisions(curr_nodej, succ, curr_depth, other_paths):
             if opath is None:
                 continue
             max_step = len(opath)-1
-            new_step = min(step, max_step)
-            if node == opath[new_step]:    # collision type 2
+            if step > max_step:
+                curr_step = max_step
+                prev_step = max_step
+            else:
+                curr_step = step
+                prev_step = step-1
+            if node == opath[curr_step]:    # collision type 2
                 n_collisions += 1
-            elif node == opath[new_step-1]:    # collision type 1
-                if p_node == opath[new_step]:
+            elif node == opath[prev_step]:    # collision type 1
+                if p_node == opath[curr_step]:
                     n_collisions += 1
     return n_collisions

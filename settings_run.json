@@ -4,7 +4,7 @@
         "mrpp": "Astar",
         "nr": 4,
         "map_id": 100,
-        "do_plot": false,
+        "do_plot": true,
         "do_save": false,
         "plot_dyno": false,
         "plot_anim": false,

@@ -51,8 +51,8 @@ class CBS:
         init_paths = []
         for i, ast in enumerate(self.as_list):
             ast.astar()
-            g_costs.append(ast.get_g_cost(ast.model.robot.start_node))
             init_paths.append(ast.path_nodes)
+            # g_costs.append(ast.get_g_cost(ast.model.robot.start_node))
 
         # upper bound
         self.upper_bound = (self.model.robot_count**2) * (self.model.nodes.count)
@@ -83,31 +83,38 @@ class CBS:
             # get ct node
             curr_ct_node = self.ct.get_ct_node()
 
-            # create pcat: probabilistic conflict avoidance table
-            # create dcat: deterministic conflict avoidance table
-            self.create_pcat(curr_ct_node.paths)
-            self.create_dcat(curr_ct_node.constraints)
-
             # collision check
             is_col, coll_list, coll_steps = collision_check(curr_ct_node.sols, first_collision=True, do_print=False)
             if not is_col:
                 succeeded = True
                 break
 
-            # bext ct nodes
-            new_ct_nodes = self.create_next_ct_node(curr_ct_node, coll_list, coll_steps)
+            # next ct nodes
+            new_ct_nodes, robot_inds = self.create_next_ct_node(curr_ct_node, coll_list, coll_steps)
 
-            # low-level search
-            #
+            # # create pcat: probabilistic conflict avoidance table
+            # # create dcat: deterministic conflict avoidance table
+
+            # low-level search --------------------------------
+            all_paths = curr_ct_node.paths
+            pcat = self.create_pcat(curr_ct_node.paths)
+
+            i_ct_node = 0
+            for ct_node, ind in zip(new_ct_nodes, robot_inds):
+                dcat = self.create_dcat(ct_node.constraints)
+                astaro = AStar(copy.copy(self.model), ind, all_paths, dcat)
+                astaro.astar()
+                new_ct_nodes[i_ct_node].update_ctnode_one_path(astaro.path_nodes, ind)
+                i_ct_node += 1
 
             # update ct list
-            self.add_ct_node(new_ct_nodes, self.count)
+            self.ct.add_ct_node(new_ct_nodes)
 
         #
         if succeeded:
             print("mrpp: succeeded")
             self.sol.succeeded = True
-            self.final_path(curr_ct_node.sol)
+            self.final_path(curr_ct_node.paths)
         else:
             print("mrpp: failed")
 
@@ -116,22 +123,25 @@ class CBS:
 
     def create_next_ct_node(self, curr_ct_node, coll_list, coll_steps):
 
+        robot_inds = []
         new_ct_node_1 = copy.deepcopy(curr_ct_node)
         new_ct_node_2 = copy.deepcopy(curr_ct_node)
 
-        r_ind_0 = coll_list[0]
-        r_ind_1 = coll_list[1]
-        step_ = coll_steps[0],
+        r_ind_0 = coll_list[0][0]
+        r_ind_1 = coll_list[0][1]
+        step_ = coll_steps[0][0]
 
         node_0 = curr_ct_node.paths[r_ind_1][step_]
         cons1 = Constraint(r_ind_0, step_, node_0)
         new_ct_node_1.constraints.append(cons1)
+        robot_inds.append(r_ind_1)
 
         node_1 = curr_ct_node.paths[r_ind_0][step_]
         cons2 = Constraint(r_ind_1, step_, node_1)
         new_ct_node_2.constraints.append(cons2)
+        robot_inds.append(r_ind_0)
 
-        return new_ct_node_1, new_ct_node_2
+        return [new_ct_node_1, new_ct_node_2], robot_inds
 
     def create_pcat(self, paths):
         '''probabilistic conflict avoidance table

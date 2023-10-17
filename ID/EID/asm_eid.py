@@ -322,7 +322,6 @@ class AstarMultiID:
 
     def cal_pred_collisions(self, nodej):
 
-        new_step = 0
         n_collisions = 0
         step = nodej.step
         nodes = nodej.node
@@ -333,16 +332,21 @@ class AstarMultiID:
                 if self.all_paths[i] is None:
                     continue
                 max_step = len(self.all_paths[i])-1
-                new_step = min(step, max_step)
-                if node == self.all_paths[i][new_step]:    # collision type 2
+                if step > max_step:
+                    curr_step = max_step
+                    prev_step = max_step
+                else:
+                    curr_step = step
+                    prev_step = step-1
+
+                if node == self.all_paths[i][curr_step]:    # collision type 2
                     n_collisions += 1
-                elif node == self.all_paths[i][new_step-1]:    # collision type 1
-                    if p_node == self.all_paths[i][new_step]:
+                elif node == self.all_paths[i][prev_step]:    # collision type 1
+                    if p_node == self.all_paths[i][curr_step]:
                         n_collisions += 1
         return n_collisions
 
     def check_coll_with_fixes_paths(self, nodej):
-        new_step = 0
         step = nodej.step
         nodes = nodej.node
         p_nodes = nodej.p_node
@@ -350,11 +354,16 @@ class AstarMultiID:
         for node, p_node in zip(nodes, p_nodes):
             for fp in self.fixed_paths:
                 max_step = len(fp)-1
-                new_step = min(step, max_step)
-                if node == fp[new_step]:    # collision type 2
+                if step > max_step:
+                    curr_step = max_step
+                    prev_step = max_step
+                else:
+                    curr_step = step
+                    prev_step = step-1
+                if node == fp[curr_step]:    # collision type 2
                     return True
-                elif node == fp[new_step-1]:    # collision type 1
-                    if p_node == fp[new_step]:
+                elif node == fp[prev_step]:    # collision type 1
+                    if p_node == fp[curr_step]:
                         return True
         return False
 

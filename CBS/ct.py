@@ -28,6 +28,12 @@ class CTNode:
         self.costs = [len(s) for s in self.paths]
         self.total_cost = sum(self.costs)
 
+    def update_ctnode_one_path(self, path, ind):
+        self.paths[ind] = path
+        self.sols = [ISol(p) for p in self.paths]
+        self.costs = [len(s) for s in self.paths]
+        self.total_cost = sum(self.costs)
+
 
 class CT:
     def __init__(self, paths):

@@ -180,6 +180,7 @@ class AstarMulti:
         neighbors = list(itertools.product(*neighbors))
         costs = list(itertools.product(*costs))
         costsf = []
+        # neighborsf = []
 
         # # remove collisions
         # for i, neigh in enumerate(neighbors):
@@ -190,8 +191,7 @@ class AstarMulti:
 
         # # # expand
         # for i in range(len(costsf)):
-        i = -1
-        for j, neigh in enumerate(neighbors):
+        for i, neigh in enumerate(neighbors):
 
             # check proc time
             if (time.process_time()-self.start_time) > self.max_time:
@@ -199,7 +199,7 @@ class AstarMulti:
 
             # remove collisions
             if len(set(neigh)) == self.model.robot_count:
-                costsf = sum(costs[j])
+                costsf = sum(costs[i])
             else:
                 continue
 

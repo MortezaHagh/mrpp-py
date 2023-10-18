@@ -194,19 +194,30 @@ class EPEAstarMulti:
             # create products
             neighbors = list(itertools.product(*neighbors))
             costs = list(itertools.product(*costs))
-            neighborsf = []
             costsf = []
+            # neighborsf = []
 
-            # remove collisions
-            for i, neigh in enumerate(neighbors):
-                if len(set(neigh)) == self.model.robot_count:
-                    neighborsf.append(neigh)
-                    costsf.append(costs[i])
-            costsf = [sum(c) for c in costsf]
+            # # remove collisions
+            # for i, neigh in enumerate(neighbors):
+            #     if len(set(neigh)) == self.model.robot_count:
+            #         neighborsf.append(neigh)
+            #         costsf.append(costs[i])
+            # costsf = [sum(c) for c in costsf]
 
             # # # expand
-            for i in range(len(costsf)):
-                neigh_hash = hash(tuple(neighborsf[i]))
+            # for i in range(len(costsf)):
+            for i, neigh in enumerate(neighbors):
+
+                # check proc time
+                if (time.process_time()-self.start_time) > self.max_time:
+                    break
+
+                # remove collisions
+                if len(set(neigh)) == self.model.robot_count:
+                    costsf = sum(costs[i])
+
+                #
+                neigh_hash = hash(tuple(neigh))
 
                 # check closed
                 if neigh_hash in self.closed_hashs:
@@ -217,7 +228,7 @@ class EPEAstarMulti:
                     continue
 
                 # check number of reached robots
-                reached1 = set([j for j in self.robots_v if neighborsf[i][j] == self.goal_nodes[j]])
+                reached1 = set([j for j in self.robots_v if neigh[j] == self.goal_nodes[j]])
                 reached2 = set([j for j in self.robots_v if self.top_nodej.node[j] == self.goal_nodes[j]])
                 reached_i = list(reached1.intersection(reached2))
                 n_reached = len(reached_i)
@@ -238,12 +249,12 @@ class EPEAstarMulti:
 
                 # new nodej
                 new_nodej = JTopNode()
-                new_nodej.node = list(neighborsf[i])
+                new_nodej.node = list(neigh)
                 new_nodej.hasho = neigh_hash
                 new_nodej.p_hasho = self.top_nodej.hasho
                 new_nodej.p_node = self.top_nodej.node
                 new_nodej.p_cost = self.top_nodej.p_cost + (self.model.robot_count - n_reached + c_exit)*self.rc_coeff
-                new_nodej.f_cost = costsf[i] + new_nodej.p_cost
+                new_nodej.f_cost = costsf + new_nodej.p_cost
                 new_nodej.reached_i = reached_i[:]
                 new_nodej.reached_c = reached_c[:]
 

@@ -127,22 +127,22 @@ class CBS:
         new_ct_node_1 = copy.deepcopy(curr_ct_node)
         new_ct_node_2 = copy.deepcopy(curr_ct_node)
 
-        r_ind_0 = coll_list[0][0]
-        r_ind_1 = coll_list[0][1]
+        r_ind_1 = coll_list[0][0]
+        r_ind_2 = coll_list[0][1]
         step_ = coll_steps[0][0]
 
-        step_1 = min(step_, len(curr_ct_node.paths[r_ind_1])-1)
-        step_2 = min(step_, len(curr_ct_node.paths[r_ind_0])-1)
+        step_1 = min(step_, len(curr_ct_node.paths[r_ind_2])-1)
+        step_2 = min(step_, len(curr_ct_node.paths[r_ind_1])-1)
 
-        node_0 = curr_ct_node.paths[r_ind_1][step_1]
-        cons1 = Constraint(r_ind_0, step_, node_0)
+        node_1 = curr_ct_node.paths[r_ind_2][step_1]
+        cons1 = Constraint(r_ind_1, step_, node_1)
         new_ct_node_1.constraints.append(cons1)
-        robot_inds.append(r_ind_1)
+        robot_inds.append(r_ind_2)
 
-        node_1 = curr_ct_node.paths[r_ind_0][step_2]
-        cons2 = Constraint(r_ind_1, step_, node_1)
+        node_2 = curr_ct_node.paths[r_ind_1][step_2]
+        cons2 = Constraint(r_ind_2, step_, node_2)
         new_ct_node_2.constraints.append(cons2)
-        robot_inds.append(r_ind_0)
+        robot_inds.append(r_ind_1)
 
         return [new_ct_node_1, new_ct_node_2], robot_inds
 

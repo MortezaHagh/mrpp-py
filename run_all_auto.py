@@ -33,9 +33,10 @@ path_MStar = "/home/piotr/dev/MRPP/MRPP-Py/MStar/run_auto.py"
 path_ICTS_B = "/home/piotr/dev/MRPP/MRPP-Py/ICTS_B/run_auto.py"
 path_ICTS_B_ID = "/home/piotr/dev/MRPP/MRPP-Py/ICTS_B_ID/run_auto.py"
 path_ICTS_E_ID = "/home/piotr/dev/MRPP/MRPP-Py/ICTS_E_ID/run_auto.py"
+path_CBS = "/home/piotr/dev/MRPP/MRPP-Py/CBS/run_auto.py"
 
 #
-os.system("python3 " + path_AStarMulti)
+# os.system("python3 " + path_AStarMulti)
 os.system("python3 " + path_PEAStar)
 os.system("python3 " + path_EPEAStar)
 os.system("python3 " + path_EPEAStar + " " + "abst")
@@ -47,3 +48,4 @@ os.system("python3 " + path_MStar)
 os.system("python3 " + path_ICTS_B)
 os.system("python3 " + path_ICTS_B_ID)
 os.system("python3 " + path_ICTS_E_ID)
+os.system("python3 " + path_CBS)

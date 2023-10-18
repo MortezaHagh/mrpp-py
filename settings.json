@@ -2,7 +2,7 @@
     "setting_result": {
         "id": 0,
         "mrpp": "Astar",
-        "nr": 5,
+        "nr": 10,
         "map_id": 100,
         "do_plot": false,
         "do_save": false,
@@ -22,6 +22,6 @@
         "after_reached": true,
         "k2": -1,
         "rc_coeff": 1.0,
-        "max_time": 1
+        "max_time": 5.0
     }
 }

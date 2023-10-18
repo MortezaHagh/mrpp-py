@@ -20,6 +20,7 @@ path_MStar = "/home/piotr/dev/MRPP/MRPP-Py/MStar/run.py"
 path_ICTS_B = "/home/piotr/dev/MRPP/MRPP-Py/ICTS_B/run.py"
 path_ICTS_B_ID = "/home/piotr/dev/MRPP/MRPP-Py/ICTS_B_ID/run.py"
 path_ICTS_E_ID = "/home/piotr/dev/MRPP/MRPP-Py/ICTS_E_ID/run.py"
+path_CBS = "/home/piotr/dev/MRPP/MRPP-Py/CBS/run.py"
 
 #
 os.system("python3 " + path_AStarMulti)
@@ -34,3 +35,4 @@ os.system("python3 " + path_MStar)
 os.system("python3 " + path_ICTS_B)
 os.system("python3 " + path_ICTS_B_ID)
 os.system("python3 " + path_ICTS_E_ID)
+os.system("python3 " + path_CBS)

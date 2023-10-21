@@ -1,4 +1,5 @@
 import numpy as np
+from common.support import Neighbor
 from common.cal_distance import cal_distance
 from common.support import Closed, Open
 from heapq import heappop, heappush
@@ -8,21 +9,22 @@ from heapq import heappop, heappush
 class TopNode(object):
     def __init__(self):
         self.ind = 0
-        self.node = 0
-        self.p_node = 0
+        self.node = (0, 0)
+        self.p_node = (0, 0)
         self.g_cost = np.inf
         self.f_cost = np.inf
         self.step = 0
         self.n_pcol = 0
         self.done = False
-        # self.dir = 0
 
 
 class Start:
-    def __init__(self, node, x, y):
-        self.node = node
+    def __init__(self, node, x, y, step):
+        self.node = (node, step)
         self.x = x
         self.y = y
+        self.node_num = node
+        self.step = step
 
 
 class AStar:
@@ -40,24 +42,33 @@ class AStar:
         self.all_paths = all_paths
         self.dcat = dcat
 
+        # pcat: probabilistic conflict avoidance table
+        # dcat: deterministic conflict avoidance table
+
         self.initialize()  # astar
         # self.astar()
 
     def initialize(self):
 
+        #
+        self.success = False
+
+        # dcat - max_step
+        self.max_step = None
+        if self.dcat:
+            for k, v in self.dcat.items():
+                if self.model.robot.goal_node in v:
+                    self.max_step = k + 1
+                    break
+
         # start
         self.from_goal = False  # True
         if self.from_goal:
-            self.start = Start(self.model.robot.goal_node, self.model.robot.xt, self.model.robot.yt)
-            self.goal = Start(self.model.robot.start_node, self.model.robot.xs, self.model.robot.ys)
+            self.start = Start(self.model.robot.goal_node, self.model.robot.xt, self.model.robot.yt, 0)
+            self.goal = Start(self.model.robot.start_node, self.model.robot.xs, self.model.robot.ys, self.max_step)
         else:
-            self.start = Start(self.model.robot.start_node, self.model.robot.xs, self.model.robot.ys)
-            self.goal = Start(self.model.robot.goal_node, self.model.robot.xt, self.model.robot.yt)
-
-        # pcat: probabilistic conflict avoidance table
-        # dcat: deterministic conflict avoidance table
-        self.pcat = None
-        self.dcat = None
+            self.start = Start(self.model.robot.start_node, self.model.robot.xs, self.model.robot.ys, 0)
+            self.goal = Start(self.model.robot.goal_node, self.model.robot.xt, self.model.robot.yt, self.max_step)
 
         # # g_costs of nodes
         # self.g_costs = [None for i in range(self.model.nodes.count)]
@@ -74,12 +85,30 @@ class AStar:
         self.closed = Closed()
         self.closed.count += 1
         self.closed.nodes.append(top_node.node)
-        self.heap = [((top_node.f_cost, top_node.n_pcol, top_node.ind))]
+        self.heap = [((top_node.f_cost, top_node.g_cost, top_node.n_pcol, top_node.ind))]
 
     # **************************** astar ****************************
 
     def astar(self):
-        while self.top_node.node != self.goal.node:
+        while True:
+
+            # check goal
+            if self.top_node.node[0] == self.goal.node[0]:
+
+                if self.goal.node[1]:
+                    if self.top_node.node[1] >= self.goal.node[1]:
+                        self.goal.node = self.top_node.node
+                        self.success = True
+                        break
+                else:
+                    self.goal.node = self.top_node.node
+                    self.success = True
+                    break
+
+            #  avoid staying at one node forever
+            if self.goal.node[1]:
+                if (self.goal.node[1]+100) < self.top_node.node[1]:
+                    break
 
             # finding neighbors (successors)
             feas_neighbors = self.expand()
@@ -88,36 +117,60 @@ class AStar:
             self.update_open(feas_neighbors)
 
             # select new Top Node
-            self.select_top_node()
+            if not self.select_top_node():
+                break
 
         # optimal paths
         self.path_nodes = self.optimal_path(self.goal.node)
+
+        # todel 
+        # if self.max_step:
+        #     print(self.path_nodes, self.goal.node)
+        #     pass
 
         # # create sol
         # self.create_sol()
 
     def expand(self):
+
+        # successors
         feas_neighbors = []
-        neghbors = self.model.neighbors[self.top_node.node]
+        neghbors = self.model.neighbors[self.top_node.node[0]]
+
+        # add stop move
+        idle_node = Neighbor()
+        idle_node.cost = 1
+        idle_node.node = self.top_node.node[0]
+        idle_node.x = self.model.nodes.x[self.top_node.node[0]]
+        idle_node.y = self.model.nodes.y[self.top_node.node[0]]
+        neghbors.append(idle_node)
+
+        #
         for neigh in neghbors:
-            if not (neigh.node in self.closed.nodes):
 
-                if self.check_constraint(neigh.node, self.top_node.node, self.top_node.step + 1):
-                    continue
+            feas_neighb = TopNode()
+            feas_neighb.step = self.top_node.step + 1
+            feas_neighb.node = (neigh.node, feas_neighb.step)
 
-                feas_neighb = TopNode()
-                feas_neighb.dir = neigh.dir
-                feas_neighb.node = neigh.node
-                feas_neighb.p_node = self.top_node.node
-                feas_neighb.g_cost = self.top_node.g_cost + neigh.cost  # + dir_cost
-                h_cost = cal_distance(self.goal.x, self.goal.y, neigh.x, neigh.y, self.model.dist_type)
-                feas_neighb.f_cost = feas_neighb.g_cost + h_cost*self.h_coeff
-                feas_neighb.step = self.top_node.step + 1
+            #
+            if feas_neighb.node in self.closed.nodes:
+                continue
 
-                n_colls = self.call_coll_all_paths(neigh.node, self.top_node.node, self.top_node.step + 1)
-                feas_neighb.n_pcol = n_colls
+            feas_neighb.p_node = self.top_node.node
+            feas_neighb.g_cost = self.top_node.g_cost + 1  # neigh.cost  # + dir_cost
+            h_cost = cal_distance(self.goal.x, self.goal.y, neigh.x, neigh.y, self.model.dist_type)
+            feas_neighb.f_cost = feas_neighb.g_cost + h_cost*self.h_coeff
 
-                feas_neighbors.append(feas_neighb)
+            #
+            n_colls = self.call_coll_all_paths(neigh.node, self.top_node.node[0], self.top_node.node[1]+1)
+            feas_neighb.n_pcol = n_colls
+
+            #
+            if self.check_constraint(neigh.node, self.top_node.node[0], self.top_node.node[1]+1):
+                continue
+
+            #
+            feas_neighbors.append(feas_neighb)
 
         return feas_neighbors
 
@@ -140,11 +193,14 @@ class AStar:
                 neigh.ind = self.open.count
                 self.open.count += 1
                 self.open.list.append(neigh)
-                heappush(self.heap, (neigh.f_cost, neigh.n_pcol, neigh.ind))
+                heappush(self.heap, (neigh.f_cost, neigh.g_cost, neigh.n_pcol, neigh.ind))
                 self.open.nodes.append(neigh.node)
 
     def select_top_node(self):
-        c1, c2, ind = heappop(self.heap)
+        try:
+            c1, c2, c3, ind = heappop(self.heap)
+        except:
+            return False
         node = self.open.list[ind]
         while node.done:
             c1, c2, ind = heappop(self.heap)
@@ -153,19 +209,28 @@ class AStar:
         self.closed.count += 1
         self.closed.nodes.append(self.top_node.node)
         # self.g_costs[self.top_node.node] = self.top_node.g_cost
+        return True
 
     def optimal_path(self, node):
-        path_nodes = [node]
+        path_nodes = [node[0]]
         parent_ind = self.open.nodes.index(node)
         parent_node = self.open.list[parent_ind].p_node
         while parent_node != self.start.node:
-            path_nodes.append(parent_node)
+            path_nodes.append(parent_node[0])
             parent_ind = self.open.nodes.index(parent_node)
             parent_node = self.open.list[parent_ind].p_node
 
-        path_nodes.append(self.start.node)
+        path_nodes.append(self.start.node[0])
         if not self.from_goal:
             path_nodes.reverse()
+        
+        # # 
+        # for i in range(len(path_nodes)-1,0,-1):
+        #     if path_nodes[i] == path_nodes[i-1]:
+        #         del path_nodes[i]
+        #     else:
+        #         break
+
         return path_nodes
 
     def create_top_node(self):
@@ -213,9 +278,7 @@ class AStar:
         if not self.dcat:
             return False
 
-        try:
-            dnodes = self.dcat[step]
-        except:
+        if step not in self.dcat.keys():
             return False
 
         dnodes = self.dcat[step]

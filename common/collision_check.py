@@ -24,6 +24,7 @@ def collision_check(paths, first_collision=False, do_print=False):
             il = pl[inds[i]]
             collision_flag_1 = False
             for k in range(il):
+                cs = k
                 collision_flag_2 = False
                 if k <= jl-1:
                     if paths[inds[i]].nodes[k] == paths[inds[j]].nodes[k]:
@@ -37,6 +38,7 @@ def collision_check(paths, first_collision=False, do_print=False):
                             paths[inds[i]].nodes[k + 1] == paths[inds[j]].nodes[k]):
                         flag = True
                         collision_flag_2 = True
+                        cs = k + 1
                         if do_print:
                             print("collision type 2, robot", inds[i], "and ", inds[j], "in", k)
 
@@ -48,7 +50,7 @@ def collision_check(paths, first_collision=False, do_print=False):
                             print("collision type 3, robot", inds[i], "and ", inds[j], "in", k)
 
                 if collision_flag_2:
-                    collision_step = k
+                    collision_step = cs
                     collision_flag_1 = True
                     if first_collision:
                         break

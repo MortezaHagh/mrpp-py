@@ -2,6 +2,7 @@ import time
 import copy
 from CBS.astar import AStar
 from common.support import SolM
+from collections import defaultdict
 from CBS.ct import CT, Constraint
 from common.collision_check import collision_check
 
@@ -105,10 +106,22 @@ class CBS:
                 astaro = AStar(copy.copy(self.model), ind, all_paths, dcat)
                 astaro.astar()
                 new_ct_nodes[i_ct_node].update_ctnode_one_path(astaro.path_nodes, ind)
+
+                #
+                is_col, coll_list, coll_steps = collision_check(new_ct_nodes[i_ct_node].sols, first_collision=True, do_print=False)
+                if not is_col:
+                    succeeded = True
+                    curr_ct_node = new_ct_nodes[i_ct_node]
+                    break
+
                 i_ct_node += 1
 
             # update ct list
             self.ct.add_ct_node(new_ct_nodes)
+
+            #
+            if succeeded:
+                break
 
         #
         if succeeded:
@@ -124,6 +137,7 @@ class CBS:
     def create_next_ct_node(self, curr_ct_node, coll_list, coll_steps):
 
         robot_inds = []
+        new_ct_nodes = []
         new_ct_node_1 = copy.deepcopy(curr_ct_node)
         new_ct_node_2 = copy.deepcopy(curr_ct_node)
 
@@ -134,17 +148,21 @@ class CBS:
         step_1 = min(step_, len(curr_ct_node.paths[r_ind_2])-1)
         step_2 = min(step_, len(curr_ct_node.paths[r_ind_1])-1)
 
+        # if step_1 == step_:
         node_1 = curr_ct_node.paths[r_ind_2][step_1]
         cons1 = Constraint(r_ind_1, step_, node_1)
         new_ct_node_1.constraints.append(cons1)
         robot_inds.append(r_ind_2)
+        new_ct_nodes.append(new_ct_node_1)
 
+        # if step_1 == step_:
         node_2 = curr_ct_node.paths[r_ind_1][step_2]
         cons2 = Constraint(r_ind_2, step_, node_2)
         new_ct_node_2.constraints.append(cons2)
         robot_inds.append(r_ind_1)
+        new_ct_nodes.append(new_ct_node_2)
 
-        return [new_ct_node_1, new_ct_node_2], robot_inds
+        return new_ct_nodes, robot_inds
 
     def create_pcat(self, paths):
         '''probabilistic conflict avoidance table
@@ -166,6 +184,7 @@ class CBS:
         '''deterministic conflict avoidance table
         '''
 
-        dcat = {}
+        dcat = defaultdict(set)
         for c in constraints:
-            dcat[c.step] = c.node
+            dcat[c.step].add(c.node)
+        return dcat

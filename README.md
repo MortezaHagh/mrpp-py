@@ -9,3 +9,6 @@ increase number of o=all optimal paths for colliding robots
 
 ICTS:
 cosider g_costs in expading bfso tree
+
+CBS:
+use incremental for A* part

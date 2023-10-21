@@ -27,12 +27,14 @@ class CTNode:
             self.sols = [ISol(p) for p in self.paths]
         self.costs = [len(s) for s in self.paths]
         self.total_cost = sum(self.costs)
+        self.max_cost = max(self.costs)
 
     def update_ctnode_one_path(self, path, ind):
         self.paths[ind] = path
         self.sols = [ISol(p) for p in self.paths]
         self.costs = [len(s) for s in self.paths]
         self.total_cost = sum(self.costs)
+        self.max_cost = max(self.costs)
 
 
 class CT:
@@ -45,13 +47,19 @@ class CT:
 
         # initialize list
         self.count = 0
-        self.ct = [(ct_node.total_cost, 0, ct_node)]
+        # self.ct = [(ct_node.max_cost, 0, ct_node)]
+        self.ct = [(ct_node.max_cost, ct_node.total_cost, 0, ct_node)]
+        # self.ct = [(ct_node.total_cost, ct_node.max_cost, 0, ct_node)]
 
     def get_ct_node(self):
         node = heappop(self.ct)
-        return node[2]
+        # return node[2]
+        return node[3]
+    
 
     def add_ct_node(self, ct_nodes):
         for ctn in ct_nodes:
             self.count += 1
-            heappush(self.ct, (ctn.total_cost, self.count, ctn))
+            # heappush(self.ct, (ctn.max_cost, self.count, ctn))
+            heappush(self.ct, (ctn.max_cost, ctn.total_cost, -self.count, ctn))
+            # heappush(self.ct, (ctn.total_cost, ctn.max_cost, self.count, ctn))

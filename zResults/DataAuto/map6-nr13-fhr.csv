@@ -1,5 +1,0 @@
-id,method,succ,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed
-6,AstarMultiEID,True,9,73,0.0164,186,186,0,160,163,3,94,82
-7,AstarMultiODEID,True,9,72,0.0193,413,413,0,216,274,3,164,73
-8.2,ICTS-E-ID,True,9,74,0.0495,3,0,0,0,0,0,0,0
-9,CBS,False,0,0,5.1116,0,0,0,0,0,0,0,0

@@ -87,6 +87,10 @@ class AStar:
         self.closed.nodes.append(top_node.node)
         self.heap = [((top_node.f_cost, top_node.g_cost, top_node.n_pcol, top_node.ind))]
 
+        # statistics
+        self.n_expanded_1 = 0
+        self.n_expanded_2 = 0     
+
     # **************************** astar ****************************
 
     def astar(self):
@@ -94,7 +98,6 @@ class AStar:
 
             # check goal
             if self.top_node.node[0] == self.goal.node[0]:
-
                 if self.goal.node[1]:
                     if self.top_node.node[1] >= self.goal.node[1]:
                         self.goal.node = self.top_node.node
@@ -123,11 +126,6 @@ class AStar:
         # optimal paths
         self.path_nodes = self.optimal_path(self.goal.node)
 
-        # todel 
-        # if self.max_step:
-        #     print(self.path_nodes, self.goal.node)
-        #     pass
-
         # # create sol
         # self.create_sol()
 
@@ -135,7 +133,7 @@ class AStar:
 
         # successors
         feas_neighbors = []
-        neghbors = self.model.neighbors[self.top_node.node[0]]
+        neghbors = self.model.neighbors[self.top_node.node[0]][:]
 
         # add stop move
         idle_node = Neighbor()
@@ -143,6 +141,8 @@ class AStar:
         idle_node.node = self.top_node.node[0]
         idle_node.x = self.model.nodes.x[self.top_node.node[0]]
         idle_node.y = self.model.nodes.y[self.top_node.node[0]]
+        if idle_node.node == self.model.robot.goal_node:
+            idle_node.cost = 0.01
         neghbors.append(idle_node)
 
         #
@@ -157,7 +157,7 @@ class AStar:
                 continue
 
             feas_neighb.p_node = self.top_node.node
-            feas_neighb.g_cost = self.top_node.g_cost + 1  # neigh.cost  # + dir_cost
+            feas_neighb.g_cost = self.top_node.g_cost + neigh.cost  # + dir_cost
             h_cost = cal_distance(self.goal.x, self.goal.y, neigh.x, neigh.y, self.model.dist_type)
             feas_neighb.f_cost = feas_neighb.g_cost + h_cost*self.h_coeff
 
@@ -166,10 +166,12 @@ class AStar:
             feas_neighb.n_pcol = n_colls
 
             #
+            self.n_expanded_1 += 1
             if self.check_constraint(neigh.node, self.top_node.node[0], self.top_node.node[1]+1):
                 continue
 
             #
+            self.n_expanded_2 += 1
             feas_neighbors.append(feas_neighb)
 
         return feas_neighbors
@@ -203,7 +205,7 @@ class AStar:
             return False
         node = self.open.list[ind]
         while node.done:
-            c1, c2, ind = heappop(self.heap)
+            c1, c2, c3, ind = heappop(self.heap)
             node = self.open.list[ind]
         self.top_node = node
         self.closed.count += 1
@@ -223,8 +225,8 @@ class AStar:
         path_nodes.append(self.start.node[0])
         if not self.from_goal:
             path_nodes.reverse()
-        
-        # # 
+
+        # #
         # for i in range(len(path_nodes)-1,0,-1):
         #     if path_nodes[i] == path_nodes[i-1]:
         #         del path_nodes[i]

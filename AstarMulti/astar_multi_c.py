@@ -176,6 +176,16 @@ class AstarMulti:
             neighbors[i].append(node)
             costs[i].append(self.as_list[i].get_g_cost(node))
 
+        # create products: for method ...
+        # candids = neighbors[0]
+        # candcosts = costs[0]
+        # for i in range(1, len(neighbors)):
+        #     for c in candids:
+        #     candids = list(itertools.product(candids, neighbors[i]))
+        #     candcosts = list(itertools.product(candcosts, costs[i]))
+        # neighbors = candids
+        # costs = candcosts
+
         # create products
         neighbors = list(itertools.product(*neighbors))
         costs = list(itertools.product(*costs))

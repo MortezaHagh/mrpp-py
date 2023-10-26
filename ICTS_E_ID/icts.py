@@ -159,3 +159,8 @@ class ICTS:
                 paths[i].append(pc[0][i])
 
         self.sol.paths = paths
+
+    def final_statistics(self):
+        self.n_opened = self.ict.count
+        # self.n_expanded_1
+        # self.n_expanded_2

@@ -61,5 +61,5 @@ class CT:
         for ctn in ct_nodes:
             self.count += 1
             # heappush(self.ct, (ctn.max_cost, self.count, ctn))
-            heappush(self.ct, (ctn.max_cost, ctn.total_cost, -self.count, ctn))
+            heappush(self.ct, (ctn.max_cost, ctn.total_cost, self.count, ctn))
             # heappush(self.ct, (ctn.total_cost, ctn.max_cost, self.count, ctn))

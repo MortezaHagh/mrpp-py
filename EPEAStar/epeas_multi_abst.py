@@ -217,6 +217,11 @@ class EPEAstarMultiAbst:
 
         # # # expand
         for i in range(len(self.final_neighbors)):
+
+            # check proc time
+            if (time.process_time()-self.start_time) > self.max_time:
+                break
+
             neigh_hash = hash(tuple(self.final_neighbors[i]))
 
             # check closed

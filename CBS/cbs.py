@@ -53,6 +53,8 @@ class CBS:
         for i, ast in enumerate(self.as_list):
             ast.astar()
             init_paths.append(ast.path_nodes)
+            self.n_expanded_1 += ast.n_expanded_1
+            self.n_expanded_2 += ast.n_expanded_2
             # g_costs.append(ast.get_g_cost(ast.model.robot.start_node))
 
         # upper bound
@@ -75,7 +77,7 @@ class CBS:
     def cbs(self):
 
         succeeded = False
-        while (len(self.ct.ct) > 0):
+        while (len(self.ct.ct) > 0) and (not succeeded):
 
             # check proc time
             if (time.process_time() - self.start_time) > self.max_time:
@@ -98,7 +100,7 @@ class CBS:
 
             # low-level search --------------------------------
             all_paths = curr_ct_node.paths
-            pcat = self.create_pcat(curr_ct_node.paths)
+            # pcat = self.create_pcat(curr_ct_node.paths)
 
             i_ct_node = 0
             for ct_node, ind in zip(new_ct_nodes, robot_inds):
@@ -106,6 +108,8 @@ class CBS:
                 astaro = AStar(copy.copy(self.model), ind, all_paths, dcat)
                 astaro.astar()
                 new_ct_nodes[i_ct_node].update_ctnode_one_path(astaro.path_nodes, ind)
+                self.n_expanded_1 += astaro.n_expanded_1
+                self.n_expanded_2 += astaro.n_expanded_2
 
                 #
                 is_col, coll_list, coll_steps = collision_check(new_ct_nodes[i_ct_node].sols, first_collision=True, do_print=False)
@@ -119,10 +123,6 @@ class CBS:
             # update ct list
             self.ct.add_ct_node(new_ct_nodes)
 
-            #
-            if succeeded:
-                break
-
         #
         if succeeded:
             print("mrpp: succeeded")
@@ -130,6 +130,9 @@ class CBS:
             self.final_path(curr_ct_node.paths)
         else:
             print("mrpp: failed")
+
+        # final_statistics
+        self.final_statistics()
 
     def final_path(self, sol):
         self.sol.paths = sol
@@ -188,3 +191,8 @@ class CBS:
         for c in constraints:
             dcat[c.step].add(c.node)
         return dcat
+
+    def final_statistics(self):
+        self.n_opened = self.ct.count
+        # self.n_expanded_1
+        # self.n_expanded_2

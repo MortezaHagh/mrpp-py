@@ -171,6 +171,10 @@ class EPEAstarMultiAbst:
             new_node = copy.deepcopy(nodes)
             new_node.append(n)
 
+            # check proc time
+            if (time.process_time()-self.start_time) > self.max_time:
+                break
+
             #
             if len(set(new_node)) < (i+1):
                 continue

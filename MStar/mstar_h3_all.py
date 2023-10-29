@@ -206,6 +206,10 @@ class Mstar:
         for i in range(len(costs)):
             candid_hash = hash(tuple(candids[i]))
 
+            # check proc time
+            if (time.process_time()-self.start_time) > self.max_time:
+                break
+
             # check if nodej is in closed list
             if candid_hash in self.closed_hashs:
                 continue

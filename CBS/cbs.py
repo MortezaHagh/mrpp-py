@@ -61,9 +61,6 @@ class CBS:
             self.n_expanded_2 += ast.n_expanded_2
             # g_costs.append(ast.get_g_cost(ast.model.robot.start_node))
 
-        # eval
-        is_col, coll_list, coll_steps = collision_check(sols, first_collision=False, do_print=False)
-        
         # upper bound
         self.upper_bound = (self.model.robot_count**2) * (self.model.nodes.count)
 
@@ -119,12 +116,14 @@ class CBS:
                 self.n_expanded_2 += astaro.n_expanded_2
 
                 #
-                is_col, coll_list, coll_steps = collision_check(new_ct_nodes[i_ct_node].sols, first_collision=True, do_print=False)
+                is_col, coll_list, coll_steps = collision_check(new_ct_nodes[i_ct_node].sols, first_collision=False, do_print=False)
                 if not is_col:
                     succeeded = True
                     curr_ct_node = new_ct_nodes[i_ct_node]
                     break
-
+                n_colls = [len(cl)-1 for cl in coll_list]
+                sum_n_colls = sum(n_colls)
+                new_ct_nodes[i_ct_node].update_sum_n_colls(sum_n_colls)
                 i_ct_node += 1
 
             # update ct list

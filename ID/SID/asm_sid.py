@@ -1,3 +1,4 @@
+import time
 import itertools
 import numpy as np
 from common.support import SolM
@@ -17,7 +18,7 @@ class JTopNode(object):
 
 
 class AstarMultiID:
-    def __init__(self, model, setting_mrpp, as_list, r_list, plotter):
+    def __init__(self, model, setting_mrpp, as_list, r_list, start_time=0, plotter=None):
 
         # setting
         self.do_plot = False  # True False
@@ -26,6 +27,7 @@ class AstarMultiID:
         self.op_method = setting_mrpp["op_method"]
         self.after_reached = setting_mrpp["after_reached"]
         self.max_time = setting_mrpp["max_time"]
+        self.start_time = start_time
 
         # model
         self.model = model
@@ -109,6 +111,10 @@ class AstarMultiID:
         success = False
 
         while flag:
+
+            #
+            if (time.process_time()-self.start_time) > self.max_time:
+                break
 
             # select top node
             flag = self.select_top_node()

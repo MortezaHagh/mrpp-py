@@ -5,7 +5,13 @@ import subprocess
 import multiprocessing
 import time
 
-# # settings ---------------------------------------------
+
+def myTarget(method):
+    os.system("python3 " + method)
+
+
+# # settings ------------------------------------------------------------------------------
+
 setting_path = "/home/piotr/dev/MRPP/MRPP-Py/settings.json"
 with open(setting_path, 'r') as f:
     settings = json.load(f)
@@ -17,11 +23,12 @@ name = "map" + str(setting_result["map_id"]) + "-"
 name = name + "nr" + str(setting_result["nr"]) + "-"
 name = name + setting_method["op_method"] + ".csv"
 
-#
+# ------------------------------------------------------------------------------------------
+
 filename = os.path.join(setting_result["save_path"], name)
 with open(filename, 'w+', newline='') as file:
     writer = csv.writer(file)
-    writer.writerow(["id", "method", "succ", "max_steps", "total_steps", "proc_time", "n_expanded_1",
+    writer.writerow(["id", "method", "succ", "max_indep", "max_steps", "total_steps", "proc_time", "n_expanded_1",
                      "n_expanded_2", "n_expanded_3", "n_unique", "n_opened", "n_reopened", "n_final_open", "n_closed"])
 
 #
@@ -43,24 +50,39 @@ methods = [path_AStarMulti, path_PEAStar, path_EPEAStar, path_EPEAStar_abst, pat
            path_AstarMultiSID, path_AstarMultiEID, path_AstarMultiODEID, path_MStar, path_ICTS_B, path_ICTS_B_ID, path_ICTS_E_ID, path_CBS]
 
 
-def myTarget(method):
-    os.system("python3 " + method)
+# ------------------------------------------------------------------------------------------
 
+sleep_time = 1
+timeout_s = 40
 
-#
-timeout_s = 5
 for i, method in enumerate(methods):
     p = multiprocessing.Process(target=myTarget, name="myTarget", args=[method])
     p.start()
-    time.sleep(timeout_s)
-    p.terminate()
-    while  p.is_alive():
-        p.terminate()
-        time.sleep(timeout_s)
-    
-    # p.join()
-    print(i, "===" )
+    start_time = time.process_time()
+    t_stop = 0
+    dt = 0
 
+    while p.is_alive():
+        if dt > timeout_s:
+            p.kill()
+            break
+        time.sleep(sleep_time)
+        t_stop += (time.process_time() + sleep_time)
+        dt = t_stop - start_time
+        # print(i, round(dt, 2), " -- ")
+
+    while p.is_alive():
+        p.kill()
+        time.sleep(sleep_time)
+        # print(i, " ---- ")
+
+    p.kill()
+    p.close()
+
+    # p.join()
+    # print(i, " ------------ ")
+
+# ------------------------------------------------------------------------------------------
 #
 # os.system("python3 " + path_AStarMulti)
 # os.system("python3 " + path_PEAStar)

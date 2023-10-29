@@ -18,6 +18,7 @@ class IDGroups:
         self.n_expanded_2 = 0
         self.n_final_open = 0
         self.n_unique = 0
+        self.max_indep = 0
 
         # setting
         self.do_plot = False  # True False
@@ -50,12 +51,18 @@ class IDGroups:
         conflict_record_list = []
 
         # ------------------------------------------------------
-        while not feasible:
+        conditions = True
+        while (not feasible) and conditions:
 
             #
             if (time.process_time()-self.start_time) > self.max_time:
                 feasible = False
                 break
+
+            #
+            if r_groups:
+                group_sizes = [len(g) for g in r_groups]
+                self.max_indep = max(max(group_sizes), self.max_indep)
 
             # MRPP for Groups
             as_groups = [[self.as_list[i] for i in g] for g in r_groups]
@@ -64,8 +71,11 @@ class IDGroups:
                                                 r_list=cg, all_paths=paths, fixed_path_ids=fixed_path_ids, plotter=self.plotter))
 
                 # update paths
-                for j in range(len(cg)):
-                    paths[cg[j]] = ID_groups[-1].sol.paths[j]
+                try:
+                    for j in range(len(cg)):
+                        paths[cg[j]] = ID_groups[-1].sol.paths[j]
+                except:
+                    conditions = False
 
                 # update statistics
                 self.update_statistics(ID_groups[-1])
@@ -117,6 +127,7 @@ class IDGroups:
         self.sol = SolM()
         self.sol.paths = paths
         self.sol.succeeded = feasible
+        self.sol.max_indep = self.max_indep
 
         # end process time
         self.end_time = time.process_time()
@@ -237,7 +248,7 @@ class IDGroups:
             if (set(eval.merged_coll_list[0]) not in f_eval_coll_sets_list) and (flag_cost_ok):
                 fix_success = True
 
-        # 
+        #
         # if fix_success:
         #     print("EID, solve conflict: suceeded!")
         # else:

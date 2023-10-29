@@ -22,6 +22,7 @@ class CTNode:
         self.costs = []
         self.npcols = []
         self.sum_npcols = 0
+        self.sum_n_colls = 0
 
     def update_ctnode(self, paths=None):
         if paths:
@@ -41,6 +42,9 @@ class CTNode:
         self.max_cost = max(self.costs)
         self.npcols[ind] = sum_npcol
         self.sum_npcols = sum(self.npcols)
+
+    def update_sum_n_colls(self, sum_n_colls):
+        self.sum_n_colls = sum_n_colls
 
 
 class CT:
@@ -62,8 +66,6 @@ class CT:
     def get_ct_node(self):
         node = heappop(self.ct)
         return node[-1]
-    
-    
 
     def add_ct_node(self, ct_nodes):
         for ctn in ct_nodes:
@@ -72,4 +74,5 @@ class CT:
             # heappush(self.ct, (ctn.max_cost, ctn.total_cost, self.count, ctn))
             # heappush(self.ct, (ctn.total_cost, ctn.max_cost, self.count, ctn))
             # heappush(self.ct, (ctn.max_cost, ctn.total_cost, ctn.sum_npcols ,self.count, ctn))
-            heappush(self.ct, (ctn.max_cost, ctn.sum_npcols, ctn.total_cost ,self.count, ctn))
+            # heappush(self.ct, (ctn.max_cost, ctn.sum_npcols, ctn.total_cost, self.count, ctn))
+            heappush(self.ct, (ctn.max_cost, ctn.sum_n_colls, ctn.total_cost, self.count, ctn))

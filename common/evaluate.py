@@ -88,10 +88,17 @@ class Evaluate:
         self.n_reopened = mrpp_obj.n_reopened
         self.n_expanded_1 = mrpp_obj.n_expanded_1
         self.n_expanded_2 = mrpp_obj.n_expanded_2
+
         if hasattr(mrpp_obj, 'n_expanded_3'):
             self.n_expanded_3 = mrpp_obj.n_expanded_3
         else:
             self.n_expanded_3 = 0
+
+        if hasattr(mrpp_obj, 'max_indep'):
+            self.max_indep = mrpp_obj.max_indep
+        else:
+            self.max_indep = 0
+
         self.n_final_open = mrpp_obj.n_final_open
         self.n_unique = mrpp_obj.n_unique
 
@@ -147,9 +154,11 @@ class Evaluate:
         with open(csv_path, 'a', newline='') as file:
             writer = csv.writer(file)
             writer.writerow(
-                [setting_result["id"],
-                 setting_result["mrpp"],
-                 self.succeeded, self.max_steps, self.total_steps, self.proc_time, self.n_expanded_1, self.n_expanded_2, self.n_expanded_3,
+                [setting_result["id"], setting_result["mrpp"],
+                 self.succeeded, self.max_indep,
+                 self.max_steps, self.total_steps, self.proc_time, self.n_expanded_1, self.n_expanded_2, self.n_expanded_3,
                  self.n_unique, self.n_opened, self.n_reopened, self.n_final_open, self.n_closed])
 
-# id, method,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_opened,n_reopened,n_final_open, n_closed
+
+# "id", "method", "succ", "max_indep", "max_steps", "total_steps", "proc_time", "n_expanded_1",
+#                      "n_expanded_2", "n_expanded_3", "n_unique", "n_opened", "n_reopened", "n_final_open", "n_closed"

@@ -4,6 +4,7 @@ class ICT:
     def __init__(self, path_costs):
 
         #
+        self.count = 0
         self.robot_count = len(path_costs)
         self.cost_step = 1
         self.open = []
@@ -27,6 +28,7 @@ class ICT:
             new_path_costs[i] += self.cost_step
             new_successor = ICTNode(new_path_costs)
             if new_path_costs not in self.closed:
+                self.count += 1
                 self.open.append(new_successor)
                 self.closed.append(new_path_costs)
 
@@ -39,6 +41,7 @@ class ICT:
             new_path_costs[i] += self.cost_step
             new_successor = ICTNode(new_path_costs)
             if new_path_costs not in self.closed:
+                self.count += 1
                 self.open.append(new_successor)
                 self.closed.append(new_path_costs)
 
@@ -49,6 +52,7 @@ class ICT:
         new_path_costs = ict_node.path_costs[:]
         new_path_costs[min_ind] += self.cost_step
         if new_path_costs not in self.closed:
+            self.count += 1
             new_successor = ICTNode(new_path_costs)
             self.open.append(new_successor)
             self.closed.append(new_path_costs)

@@ -110,7 +110,7 @@ class IDGroups:
 
             # update counter - display
             counter += 1
-            self.display_info(eval.merged_coll_list, counter, r_groups)
+            # self.display_info(eval.merged_coll_list, counter, r_groups)
 
         # --------------------------------------------------
 

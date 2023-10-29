@@ -39,7 +39,7 @@ class ICTS:
         self.initialize()
 
         # solve_mrpp
-        print("ICTS: starting MRPP", self.r_list)
+        # print("ICTS: starting MRPP", self.r_list)
         self.icts()
 
     def initialize(self):

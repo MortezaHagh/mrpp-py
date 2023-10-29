@@ -237,10 +237,11 @@ class IDGroups:
             if (set(eval.merged_coll_list[0]) not in f_eval_coll_sets_list) and (flag_cost_ok):
                 fix_success = True
 
-        if fix_success:
-            print("EID, solve conflict: suceeded!")
-        else:
-            print("EID, solve conflict: failed!")
+        # 
+        # if fix_success:
+        #     print("EID, solve conflict: suceeded!")
+        # else:
+        #     print("EID, solve conflict: failed!")
 
         return fix_success, f_paths
 

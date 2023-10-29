@@ -78,7 +78,7 @@ class Evaluate:
         self.total_smoothness = round(self.total_smoothness, 2)
 
         # collision check
-        self.is_col, self.coll_list, coll_steps = collision_check(paths, first_collision=False, do_print=True)
+        self.is_col, self.coll_list, coll_steps = collision_check(paths, first_collision=False, do_print=False)
         if self.is_col:
             self.max_steps = 666666
 

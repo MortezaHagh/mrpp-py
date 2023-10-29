@@ -54,6 +54,10 @@ for i, method in enumerate(methods):
     p.start()
     time.sleep(timeout_s)
     p.terminate()
+    while  p.is_alive():
+        p.terminate()
+        time.sleep(timeout_s)
+    
     # p.join()
     print(i, "===" )
 

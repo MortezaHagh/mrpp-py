@@ -47,7 +47,7 @@ else:
 # ----------------------------------------------------------
 
 # Evaluate
-print("evaluation")
+# print("evaluation")
 eval = Evaluate(mrpp_obj, setting_result, setting_method)
 
 # results - save and plot

@@ -57,7 +57,7 @@ class CT:
         # self.ct = [(ct_node.max_cost, ct_node.total_cost, 0, ct_node)]
         # self.ct = [(ct_node.total_cost, ct_node.max_cost, 0, ct_node)]
         # self.ct = [(ct_node.max_cost, ct_node.total_cost, 0, 0, ct_node)]
-        self.ct = [(ct_node.max_cost, 0, 0, ct_node)]
+        self.ct = [(ct_node.max_cost, 0, ct_node.total_cost, 0, ct_node)]
 
     def get_ct_node(self):
         node = heappop(self.ct)
@@ -72,4 +72,4 @@ class CT:
             # heappush(self.ct, (ctn.max_cost, ctn.total_cost, self.count, ctn))
             # heappush(self.ct, (ctn.total_cost, ctn.max_cost, self.count, ctn))
             # heappush(self.ct, (ctn.max_cost, ctn.total_cost, ctn.sum_npcols ,self.count, ctn))
-            heappush(self.ct, (ctn.max_cost, ctn.sum_npcols ,self.count, ctn))
+            heappush(self.ct, (ctn.max_cost, ctn.sum_npcols, ctn.total_cost ,self.count, ctn))

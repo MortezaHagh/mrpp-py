@@ -42,8 +42,8 @@ class Mstar:
         self.initialize()
 
         # MRPP
-        print("starting MRPP")
-        print(" ----------------- ")
+        # print("starting MRPP")
+        # print(" ----------------- ")
         self.mstar()
 
         # end process time
@@ -142,7 +142,7 @@ class Mstar:
             # expand
             self.expand()
 
-        print(" ----------------- ")
+        # print(" ----------------- ")
 
         # final sol and path
         self.sol = SolM()
@@ -261,7 +261,7 @@ class Mstar:
                 new_nodej.col_set = set(list(range(self.model.robot_count)))
 
                 # back_propagate
-                print("coll_set: ", coll_set)
+                # print("coll_set: ", coll_set)
                 self.propagate_coll(coll_set, new_nodej)
 
             else:

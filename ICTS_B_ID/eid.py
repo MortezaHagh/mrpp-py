@@ -127,7 +127,7 @@ class IDGroups:
 
             # update counter - display
             counter += 1
-            self.display_info(eval.merged_coll_list, counter, r_groups)
+            # self.display_info(eval.merged_coll_list, counter, r_groups)
 
         # --------------------------------------------------
 
@@ -209,7 +209,7 @@ class IDGroups:
 
     def solve_conflicts(self, ID_groups, paths, r_all_groups, collison_group_ids, eval):
 
-        print("ICTS: Solving conflicts", collison_group_ids)
+        # print("ICTS: Solving conflicts", collison_group_ids)
 
         #
         fix_success = True
@@ -286,10 +286,11 @@ class IDGroups:
                 if (flag_eval_ok) and (flag_cost_ok):
                     fix_success = True
 
-        if fix_success:
-            print("ICTS, solve conflict: suceeded!")
-        else:
-            print("ICTS, solve conflict: failed!")
+        # 
+        # if fix_success:
+        #     print("ICTS, solve conflict: suceeded!")
+        # else:
+        #     print("ICTS, solve conflict: failed!")
 
         return fix_success, f_paths
 

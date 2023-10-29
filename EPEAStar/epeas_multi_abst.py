@@ -141,7 +141,7 @@ class EPEAstarMultiAbst:
             # expand
             self.expand()
 
-        print(" ---------------------- ")
+        # print(" ---------------------- ")
 
         # final sol and path
         self.sol = SolM()

@@ -44,8 +44,8 @@ class Mstar:
         self.initialize()
 
         # MRPP
-        print("starting MRPP")
-        print(" ----------------- ")
+        # print("starting MRPP")
+        # print(" ----------------- ")
         self.mstar()
 
         # end process time
@@ -162,7 +162,7 @@ class Mstar:
                     if success:
                         break
 
-        print(" ----------------- ")
+        # print(" ----------------- ")
 
         # final sol and path
         self.sol = SolM()
@@ -282,7 +282,7 @@ class Mstar:
                 new_nodej.col_set = coll_set
 
                 # back_propagate
-                print("coll_set: ", coll_set)
+                # print("coll_set: ", coll_set)
                 self.propagate_coll(coll_set, new_nodej)
 
                 if self.do_cag:

@@ -4,7 +4,7 @@ import numpy as np
 
 
 class ModelInputs():
-    def __init__(self, map_id=2, nr=10):
+    def __init__(self, map_id=2, nr=10, ind=0, model_path=None):
         # print("Inputs for creating model")
 
         #
@@ -43,9 +43,9 @@ class ModelInputs():
         elif map_id == 6:
             self.map_6(nr)
         elif map_id == 7:
-            self.map_7(nr)
+            self.map_7(nr, ind=ind)
         elif map_id == 100:
-            self.from_json(nr)
+            self.from_json(nr, model_path=model_path)
 
     def map_1(self):
         """Simple warehouse like, l:13, r:1-4
@@ -386,7 +386,7 @@ class ModelInputs():
         self.s_nodes = [rnd_inds[i] for i in range(robot_count)]
         self.g_nodes = [rnd_inds[i] for i in range(robot_count, 2*robot_count)]
 
-    def map_7(self, n=2):
+    def map_7(self, n=2, ind=0):
         """l: 32, with 20% obstacles, random
         Based on OD Paper
         """
@@ -420,7 +420,7 @@ class ModelInputs():
         self.s_nodes = [rnd_inds[i] for i in range(obst_count, obst_count+robot_count)]
         self.g_nodes = [rnd_inds[i] for i in range(obst_count+robot_count, obst_count+2*robot_count)]
 
-        name = "model_32x32_n1.json"
+        name = "model_32x32_i" + str(ind) + ".json"
         model_path = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Models/"
         model_name = os.path.join(model_path, name)
         with open(model_name, "w") as f:
@@ -428,10 +428,12 @@ class ModelInputs():
 
     # =================================================================
 
-    def from_json(self, nr=2, name=" model_xxx.json"):
-        name = "model_32x32_n1.json"
-        model_path = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Models/"
-        model_name = os.path.join(model_path, name)
+    def from_json(self, nr=2, model_path=None):
+        if not model_path:
+            name = "model_32x32_n1.json"
+            model_path = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Models/"
+            model_name = os.path.join(model_path, name)
+        
         with open(model_name, "r") as f:
             model = json.load(f)
 
@@ -468,5 +470,6 @@ class ModelInputs():
 
 
 if __name__ == "__main__":
-    mi = ModelInputs(map_id=7)
-    mi.from_json()
+    for i in range(2, 101):
+        mi = ModelInputs(map_id=7, ind=i)
+    # mi.from_json()

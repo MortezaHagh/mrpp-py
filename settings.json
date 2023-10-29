@@ -2,8 +2,9 @@
     "setting_result": {
         "id": 0,
         "mrpp": "Astar",
-        "nr": 30,
+        "nr": 2,
         "map_id": 100,
+        "model_path": "",
         "do_plot": false,
         "do_save": false,
         "plot_dyno": false,

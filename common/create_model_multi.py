@@ -62,11 +62,11 @@ class Nodes(object):
 
 
 class CreateModel(object):
-    def __init__(self, map_id=1, nr=10):
+    def __init__(self, map_id=1, nr=10, model_path=None):
         # print('Create Base Model - Multi')
         
         # model inputs
-        inputs = ModelInputs(map_id=map_id, nr=nr)
+        inputs = ModelInputs(map_id=map_id, nr=nr, model_path=model_path)
 
         # Map
         map = Map(inputs)

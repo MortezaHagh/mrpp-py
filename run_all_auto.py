@@ -1,6 +1,9 @@
 import os
 import csv
 import json
+import subprocess
+import multiprocessing
+import time
 
 # # settings ---------------------------------------------
 setting_path = "/home/piotr/dev/MRPP/MRPP-Py/settings.json"
@@ -25,6 +28,7 @@ with open(filename, 'w+', newline='') as file:
 path_AStarMulti = "/home/piotr/dev/MRPP/MRPP-Py/AstarMulti/run_auto.py"
 path_PEAStar = "/home/piotr/dev/MRPP/MRPP-Py/PEAStar/run_auto.py"
 path_EPEAStar = "/home/piotr/dev/MRPP/MRPP-Py/EPEAStar/run_auto.py"
+path_EPEAStar_abst = "/home/piotr/dev/MRPP/MRPP-Py/EPEAStar/run_auto.py" + " " + "abst"
 path_AstarMultiOD = "/home/piotr/dev/MRPP/MRPP-Py/OD/run_auto.py"
 path_AstarMultiSID = "/home/piotr/dev/MRPP/MRPP-Py/ID/SID/run_auto.py"
 path_AstarMultiEID = "/home/piotr/dev/MRPP/MRPP-Py/ID/EID/run_auto.py"
@@ -35,17 +39,35 @@ path_ICTS_B_ID = "/home/piotr/dev/MRPP/MRPP-Py/ICTS_B_ID/run_auto.py"
 path_ICTS_E_ID = "/home/piotr/dev/MRPP/MRPP-Py/ICTS_E_ID/run_auto.py"
 path_CBS = "/home/piotr/dev/MRPP/MRPP-Py/CBS/run_auto.py"
 
+methods = [path_AStarMulti, path_PEAStar, path_EPEAStar, path_EPEAStar_abst, path_AstarMultiOD,
+           path_AstarMultiSID, path_AstarMultiEID, path_AstarMultiODEID, path_MStar, path_ICTS_B, path_ICTS_B_ID, path_ICTS_E_ID, path_CBS]
+
+
+def myTarget(method):
+    os.system("python3 " + method)
+
+
 #
-os.system("python3 " + path_AStarMulti)
-os.system("python3 " + path_PEAStar)
-os.system("python3 " + path_EPEAStar)
-os.system("python3 " + path_EPEAStar + " " + "abst")
-os.system("python3 " + path_AstarMultiOD)
-os.system("python3 " + path_AstarMultiSID)
-os.system("python3 " + path_AstarMultiEID)
-os.system("python3 " + path_AstarMultiODEID)
-os.system("python3 " + path_MStar)
-os.system("python3 " + path_ICTS_B)
-os.system("python3 " + path_ICTS_B_ID)
-os.system("python3 " + path_ICTS_E_ID)
-os.system("python3 " + path_CBS)
+timeout_s = 5
+for i, method in enumerate(methods):
+    p = multiprocessing.Process(target=myTarget, name="myTarget", args=[method])
+    p.start()
+    time.sleep(timeout_s)
+    p.terminate()
+    # p.join()
+    print(i, "===" )
+
+#
+# os.system("python3 " + path_AStarMulti)
+# os.system("python3 " + path_PEAStar)
+# os.system("python3 " + path_EPEAStar)
+# os.system("python3 " + path_EPEAStar + " " + "abst")
+# os.system("python3 " + path_AstarMultiOD)
+# os.system("python3 " + path_AstarMultiSID)
+# os.system("python3 " + path_AstarMultiEID)
+# os.system("python3 " + path_AstarMultiODEID)
+# os.system("python3 " + path_MStar)
+# os.system("python3 " + path_ICTS_B)
+# os.system("python3 " + path_ICTS_B_ID)
+# os.system("python3 " + path_ICTS_E_ID)
+# os.system("python3 " + path_CBS)

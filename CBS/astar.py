@@ -52,6 +52,7 @@ class AStar:
 
         #
         self.success = False
+        self.sum_npcol = 0
 
         # dcat - max_step
         self.max_step = None
@@ -221,6 +222,7 @@ class AStar:
             path_nodes.append(parent_node[0])
             parent_ind = self.open.nodes.index(parent_node)
             parent_node = self.open.list[parent_ind].p_node
+            self.sum_npcol += self.open.list[parent_ind].n_pcol
 
         path_nodes.append(self.start.node[0])
         if not self.from_goal:

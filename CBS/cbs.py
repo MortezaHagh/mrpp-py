@@ -1,6 +1,7 @@
 import time
 import copy
 from CBS.astar import AStar
+from common.evaluate import Sol
 from common.support import SolM
 from collections import defaultdict
 from CBS.ct import CT, Constraint
@@ -48,15 +49,21 @@ class CBS:
             self.as_list.append(AStar(copy.copy(self.model), i))
 
         # run astars
-        g_costs = []
+        sols = []
         init_paths = []
         for i, ast in enumerate(self.as_list):
             ast.astar()
             init_paths.append(ast.path_nodes)
+            s = Sol()
+            s.nodes = ast.path_nodes
+            sols.append(s)
             self.n_expanded_1 += ast.n_expanded_1
             self.n_expanded_2 += ast.n_expanded_2
             # g_costs.append(ast.get_g_cost(ast.model.robot.start_node))
 
+        # eval
+        is_col, coll_list, coll_steps = collision_check(sols, first_collision=False, do_print=False)
+        
         # upper bound
         self.upper_bound = (self.model.robot_count**2) * (self.model.nodes.count)
 
@@ -107,7 +114,7 @@ class CBS:
                 dcat = self.create_dcat(ct_node.constraints)
                 astaro = AStar(copy.copy(self.model), ind, all_paths, dcat)
                 astaro.astar()
-                new_ct_nodes[i_ct_node].update_ctnode_one_path(astaro.path_nodes, ind)
+                new_ct_nodes[i_ct_node].update_ctnode_one_path(astaro.path_nodes, ind, astaro.sum_npcol)
                 self.n_expanded_1 += astaro.n_expanded_1
                 self.n_expanded_2 += astaro.n_expanded_2
 

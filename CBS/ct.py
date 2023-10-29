@@ -20,6 +20,8 @@ class CTNode:
         self.total_cost = None
         self.constraints = []
         self.costs = []
+        self.npcols = []
+        self.sum_npcols = 0
 
     def update_ctnode(self, paths=None):
         if paths:
@@ -28,13 +30,17 @@ class CTNode:
         self.costs = [len(s) for s in self.paths]
         self.total_cost = sum(self.costs)
         self.max_cost = max(self.costs)
+        self.npcols = [0 for p in self.paths]
+        self.sum_npcols = sum(self.npcols)
 
-    def update_ctnode_one_path(self, path, ind):
+    def update_ctnode_one_path(self, path, ind, sum_npcol=0):
         self.paths[ind] = path
         self.sols = [ISol(p) for p in self.paths]
         self.costs = [len(s) for s in self.paths]
         self.total_cost = sum(self.costs)
         self.max_cost = max(self.costs)
+        self.npcols[ind] = sum_npcol
+        self.sum_npcols = sum(self.npcols)
 
 
 class CT:
@@ -48,18 +54,22 @@ class CT:
         # initialize list
         self.count = 0
         # self.ct = [(ct_node.max_cost, 0, ct_node)]
-        self.ct = [(ct_node.max_cost, ct_node.total_cost, 0, ct_node)]
+        # self.ct = [(ct_node.max_cost, ct_node.total_cost, 0, ct_node)]
         # self.ct = [(ct_node.total_cost, ct_node.max_cost, 0, ct_node)]
+        # self.ct = [(ct_node.max_cost, ct_node.total_cost, 0, 0, ct_node)]
+        self.ct = [(ct_node.max_cost, 0, 0, ct_node)]
 
     def get_ct_node(self):
         node = heappop(self.ct)
-        # return node[2]
-        return node[3]
+        return node[-1]
+    
     
 
     def add_ct_node(self, ct_nodes):
         for ctn in ct_nodes:
             self.count += 1
             # heappush(self.ct, (ctn.max_cost, self.count, ctn))
-            heappush(self.ct, (ctn.max_cost, ctn.total_cost, self.count, ctn))
+            # heappush(self.ct, (ctn.max_cost, ctn.total_cost, self.count, ctn))
             # heappush(self.ct, (ctn.total_cost, ctn.max_cost, self.count, ctn))
+            # heappush(self.ct, (ctn.max_cost, ctn.total_cost, ctn.sum_npcols ,self.count, ctn))
+            heappush(self.ct, (ctn.max_cost, ctn.sum_npcols ,self.count, ctn))

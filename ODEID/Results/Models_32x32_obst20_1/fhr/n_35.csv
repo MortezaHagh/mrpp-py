@@ -1,0 +1,5 @@
+id,method,succ,nr,max_indep,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed
+7,ODEID
+7,ODEID,True,35,2,47,846,0.6105,8472,8472,0,3422,5456,42,3047,1161
+7,ODEID,True,35,2,45,812,1.3745,11132,11132,0,4112,7149,34,4027,1339
+7,ODEID,True,35,2,51,806,0.8241,5772,5772,0,2677,3767,10,2199,913

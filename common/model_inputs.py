@@ -45,7 +45,7 @@ class ModelInputs():
         elif map_id == 7:
             self.map_7(nr, ind=ind)
         elif map_id == 100:
-            self.from_json(nr, model_path=model_path)
+            self.from_json(nr, model_name=model_path)
 
     def map_1(self):
         """Simple warehouse like, l:13, r:1-4
@@ -421,17 +421,17 @@ class ModelInputs():
         self.g_nodes = [rnd_inds[i] for i in range(obst_count+robot_count, obst_count+2*robot_count)]
 
         name = "model_32x32_i" + str(ind) + ".json"
-        model_path = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Models/"
+        model_path = "/home/piotr/dev/MRPP/MRPP-Py/zManage/Models/"
         model_name = os.path.join(model_path, name)
         with open(model_name, "w") as f:
             json.dump(self.__dict__, f)
 
     # =================================================================
 
-    def from_json(self, nr=2, model_path=None):
-        if not model_path:
+    def from_json(self, nr=2, model_name=None):
+        if not model_name:
             name = "model_32x32_n1.json"
-            model_path = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Models/"
+            model_path = "/home/piotr/dev/MRPP/MRPP-Py/zManage/Models/"
             model_name = os.path.join(model_path, name)
         
         with open(model_name, "r") as f:

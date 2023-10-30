@@ -1,0 +1,3 @@
+id,method,succ,nr,max_indep,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed
+3,MStar
+3,MStar,True,20,0,45,446,0.0342,461,448,0,441,554,113,473,82

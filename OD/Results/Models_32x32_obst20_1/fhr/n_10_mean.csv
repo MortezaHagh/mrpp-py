@@ -1,0 +1,2 @@
+id,method,succ,nr,max_indep,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed,succ_perc
+4,OD,0,10,0.0,44.71,229.57,0.5096,30465.86,30465.86,0.0,766.86,26361.14,0.0,18993.29,225.71,0.7

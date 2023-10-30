@@ -1,0 +1,7 @@
+id,method,succ,nr,max_indep,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed
+9,CBS
+9,CBS,True,50,0,52,1347,19.6412,301092,299021,0,0,182,0,0,0
+9,CBS,True,50,0,56,1255,10.02,173944,173384,0,0,110,0,0,0
+9,CBS,True,50,0,47,1322,18.5202,301878,300106,0,0,186,0,0,0
+9,CBS,True,50,0,43,1274,7.1089,128003,127549,0,0,94,0,0,0
+9,CBS,True,50,0,41,1231,8.1911,136580,136014,0,0,130,0,0,0

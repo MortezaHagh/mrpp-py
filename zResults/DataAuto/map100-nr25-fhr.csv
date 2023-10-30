@@ -1,8 +1,0 @@
-id,method,succ,max_indep,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed
-2.1,EPEAStarAbst,False,0,0,0,20.0002,0,0,0,0,0,0,0,2
-4,AstarMultiOD,False,0,0,0,20.0005,546634,546634,0,9708,437703,0,0,2483
-7,AstarMultiODEID,True,2,40,575,0.2143,3699,3699,0,1501,2147,5,1165,683
-3,MStar,False,0,0,0,20.0086,50018,47182,0,46549,46563,14,0,22
-8.1,ICTS-B-ID,True,2,40,576,3.7591,3,0,0,0,0,0,0,0
-8.2,ICTS-E-ID,True,2,40,578,0.9456,7,0,0,0,0,0,0,0
-9,CBS,True,0,40,574,1.192,50144,49970,0,0,64,0,0,0

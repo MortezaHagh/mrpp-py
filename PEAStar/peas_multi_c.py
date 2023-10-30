@@ -204,6 +204,8 @@ class PEAstarMulti:
             # remove collisions
             if len(set(neigh)) == self.model.robot_count:
                 costsf = sum(costs[i])
+            else:
+                continue
 
             #
             neigh_hash = hash(tuple(neigh))

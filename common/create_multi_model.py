@@ -1,11 +1,12 @@
+import os
 import numpy as np
 from common.support import Neighbor
 from common.create_model_multi import CreateModel
 
 
 class CreateMultiModel(CreateModel):
-    def __init__(self, setting, map_id=1, nr=10):
-        CreateModel.__init__(self, map_id=map_id, nr=nr, model_path=setting["model_path"])
+    def __init__(self, setting, map_id=1, nr=10, model_path=None):
+        CreateModel.__init__(self, map_id=map_id, nr=nr, model_path=model_path)
         # print('Create M* Model from Base Model')
 
         # settings

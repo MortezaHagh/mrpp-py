@@ -1,0 +1,5 @@
+id,method,succ,nr,max_indep,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed
+5,SID
+5,SID,True,15,3,39,338,0.1546,6075,6069,0,4118,4176,58,3046,341
+5,SID,True,15,3,45,345,0.1707,5453,5380,0,3644,3644,0,2672,307
+5,SID,True,15,3,41,332,0.1317,4535,4520,0,3563,3577,14,2651,285

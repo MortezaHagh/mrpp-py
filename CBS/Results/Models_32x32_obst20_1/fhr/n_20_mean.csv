@@ -1,2 +1,2 @@
 id,method,succ,nr,max_indep,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed,succ_perc
-9,CBS,0,20,0.0,46.0,482.8,0.5473,30426.4,30370.2,0.0,0.0,20.8,0.0,0.0,0.0,1.0
+9,CBS,0,20,0.0,44.9,475.92,0.8218,32390.21,32330.56,0.0,0.0,18.67,0.0,0.0,0.0,0.96

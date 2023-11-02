@@ -16,8 +16,6 @@ class Plotter:
         self.model = model
         self.plot_model()
 
-    # --------------------------------------------------------------------
-
     def plot_model(self):
 
         # robots start and target nodes
@@ -44,8 +42,6 @@ class Plotter:
         rect = patches.Rectangle((self.model.map.x_min-0.5, self.model.map.y_min-0.5),
                                  lx, ly, linewidth=2, edgecolor='k', facecolor='none')
         self.ax.add_patch(rect)
-    
-    # --------------------------------------------------------------------
 
     def plot_solution(self, paths):
         colors = plt.cm.get_cmap('rainbow', len(paths))
@@ -53,8 +49,6 @@ class Plotter:
             self.ax.plot(p.x, p.y, color=colors(i), linewidth=1)
             self.ax.plot(p.x, p.y, 'o', markersize=3,
                          markeredgecolor=colors(i), markerfacecolor=colors(i))
-
-    # --------------------------------------------------------------------
 
     def plot_anim(self, paths):
         self.paths = paths
@@ -97,7 +91,7 @@ class Plotter:
         self.anim = animation.FuncAnimation(
             self.fig, self.ani_update, init_func=self.ani_init, frames=self.lmax, repeat=False, interval=500, blit=True)
 
-    # --------------------------------------------------------------------
+    # for visual checking of topnode selection --------------------------------------------------------------------
 
     def update1(self, nodes):
         x = [self.model.nodes.x[n] for n in nodes]

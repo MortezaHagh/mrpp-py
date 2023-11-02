@@ -1,2 +1,2 @@
 id,method,succ,nr,max_indep,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed,succ_perc
-8.1,ICTS_B_ID,0,20,3.0,47.88,485.38,2.8452,4.75,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.8
+8.1,ICTS_B_ID,0,20,2.27,45.75,475.3,2.5969,4.22,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.8

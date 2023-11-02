@@ -1,8 +1,8 @@
 import os
 import csv
 import numpy as np
-from common.angle_diff import angle_diff
-from common.collision_check import collision_check
+from common.utils import angle_diff
+from common.evaluate_collision import find_collisions
 
 
 class Sol(object):
@@ -78,7 +78,7 @@ class Evaluate:
         self.total_smoothness = round(self.total_smoothness, 2)
 
         # collision check
-        self.is_col, self.coll_list, coll_steps = collision_check(paths, first_collision=False, do_print=False)
+        self.is_col, self.coll_list, coll_steps = find_collisions(paths, first_collision=False, do_print=False)
         if self.is_col:
             self.max_steps = 666666
 
@@ -143,13 +143,13 @@ class Evaluate:
         return smoothness
 
     def record(self, setting_result, setting_method):
-        
+
         csv_path = os.path.join(setting_result["save_path"], setting_result["save_name"])
         with open(csv_path, 'a', newline='') as file:
             writer = csv.writer(file)
             writer.writerow(
                 [setting_result["id"], setting_result["mrpp"],
-                 self.succeeded, self.model.robot_count ,self.max_indep,
+                 self.succeeded, self.model.robot_count, self.max_indep,
                  self.max_steps, self.total_steps, self.proc_time, self.n_expanded_1, self.n_expanded_2, self.n_expanded_3,
                  self.n_unique, self.n_opened, self.n_reopened, self.n_final_open, self.n_closed])
 

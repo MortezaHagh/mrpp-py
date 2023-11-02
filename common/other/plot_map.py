@@ -4,7 +4,7 @@ import sys
 script_directory = os.path.dirname(os.path.abspath(sys.argv[0]))
 sys.path.append(os.path.join(script_directory, '..'))
 
-# simple_astars - mstar
+# astar_simple - mstar
 import matplotlib.pyplot as plt
 from common.plottingM import Plotter
 from common.create_model_multi import CreateModel

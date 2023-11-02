@@ -1,2 +1,3 @@
 id,method,succ,nr,max_indep,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed
 6,EID
+6,EID,False,50,4,666666,1163,60.0336,233467,233088,0,68665,69770,1105,1653,1163

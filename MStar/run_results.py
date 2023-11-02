@@ -8,7 +8,7 @@ import multiprocessing
 script_directory = os.path.dirname(os.path.abspath(sys.argv[0]))
 sys.path.append(os.path.join(script_directory, '..'))
 
-# simple_astars - mstar_h2_ - mstar_h2_all - mstar_h3_all - mstar_h4_all
+# astar_simple - mstar_h2_ - mstar_h2_all - mstar_h3_all - mstar_h4_all
 from MStar.mstar_h3_all import Mstar
 from common.evaluate import Evaluate, init_record
 from common.results import save_plot_result

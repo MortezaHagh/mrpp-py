@@ -1,2 +1,4 @@
 id,method,succ,nr,max_indep,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed
 8.1,ICTS_B_ID
+8.1,ICTS_B_ID,True,40,6,46,940,16.1784,8,0,0,0,0,0,0,0
+8.1,ICTS_B_ID,True,40,6,46,940,16.4087,8,0,0,0,0,0,0,0

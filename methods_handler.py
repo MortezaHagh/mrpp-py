@@ -2,7 +2,7 @@ import os
 import csv
 import json
 import pandas as pd
-from comp_mean_res import compute_mean_results
+from process_resutls import compute_mean_results
 
 
 class ManageMethods:
@@ -101,13 +101,15 @@ class ManageMethods:
             run_path = os.path.join(v["path"], command)
             os.system("python3 " + run_path)
 
-    def average_results(self):
+    def process_results(self):
 
         self.set_settings_results()
         save_base_path = os.path.join(self.results_folder, self.setting_model["model_folder_name"])
         save_base_path = os.path.join(save_base_path, self.setting_method["op_method"])
 
-        nr_v = [1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50]
+        n_tests = 50
+        nr_v = [2, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65]
+
         success_datas = {m: [] for m in self.method_names}
         for nr in nr_v:
             save_path = os.path.join(save_base_path, "n_"+str(nr))
@@ -120,8 +122,9 @@ class ManageMethods:
                 csv_file_path = os.path.join(v["path"], save_path)
 
                 # compute mean data
-                mean_fields, mean_data, data_frame = compute_mean_results(filename=csv_file_path, failed=False, nr=nr,
-                                                                          method_name=k, method_id=v["id"], fields=self.fields, n_tests=10)
+                mean_fields, mean_data, data_frame = compute_mean_results(
+                    filename=csv_file_path, failed=False, nr=nr, method_name=k, method_id=v["id"],
+                    fields=self.fields, n_tests=n_tests)
                 csv_data_paths.append(csv_file_path+".csv")
                 mean_datas.append(mean_data)
                 data_frames.append(data_frame)
@@ -150,5 +153,4 @@ class ManageMethods:
 mh = ManageMethods()
 # mh.run_results()
 # mh.run_auto()
-mh.average_results()
-# print(mh.raw_rows)
+mh.process_results()

@@ -470,6 +470,6 @@ class ModelInputs():
 
 
 if __name__ == "__main__":
-    for i in range(2, 101):
+    for i in range(50, 101):
         mi = ModelInputs(map_id=7, ind=i)
     # mi.from_json()

@@ -108,7 +108,7 @@ class ManageMethods:
         save_base_path = os.path.join(save_base_path, self.setting_method["op_method"])
 
         n_tests = 50
-        nr_v = [2, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65]
+        nr_v = [2, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70]
 
         success_datas = {m: [] for m in self.method_names}
         for nr in nr_v:

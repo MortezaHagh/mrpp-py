@@ -91,6 +91,7 @@ if not setting_model["just_one"]:
         
         # model id loop
         for i in range(min_ind, max_ind+1):
+            print(i)
             model_path = model_base_path + str(i) + ".json"
 
             # mrpp

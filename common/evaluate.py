@@ -105,7 +105,6 @@ class Evaluate:
         #
         self.record(setting_result, setting_method)
 
-    # -------------------------------------------------------------------
 
     def node_to_dir(self, nodes):
         dirs = []

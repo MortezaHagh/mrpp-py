@@ -7,10 +7,11 @@ sys.path.append(os.path.join(script_directory, '..'))
 # astar_simple - mstar_h2_ - mstar_h2_all - mstar_h3_all - mstar_h4_all
 from MStar.mstar_h3_all import Mstar
 from common.evaluate import Evaluate
-from common.results import save_plot_result
+from common.save_plot_result import save_plot_result
 from common.update_settings import update_settings
 from common.create_multi_model import CreateMultiModel
 
+# setting
 auto = True
 just_one = True
 setting_result, setting_model, setting_method = update_settings(just_one, auto, "MStar", 3)

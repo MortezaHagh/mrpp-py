@@ -45,7 +45,6 @@ class EvaluateCollisions:
         #
         self.merged_coll_list = self.merge_collisions_list(self.coll_list)
 
-    # ----------------------------------------------------------------
 
     def build_graph(self, lists):
         graph = defaultdict(set)

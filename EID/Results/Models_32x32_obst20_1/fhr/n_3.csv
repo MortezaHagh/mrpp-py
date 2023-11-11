@@ -1,4 +1,4 @@
 id,method,succ,nr,max_indep,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed
 6,EID
-6,EID,True,3,1,27,65,0.0066,146,146,0,134,134,0,72,65
-6,EID,True,3,1,37,75,0.0077,187,187,0,166,166,0,94,75
+6,EID,True,3,1,27,65,0.0068,141,141,0,128,128,0,66,65
+6,EID,True,3,1,37,75,0.0081,187,187,0,173,173,0,101,75

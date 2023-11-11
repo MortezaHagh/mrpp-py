@@ -109,8 +109,6 @@ class AstarMultiID:
         self.all.append(self.top_nodej)
         self.all_hashs.append(self.top_nodej.hasho)
 
-    # ---------------------------------------------------------------
-    # ---------------------------------------------------------------
 
     def solve_mrpp(self):
         flag = True
@@ -149,8 +147,6 @@ class AstarMultiID:
             # print("mrpp in Group: failed")
             pass
 
-    # ---------------------------------------------------------------
-    # ---------------------------------------------------------------
 
     def select_top_node(self):
         try:

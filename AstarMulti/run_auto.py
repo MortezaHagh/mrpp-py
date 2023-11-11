@@ -7,10 +7,11 @@ sys.path.append(os.path.join(script_directory, '..'))
 # astar_multi_closed - astar_multi
 from AstarMulti.astar_multi_c import AstarMulti
 from common.evaluate import Evaluate
-from common.results import save_plot_result
+from common.save_plot_result import save_plot_result
 from common.update_settings import update_settings
 from common.create_multi_model import CreateMultiModel
 
+# setting
 auto = True
 just_one = True
 setting_result, setting_model, setting_method = update_settings(just_one, auto, "AstarMulti", 0)

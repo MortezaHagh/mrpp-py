@@ -18,7 +18,7 @@ setting_result, setting_model, setting_method = update_settings(just_one, auto, 
 m_path = os.path.join(setting_model["model_dir"], setting_model["model_folder_name"])
 m_path = os.path.join(m_path, setting_model["model_base_name"])
 
-nr = 101
+nr = 50
 setting_result["nr"] = nr
 
 # ---------------------------------------------------------
@@ -33,6 +33,6 @@ for i in range(1, 100):
     mrpp_obj = AstarMulti(model, setting_method)
 
     if mrpp_obj.success:
-        print(i, "Success")
+        print(i, "Success ***************************** ")
     else:
         print(i, "Failed ----------- ")

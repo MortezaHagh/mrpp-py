@@ -1,0 +1,9 @@
+id,method,succ,nr,max_indep,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed
+3,MStar
+3,MStar,True,10,0,47,233,0.0049,88,85,0,85,122,37,74,49
+3,MStar,True,10,0,38,253,0.0931,2337,2300,0,1666,1710,44,1576,135
+3,MStar,True,10,0,39,204,9.1233,45070,43180,0,24548,24641,93,24232,410
+3,MStar,True,10,0,32,218,0.0716,1718,1710,0,1352,1385,33,1281,105
+3,MStar,True,10,0,41,218,0.0179,384,375,0,368,458,90,388,71
+3,MStar,True,10,0,41,195,0.0024,40,40,0,40,40,0,0,41
+3,MStar,True,10,0,53,265,0.0039,71,70,0,70,94,24,41,54

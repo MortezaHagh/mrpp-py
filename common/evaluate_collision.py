@@ -16,6 +16,7 @@ class EvaluateCollisions:
         paths = []
         self.is_col = False
         self.coll_list = []
+        self.coll_steps = []
         self.merged_coll_list = []
 
         #
@@ -39,7 +40,7 @@ class EvaluateCollisions:
         self.paths = paths
 
         # collision check
-        self.is_col, self.coll_list = collision_check(paths, first_collision=first_collision, do_print=False)
+        self.is_col, self.coll_list, self.coll_steps = collision_check(paths, first_collision=first_collision, do_print=False)
 
         #
         self.merged_coll_list = self.merge_collisions_list(self.coll_list)

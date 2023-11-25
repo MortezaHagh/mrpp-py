@@ -1,12 +1,13 @@
+import os
 import numpy as np
 from common.support import Neighbor
 from common.create_model_multi import CreateModel
 
 
 class CreateMultiModel(CreateModel):
-    def __init__(self, setting, map_id=1, nr=10, has_dynamic_obsts=False, use_rnd=False):
-        CreateModel.__init__(self, map_id=map_id, nr=nr)
-        print('Create M* Model from Base Model')
+    def __init__(self, setting, map_id=1, nr=10, model_path=None):
+        CreateModel.__init__(self, map_id=map_id, nr=nr, model_path=model_path)
+        # print('Create M* Model from Base Model')
 
         # settings
         if setting['adj_type'] == '4adj':

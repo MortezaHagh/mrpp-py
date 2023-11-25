@@ -36,6 +36,7 @@ class Open(object):
 
 class SolM(object):
     def __init__(self):
+        self.succeeded = False
         self.proc_time = 0
         self.paths = []
 

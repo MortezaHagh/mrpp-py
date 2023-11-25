@@ -1,0 +1,7 @@
+id,method,succ,nr,max_indep,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed
+0,AstarMulti
+0,AstarMulti,True,5,0,47,121,15.9782,45486,45486,0,35681,35681,0,35635,47
+0,AstarMulti,True,5,0,27,102,12.1406,36498,36498,0,32965,32965,0,32936,30
+0,AstarMulti,True,5,0,37,120,16.6246,44245,44245,0,39526,39526,0,39490,37
+0,AstarMulti,True,5,0,38,167,25.5399,47925,47730,0,46018,46018,0,45980,39
+0,AstarMulti,True,5,0,41,107,18.9959,45246,45246,0,37312,37312,0,37272,41

@@ -1,5 +1,6 @@
 import os
 import sys
+import json
 
 script_directory = os.path.dirname(os.path.abspath(sys.argv[0]))
 sys.path.append(os.path.join(script_directory, '..'))
@@ -11,26 +12,22 @@ from common.create_multi_model import CreateMultiModel
 
 
 # # settings ---------------------------------------------
-# adj_type: 4adj or 8adj
-# expand_method: random or heading
-# dist_type: manhattan or euclidean
-nr = 4
-map_id = 100
-do_plot = True  # True False
-setting_result = {"mrpp": "ICTS-Dev", "nr": nr, "map_id": map_id, "do_plot": do_plot, "do_save": False, "plot_dyno": False, "plot_anim": False, "auto": False}
-setting_result["save_path"] = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Data"
-setting = {'adj_type': '4adj', 'dist_type': 'manhattan', 'expand_method': 'random'}
-setting_method = {"op_method": "fr", "increase_cost": False, "after_reached": True, "k2": -1, "rc_coeff":1.0}  # Basic - optimal - very slow ***
-# setting_method = {"op_method": "fr", "increase_cost": True, "after_reached": False, "k2": -1, "do_caop": False, "do_cag": False, "rc_coeff":1.0} # Basic Fast - suboptimal - very fast
-# fc, fr, fpc, fhc, fpr, fhr
+setting_path = "/home/piotr/dev/MRPP/MRPP-Py/settings_run.json"
+with open(setting_path, 'r') as f:
+    settings = json.load(f)
 
+setting_result = settings["setting_result"]
+setting_model = settings["setting_model"]
+setting_method = settings["setting_method"]
+setting_result["mrpp"] = "ICTS-Dev"
 setting_result["id"] = "12"
+
 print(" ==========================" + setting_result["mrpp"] + "========================== " )
 
 # ---------------------------------------------------------
 
 # model
-model = CreateMultiModel(setting, map_id=map_id, nr=nr, has_dynamic_obsts=False, use_rnd=False)
+model = CreateMultiModel(setting_model, map_id=setting_result["map_id"], nr=setting_result["nr"])
 
 # ICTS
 mrpp_obj = ICTS(model, setting_method)
@@ -38,7 +35,7 @@ mrpp_obj = ICTS(model, setting_method)
 # ----------------------------------------------------------
 
 # Evaluate
-print("evaluation")
+# print("evaluation")
 eval = Evaluate(mrpp_obj, setting_result, setting_method)
 
 # results - save and plot

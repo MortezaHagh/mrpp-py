@@ -1,0 +1,30 @@
+{
+    "setting_result": {
+        "mrpp": "Astar",
+        "id": 0,
+        "nr": 3,
+        "map_id": 100,
+        "auto": true,
+        "do_plot": false,
+        "do_save": false,
+        "plot_dyno": false,
+        "plot_anim": false,
+        "save_path": "/home/piotr/dev/MRPP/MRPP-Py/zResults/Auto",
+        "save_name": ""
+    },
+    "setting_model": {
+        "adj_type": "4adj",
+        "dist_type": "manhattan",
+        "expand_method": "random",
+        "model_path": "",
+        "just_one": true
+    },
+    "setting_method": {
+        "op_method": "fhr",
+        "increase_cost": false,
+        "after_reached": true,
+        "k2": -1,
+        "rc_coeff": 1.0,
+        "max_time": 40.0
+    }
+}

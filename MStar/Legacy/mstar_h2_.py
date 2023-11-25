@@ -43,7 +43,7 @@ class Mstar:
         self.robots_v = list(range(self.model.robot_count))
 
         # initialize
-        print("initializing MRPP ... ")
+        # print("initializing MRPP ... ")
         self.initialize()
 
         # MRPP
@@ -153,7 +153,7 @@ class Mstar:
             # expand
             self.expand()
 
-        print(" ----------------- ")
+        # print(" ----------------- ")
 
         # final sol and path
         self.sol = SolM()

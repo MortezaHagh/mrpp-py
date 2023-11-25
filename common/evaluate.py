@@ -32,6 +32,7 @@ class Evaluate:
         self.total_turns = 0
         self.total_length = 0
         self.total_smoothness = 0
+        self.succeeded = mrpp_obj.sol.succeeded
         self.proc_time = mrpp_obj.sol.proc_time
 
         # # individual paths
@@ -77,7 +78,7 @@ class Evaluate:
         self.total_smoothness = round(self.total_smoothness, 2)
 
         # collision check
-        self.is_col, self.coll_list = collision_check(paths, first_collision=False, do_print=True)
+        self.is_col, self.coll_list, coll_steps = collision_check(paths, first_collision=False, do_print=False)
         if self.is_col:
             self.max_steps = 666666
 
@@ -87,10 +88,17 @@ class Evaluate:
         self.n_reopened = mrpp_obj.n_reopened
         self.n_expanded_1 = mrpp_obj.n_expanded_1
         self.n_expanded_2 = mrpp_obj.n_expanded_2
+
         if hasattr(mrpp_obj, 'n_expanded_3'):
             self.n_expanded_3 = mrpp_obj.n_expanded_3
         else:
             self.n_expanded_3 = 0
+
+        if hasattr(mrpp_obj, 'max_indep'):
+            self.max_indep = mrpp_obj.max_indep
+        else:
+            self.max_indep = 0
+
         self.n_final_open = mrpp_obj.n_final_open
         self.n_unique = mrpp_obj.n_unique
 
@@ -135,17 +143,22 @@ class Evaluate:
         return smoothness
 
     def record(self, setting_result, setting_method):
-        if setting_result["auto"]:
-            name = "map" + str(setting_result["map_id"]) + "-"
-            name = name + "nr" + str(setting_result["nr"]) + "-"
-            name = name + setting_method["op_method"] + ".csv"
-        else:
-            name = "results_all.csv"
-
-        csv_path = os.path.join(setting_result["save_path"], name)
+        
+        csv_path = os.path.join(setting_result["save_path"], setting_result["save_name"])
         with open(csv_path, 'a', newline='') as file:
             writer = csv.writer(file)
-            writer.writerow([setting_result["id"], setting_result["mrpp"], self.max_steps, self.total_steps, self.proc_time,
-                            self.n_expanded_1, self.n_expanded_2, self.n_expanded_3, self.n_unique, self.n_opened, self.n_reopened, self.n_final_open, self.n_closed])
+            writer.writerow(
+                [setting_result["id"], setting_result["mrpp"],
+                 self.succeeded, self.model.robot_count ,self.max_indep,
+                 self.max_steps, self.total_steps, self.proc_time, self.n_expanded_1, self.n_expanded_2, self.n_expanded_3,
+                 self.n_unique, self.n_opened, self.n_reopened, self.n_final_open, self.n_closed])
 
-# id, method,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_opened,n_reopened,n_final_open, n_closed
+
+def init_record(setting_result, setting_method):
+    csv_path = os.path.join(setting_result["save_path"], setting_result["save_name"])
+    with open(csv_path, 'a', newline='') as file:
+        writer = csv.writer(file)
+        writer.writerow([setting_result["id"], setting_result["mrpp"]])
+
+# "id", "method", "succ", "nr", "max_indep", "max_steps", "total_steps", "proc_time", "n_expanded_1",
+#                      "n_expanded_2", "n_expanded_3", "n_unique", "n_opened", "n_reopened", "n_final_open", "n_closed"

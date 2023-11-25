@@ -7,6 +7,7 @@ from common.plottingM import Plotter
 # script_directory = os.path.dirname(os.path.abspath(sys.argv[0]))
 # sys.path.append(os.path.join(script_directory, '..'))
 
+
 def save_plot_result(model, eval_obj, setting_result, setting_method):
     result_path = setting_result["save_path"]
     nr = setting_result["nr"]
@@ -42,18 +43,20 @@ def save_plot_result(model, eval_obj, setting_result, setting_method):
             plt.show()
 
     # results
-    print(" ")
-    print(" ========================== " + mrpp + " ========================== ")
-    print("max_steps:", eval_obj.max_steps)
-    print('total_steps:', eval_obj.total_steps)
-    print('time:', eval_obj.proc_time)
-    print('total_length:', eval_obj.total_length)
-    print('total_turns:', eval_obj.total_turns)
-    print('total_smoothness:', eval_obj.total_smoothness)
-    print(" ------------- statistics ------------------")
-    print("n_expanded_1:", eval_obj.n_expanded_1)
-    print("n_expanded_2:", eval_obj.n_expanded_2)
-    print("n_opened:", eval_obj.n_opened)
-    print("n_reopened:", eval_obj.n_reopened)
-    print("n_final_open:", eval_obj.n_final_open)
-    print("  ")
+    do_print = False # False True
+    if do_print:
+        print(" ")
+        print(" ------------------ " + mrpp + " ------------------ ")
+        print("max_steps:", eval_obj.max_steps)
+        print('total_steps:', eval_obj.total_steps)
+        print('time:', eval_obj.proc_time)
+        print('total_length:', eval_obj.total_length)
+        print('total_turns:', eval_obj.total_turns)
+        print('total_smoothness:', eval_obj.total_smoothness)
+        print(" ------------- statistics ------------------ ")
+        print("n_expanded_1:", eval_obj.n_expanded_1)
+        print("n_expanded_2:", eval_obj.n_expanded_2)
+        print("n_opened:", eval_obj.n_opened)
+        print("n_reopened:", eval_obj.n_reopened)
+        print("n_final_open:", eval_obj.n_final_open)
+        print("  ")

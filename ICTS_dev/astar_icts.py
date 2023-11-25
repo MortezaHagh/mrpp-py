@@ -45,8 +45,6 @@ class AStar:
             self.p_nodes[i] = self.top_node.p_node
             self.g_costs[i] = self.top_node.g_cost
 
-    # -------------------------- initialize --------------------------
-
     def initialize(self, start_node):
 
         self.start_node = start_node
@@ -63,8 +61,6 @@ class AStar:
         self.closed = Closed()
         self.closed.count += 1
         self.closed.nodes.append(top_node.node)
-
-    # **************************** astar ****************************
 
     def astar(self):
         while self.top_node.node != self.start_node:
@@ -85,8 +81,6 @@ class AStar:
 
         # # create sol
         # self.create_sol()
-
-    # ---------------------------- expand ----------------------------
 
     def expand(self):
         feas_neighbors = []
@@ -127,8 +121,6 @@ class AStar:
                 self.open.nodes.append(neigh.node)
                 self.open.list[-1].ind = self.open.count-1
 
-    # ---------------------------- select_top_node ----------------------------
-
     def select_top_node(self):
         inds = [op.ind for op in self.open.list if op.visited == False]
         if len(inds) <= 0:
@@ -153,8 +145,6 @@ class AStar:
         self.p_nodes[self.top_node.node] = self.top_node.p_node
         return True
 
-    # ------------------------------ optimal_path ---------------------------
-
     def optimal_path(self, start_node):
         path_nodes = [start_node]
         parent_node = self.p_nodes[start_node]
@@ -164,8 +154,6 @@ class AStar:
 
         path_nodes.append(self.model.robot.goal_node)
         return path_nodes
-
-    # ----------------------------- create_top_node -------------------------
 
     def create_top_node(self):
         top_node = TopNode()
@@ -224,8 +212,6 @@ class AStar:
             # select new Top Node
             self.select_top_node()
 
-    # ----------------------------- for mstar -------------------------
-
     def get_all_paths_from_node(self, inode):
         ''' only branch at start node
         '''
@@ -262,8 +248,6 @@ class AStar:
         all_path_costs.insert(0, path_costs)
 
         return all_path_nodes, all_path_costs
-
-    # ----------------------------- get all opt paths -------------------------
 
     def get_all_opt_paths(self, node_i):
         node = node_i
@@ -309,7 +293,7 @@ class AStar:
 
         return
 
-    # -----------------------------  -------------------------
+    # ------------------------------------------------------
     def init_ict(self):
         self.ict_nc = {}
         self.ict_max_cost = {}

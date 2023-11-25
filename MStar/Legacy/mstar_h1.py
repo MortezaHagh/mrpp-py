@@ -39,7 +39,7 @@ class Mstar:
         self.model = model
 
         # initialize
-        print("initializing MRPP ... ")
+        # print("initializing MRPP ... ")
         self.initialize()
 
         # MRPP
@@ -134,7 +134,7 @@ class Mstar:
             # expand
             self.expand()
 
-        print(" ----------------- ")
+        # print(" ----------------- ")
 
         # final sol and path
         self.sol = SolM()

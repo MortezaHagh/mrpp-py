@@ -24,6 +24,34 @@ class JTopNode(object):
 class Mstar:
     def __init__(self, model, setting_mrpp):
 
+        # setting
+        self.do_plot = False  # True False
+        self.rc_coeff = setting_mrpp["rc_coeff"]
+        self.op_method = setting_mrpp["op_method"]
+        self.increase_cost = setting_mrpp["increase_cost"]
+        self.after_reached = setting_mrpp["after_reached"]
+        self.k2 = setting_mrpp["k2"]
+        self.max_time = setting_mrpp["max_time"]
+
+        # model
+        self.model = model
+        self.robots_v = list(range(self.model.robot_count))
+
+        # initialize
+        # print("initializing MRPP ... ")
+        self.initialize()
+
+        # MRPP
+        # print("starting MRPP")
+        # print(" ----------------- ")
+        self.mstar()
+
+        # end process time
+        self.end_time = time.process_time()
+        self.sol.proc_time = round(self.end_time - self.start_time, 4)
+
+    def initialize(self):
+
         # statistics
         self.n_closed = 0
         self.n_opened = 0
@@ -32,36 +60,6 @@ class Mstar:
         self.n_expanded_2 = 0
         self.n_final_open = 0
         self.n_unique = 0
-
-        # setting *************************************************************************
-        self.do_plot = False  # True False
-        self.rc_coeff = setting_mrpp["rc_coeff"]
-        self.op_method = setting_mrpp["op_method"]
-        self.increase_cost = setting_mrpp["increase_cost"]  # False
-        self.after_reached = setting_mrpp["after_reached"]  # True
-        self.k2 = setting_mrpp["k2"]  # -1
-        # **********************************************************************************
-
-        # model
-        self.model = model
-        self.robots_v = list(range(self.model.robot_count))
-
-        # initialize
-        print("initializing MRPP ... ")
-        self.initialize()
-
-        # MRPP
-        print("starting MRPP")
-        print(" ----------------- ")
-        self.mstar()
-
-        # end process time
-        self.end_time = time.process_time()
-        self.sol.proc_time = round(self.end_time - self.start_time, 4)
-
-    # ---------------------------------------------------------------
-
-    def initialize(self):
 
         # plot
         if self.do_plot:
@@ -105,21 +103,7 @@ class Mstar:
 
         # heap_open
         self.counter = 0
-
-        if self.op_method == "fc":
-            self.heap_open = [((top_nodej.f_cost, self.k2*self.counter), top_nodej)]
-        elif self.op_method == "fr":
-            self.heap_open = [((top_nodej.f_cost, np.random.rand()), top_nodej)]
-        elif self.op_method == "fpc":
-            self.heap_open = [((top_nodej.f_cost, top_nodej.p_cost, self.k2*self.counter), top_nodej)]
-        elif self.op_method == "fhc":
-            self.heap_open = [((top_nodej.f_cost, -top_nodej.p_cost, self.k2*self.counter), top_nodej)]
-        elif self.op_method == "fpr":
-            self.heap_open = [((top_nodej.f_cost, top_nodej.p_cost, np.random.rand()), top_nodej)]
-        elif self.op_method == "fhr":
-            self.heap_open = [((top_nodej.f_cost, -top_nodej.p_cost, np.random.rand()), top_nodej)]
-        elif self.op_method == "new":
-            self.heap_open = [((top_nodej.f_cost, 0, top_nodej.p_cost, np.random.rand()), top_nodej)]
+        self.init_heap_opne(top_nodej)
 
         # all - closed
         self.all = []
@@ -139,6 +123,10 @@ class Mstar:
         while flag:
             step = step + 1
 
+            # check proc time
+            if (time.process_time()-self.start_time) > self.max_time:
+                break
+
             # select top node
             flag = self.select_top_node()
 
@@ -154,12 +142,13 @@ class Mstar:
             # expand
             self.expand()
 
-        print(" ----------------- ")
+        # print(" ----------------- ")
 
         # final sol and path
         self.sol = SolM()
         if success:
             print("mstar: succeeded")
+            self.sol.succeeded = True
             self.final_path()
             self.n_final_open = len(self.heap_open)
             self.n_closed = len(self.closed_hashs)
@@ -175,8 +164,6 @@ class Mstar:
         self.closed_hashs.append(top_node.hasho)
         self.n_closed += 1
         return True
-
-    # ********************************************************************
 
     def expand(self):
 
@@ -218,6 +205,10 @@ class Mstar:
         # filter
         for i in range(len(costs)):
             candid_hash = hash(tuple(candids[i]))
+
+            # check proc time
+            if (time.process_time()-self.start_time) > self.max_time:
+                break
 
             # check if nodej is in closed list
             if candid_hash in self.closed_hashs:
@@ -270,15 +261,13 @@ class Mstar:
                 new_nodej.col_set = set(list(range(self.model.robot_count)))
 
                 # back_propagate
-                print("coll_set: ", coll_set)
+                # print("coll_set: ", coll_set)
                 self.propagate_coll(coll_set, new_nodej)
 
             else:
                 self.n_expanded_2 += 1
                 # update open
                 self.update_open(new_nodej)
-
-    # ---------------------------------------------------------------
 
     def update_open(self, new_nodej):
 
@@ -330,8 +319,6 @@ class Mstar:
             is_collide = True
         return [is_collide, robots_st]
 
-    # ---------------------------------------------------------------
-
     def propagate_coll(self, coll_set, nodej):
         if len(coll_set) == 0:
             return
@@ -356,22 +343,23 @@ class Mstar:
 
     def add_open(self, nodej, counter, k2=1, n=0):
         self.n_opened += 1
+        nrand = np.random.rand()
+        nm = 1
+
         if self.op_method == "fc":
             heappush(self.heap_open, ((nodej.f_cost, k2*counter), nodej))
         elif self.op_method == "fr":
-            heappush(self.heap_open, ((nodej.f_cost, np.random.rand()), nodej))
+            heappush(self.heap_open, ((nodej.f_cost, nrand), nodej))
         elif self.op_method == "fpc":
             heappush(self.heap_open, ((nodej.f_cost, nodej.p_cost, k2*counter), nodej))
         elif self.op_method == "fhc":
             heappush(self.heap_open, ((nodej.f_cost, -nodej.p_cost, k2*counter), nodej))
         elif self.op_method == "fpr":
-            heappush(self.heap_open, ((nodej.f_cost, nodej.p_cost, np.random.rand()), nodej))
+            heappush(self.heap_open, ((nodej.f_cost, nodej.p_cost, nrand), nodej))
         elif self.op_method == "fhr":
-            heappush(self.heap_open, ((nodej.f_cost, -nodej.p_cost, np.random.rand()), nodej))
+            heappush(self.heap_open, ((nodej.f_cost, -nodej.p_cost, nrand), nodej))
         elif self.op_method == "new":
-            self.heap_open = [((nodej.f_cost, n, nodej.p_cost, np.random.rand()), nodej)]
-
-    # ---------------------------------------------------------------
+            heappush(self.heap_open, ((nodej.f_cost, nm, -nodej.p_cost, nrand), nodej))
 
     def final_path(self):
         pathsj = []
@@ -394,3 +382,19 @@ class Mstar:
             paths.append([p[i] for p in pathsj])
 
         self.sol.paths = paths
+
+    def init_heap_opne(self, nodej):
+        if self.op_method == "fc":
+            self.heap_open = [((nodej.f_cost, self.k2*self.counter), nodej)]
+        elif self.op_method == "fr":
+            self.heap_open = [((nodej.f_cost, np.random.rand()), nodej)]
+        elif self.op_method == "fpc":
+            self.heap_open = [((nodej.f_cost, nodej.p_cost, self.k2*self.counter), nodej)]
+        elif self.op_method == "fhc":
+            self.heap_open = [((nodej.f_cost, -nodej.p_cost, self.k2*self.counter), nodej)]
+        elif self.op_method == "fpr":
+            self.heap_open = [((nodej.f_cost, nodej.p_cost, np.random.rand()), nodej)]
+        elif self.op_method == "fhr":
+            self.heap_open = [((nodej.f_cost, -nodej.p_cost, np.random.rand()), nodej)]
+        elif self.op_method == "new":
+            self.heap_open = [((nodej.f_cost, 0, nodej.p_cost, np.random.rand()), nodej)]

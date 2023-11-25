@@ -1,0 +1,7 @@
+id,method,succ,nr,max_indep,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed
+8.2,ICTS_E_ID
+8.2,ICTS_E_ID,True,50,2,53,1350,19.3565,47,0,0,0,0,0,0,0
+8.2,ICTS_E_ID,True,50,2,50,1226,8.6279,26,0,0,0,0,0,0,0
+8.2,ICTS_E_ID,True,50,2,59,1257,14.5398,47,0,0,0,0,0,0,0
+8.2,ICTS_E_ID,True,50,2,44,1287,18.7286,67,0,0,0,0,0,0,0
+8.2,ICTS_E_ID,True,50,2,51,1148,5.1035,28,0,0,0,0,0,0,0

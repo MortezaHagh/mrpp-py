@@ -49,6 +49,8 @@ class ModelInputs():
             self.map_6()
         elif map_id == 7:
             self.map_7()
+        elif map_id == 8:
+            self.map_8()
         elif map_id == 100:
             self.from_json()
 
@@ -421,6 +423,49 @@ class ModelInputs():
         with open(model_name, "w") as f:
             json.dump(self.__dict__, f)
 
+
+    def map_8(self):
+        """l: 16, with 20% obstacles, random
+        Based on OD Paper
+        """
+
+        #
+        self.method = "node"  # coords
+
+        # area
+        lim = 16
+        self.lim = lim
+        self.x_min = 1
+        self.y_min = 1
+        self.x_max = lim
+        self.y_max = lim
+        self.nx = self.x_max - self.x_min + 1
+        self.ny = self.y_max - self.y_min + 1
+        self.node_count = self.nx*self.ny  # 1024
+
+        #
+        rnd_inds = np.random.permutation(self.node_count)
+        rnd_inds = [int(r) for r in rnd_inds]
+
+        # obstacles
+        obst_count = int(.4 * self.node_count)
+        self.obst_nodes = [rnd_inds[i] for i in range(obst_count)]
+
+        # robots
+        robot_count = int((self.node_count-obst_count)/2) - 1
+        self.robot_count = robot_count
+        self.heading = [0.0 for i in range(robot_count)]
+        self.s_nodes = [rnd_inds[i] for i in range(obst_count, obst_count+robot_count)]
+        self.g_nodes = [rnd_inds[i] for i in range(obst_count+robot_count, obst_count+2*robot_count)]
+
+        # save model as json file
+        name = "model_16x16_i" + str(self.ind) + ".json"
+        model_path = "/home/piotr/dev/MRPP/MRPP-Py/zMethod_Handler/Models/Models_16x16_obst40_1"
+        model_name = os.path.join(model_path, name)
+        with open(model_name, "w") as f:
+            json.dump(self.__dict__, f)
+
+
     def from_json(self):
 
         nr = self.nr
@@ -466,6 +511,7 @@ class ModelInputs():
 
 
 if __name__ == "__main__":
-    for i in range(50, 101):
-        mi = ModelInputs(map_id=7, ind=i)
-    # mi.from_json()
+    for i in range(1, 10):
+        mi = ModelInputs(map_id=8, nr=5, ind=i)
+    #     mi = ModelInputs(map_id=7, ind=i)
+    # # mi.from_json()

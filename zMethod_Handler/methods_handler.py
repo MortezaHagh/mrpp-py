@@ -162,6 +162,6 @@ class ManageMethods:
 
 
 mh = ManageMethods()
-# mh.handler_run_batch()
+mh.handler_run_batch()
 # mh.run_auto()
-mh.process_results()
+# mh.process_results()

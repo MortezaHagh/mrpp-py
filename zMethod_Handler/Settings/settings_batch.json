@@ -21,8 +21,8 @@
         "max_n_robots": 4,
         "model_min_id": 1,
         "model_max_id": 2,
-        "model_base_name": "model_32x32_i",
-        "model_folder_name": "Models_32x32_obst20_1",
+        "model_base_name": "model_30x34_i",
+        "model_folder_name": "Models_30x34_obst20_1",
         "model_dir": "/home/piotr/dev/MRPP/MRPP-Py/zMethod_Handler/Models"
     },
     "setting_method": {

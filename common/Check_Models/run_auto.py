@@ -35,4 +35,6 @@ for i in range(1, 100):
     if mrpp_obj.success:
         print(i, "Success ***************************** ")
     else:
+        print()
         print(i, "Failed ----------- ")
+        print()

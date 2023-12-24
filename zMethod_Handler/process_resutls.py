@@ -3,7 +3,8 @@ import copy
 import pandas as pd
 
 
-def compute_mean_results(filename=None, failed=False, nr=None, method_name=None, method_id=None, fields=None, n_tests=None,):
+def compute_mean_results(
+        filename=None, failed=False, nr=None, method_name=None, method_id=None, fields=None, n_tests=None,):
 
     #
     n_tests = n_tests
@@ -28,8 +29,8 @@ def compute_mean_results(filename=None, failed=False, nr=None, method_name=None,
     i_n_closed = fields.index("n_closed")
 
     #
-    numeric_inds = [i_max_indep, i_max_steps, i_total_steps, i_proc_time, i_n_expanded_1, i_n_expanded_2, i_n_expanded_3,
-                    i_n_unique, i_n_opened, i_n_reopened, i_n_final_open, i_n_closed]
+    numeric_inds = [i_max_indep, i_max_steps, i_total_steps, i_proc_time, i_n_expanded_1, i_n_expanded_2,
+                    i_n_expanded_3, i_n_unique, i_n_opened, i_n_reopened, i_n_final_open, i_n_closed]
 
     #
     new_fields = fields
@@ -69,6 +70,8 @@ def compute_mean_results(filename=None, failed=False, nr=None, method_name=None,
         succ_inds = []
         if (len(rows) > 0):
             for i, r in enumerate(rows):
+                # if i >= n_tests:
+                #     break
                 if r[i_succ] == "True":
                     any_succ = True
                     n_succ += 1

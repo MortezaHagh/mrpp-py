@@ -68,8 +68,7 @@ def run_batch(Method_name=None, base_path=None):
 
     Method_path = os.path.join(base_path_, Method_name+"/")
 
-    run_method_batch(MRPP_Method, Method_name, Method_path, methods_md[Method_name])
-
+    run_method_batch(MRPP_Method, Method_name, Method_path, Method_id=methods_md[Method_name])
 
 if __name__ == "__main__":
     run_batch(Method_name="SID")

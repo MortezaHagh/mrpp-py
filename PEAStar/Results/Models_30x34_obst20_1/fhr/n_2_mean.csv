@@ -1,0 +1,2 @@
+id,method,succ,nr,max_indep,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed,succ_perc
+1,PEAStar,0,2,0.0,30.66,47.9,0.0115,500.3,500.14,46.52,46.52,76.18,29.66,46.52,30.66,1.0

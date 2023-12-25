@@ -1,0 +1,2 @@
+id,method,succ,nr,max_indep,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed,succ_perc
+2,EPEAStar,0,5,0.0,37.71,129.06,1.9116,101708.47,101417.29,134.29,133.35,207.0,73.65,134.29,73.71,0.34

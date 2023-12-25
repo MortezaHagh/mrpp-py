@@ -17,6 +17,8 @@ class ManageMethods:
         # methods and fields
         self.method_names = ["AstarMulti", "PEAStar", "EPEAStar", "EPEAStarAbst", "MStar",
                              "OD", "SID", "EID", "ODEID", "ICTS_B", "ICTS_B_ID", "ICTS_E_ID", "CBS"]
+        
+        self.s_m_names = ["AstarMulti", "PEAStar", "EPEAStarAbst", "MStar", "OD", "EID", "ODEID", "ICTS_E_ID", "CBS"]
 
         self.fields = ["id", "method", "succ", "nr", "max_indep", "max_steps", "total_steps", "proc_time",
                        "n_expanded_1", "n_expanded_2", "n_expanded_3", "n_unique", "n_opened", "n_reopened",
@@ -76,7 +78,7 @@ class ManageMethods:
         #     os.system("python3 " + run_path)
 
         for k in self.methods_md.keys():
-            if k in ["AstarMulti", "PEAStar", "EPEAStarAbst", "MStar", "OD", "EID", "ODEID", "ICTS_E_ID", "CBS"]:
+            if k in self.s_m_names:
                 run_batch(k, self.base_path)
 
     def run_auto(self):
@@ -101,25 +103,23 @@ class ManageMethods:
     def process_results(self):
 
         self.set_settings_batch()
-        z_res_path = "./zResults/" + \
-            self.setting_model["model_folder_name"] + \
-            "/" + self.setting_method["op_method"]
-        save_base_path = os.path.join(
-            self.results_folder, self.setting_model["model_folder_name"])
-        save_base_path = os.path.join(
-            save_base_path, self.setting_method["op_method"])
+        z_res_path = "../zResults/" + self.setting_model["model_folder_name"] + "/" + self.setting_method["op_method"]
+        save_base_path = os.path.join(self.results_folder, self.setting_model["model_folder_name"])
+        save_base_path = os.path.join(save_base_path, self.setting_method["op_method"])
 
         n_tests = 50
         nr_v = [2, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70]
 
-        mean_datas = {m: [] for m in self.method_names}
-        success_datas = {m: [] for m in self.method_names}
+        mean_datas = {m: [] for m in self.s_m_names}
+        success_datas = {m: [] for m in self.s_m_names}
 
         for nr in nr_v:
             curr_mean_datas = []
             save_path = os.path.join(save_base_path, "n_"+str(nr))
 
             for k, v in self.methods_md.items():
+                if k not in self.s_m_names:
+                    continue
                 csv_file_path = os.path.join(v["path"], save_path)
 
                 # compute mean data
@@ -163,6 +163,6 @@ class ManageMethods:
 
 
 mh = ManageMethods()
-mh.handler_run_batch()
+# mh.handler_run_batch()
 # mh.run_auto()
-# mh.process_results()
+mh.process_results()

@@ -76,7 +76,8 @@ class ManageMethods:
         #     os.system("python3 " + run_path)
 
         for k in self.methods_md.keys():
-            run_batch(k, self.base_path)
+            if k in ["AstarMulti", "PEAStar", "EPEAStarAbst", "MStar", "OD", "EID", "ODEID", "ICTS_E_ID", "CBS"]:
+                run_batch(k, self.base_path)
 
     def run_auto(self):
 

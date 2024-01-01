@@ -63,7 +63,7 @@ def run_method_batch(MRPP_Method, Method_name, Method_path, Method_id):
             with open(filename, 'w+', newline='') as file:
                 writer = csv.writer(file)
                 writer.writerow(
-                    ["id", "method", "succ", "nr", "max_indep", "max_steps", "total_steps", "proc_time",
+                    ["id", "method", "succ", "nr", "max_indep", "max_steps", "total_steps", "proc_time", "total_turns",
                      "n_expanded_1", "n_expanded_2", "n_expanded_3", "n_unique", "n_opened", "n_reopened",
                      "n_final_open", "n_closed"])
 

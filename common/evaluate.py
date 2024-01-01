@@ -105,7 +105,6 @@ class Evaluate:
         #
         self.record(setting_result, setting_method)
 
-
     def node_to_dir(self, nodes):
         dirs = []
         for i in range(1, len(nodes)):
@@ -149,8 +148,9 @@ class Evaluate:
             writer.writerow(
                 [setting_result["id"], setting_result["mrpp"],
                  self.succeeded, self.model.robot_count, self.max_indep,
-                 self.max_steps, self.total_steps, self.proc_time, self.n_expanded_1, self.n_expanded_2, self.n_expanded_3,
-                 self.n_unique, self.n_opened, self.n_reopened, self.n_final_open, self.n_closed])
+                 self.max_steps, self.total_steps, self.proc_time, self.total_turns, self.n_expanded_1,
+                 self.n_expanded_2, self.n_expanded_3, self.n_unique, self.n_opened, self.n_reopened,
+                 self.n_final_open, self.n_closed])
 
 
 def init_record(setting_result, setting_method):
@@ -159,5 +159,5 @@ def init_record(setting_result, setting_method):
         writer = csv.writer(file)
         writer.writerow([setting_result["id"], setting_result["mrpp"]])
 
-# "id", "method", "succ", "nr", "max_indep", "max_steps", "total_steps", "proc_time", "n_expanded_1",
+# "id", "method", "succ", "nr", "max_indep", "max_steps", "total_steps", "proc_time", "total_turns", "n_expanded_1",
 #                      "n_expanded_2", "n_expanded_3", "n_unique", "n_opened", "n_reopened", "n_final_open", "n_closed"

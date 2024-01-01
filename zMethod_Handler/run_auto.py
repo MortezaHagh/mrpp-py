@@ -31,7 +31,7 @@ methods_md = {"AstarMulti":  0, "PEAStar":  1, "EPEAStar":  2, "EPEAStarAbst":  
               "OD":  4, "SID":  5, "EID":  6, "ODEID":  7, "ICTS_B":  8, "ICTS_B_ID":  8.1, 
               "ICTS_E_ID":  8.2, "CBS":  9}
 
-fields = ["id", "method", "succ", "nr", "max_indep", "max_steps", "total_steps", "proc_time",
+fields = ["id", "method", "succ", "nr", "max_indep", "max_steps", "total_steps", "proc_time", "total_turns",
                        "n_expanded_1", "n_expanded_2", "n_expanded_3", "n_unique", "n_opened", "n_reopened",
                        "n_final_open", "n_closed"]
 

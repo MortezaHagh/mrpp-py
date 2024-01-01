@@ -20,7 +20,7 @@ class ManageMethods:
         
         self.s_m_names = ["AstarMulti", "PEAStar", "EPEAStarAbst", "MStar", "OD", "EID", "ODEID", "ICTS_E_ID", "CBS"]
 
-        self.fields = ["id", "method", "succ", "nr", "max_indep", "max_steps", "total_steps", "proc_time", "total_turns",
+        self.fields = ["id", "method", "succ", "nr", "max_indep", "max_steps", "total_steps", "proc_time", # total_turns
                        "n_expanded_1", "n_expanded_2", "n_expanded_3", "n_unique", "n_opened", "n_reopened",
                        "n_final_open", "n_closed"]
 
@@ -107,8 +107,8 @@ class ManageMethods:
         save_base_path = os.path.join(self.results_folder, self.setting_model["model_folder_name"])
         save_base_path = os.path.join(save_base_path, self.setting_method["op_method"])
 
-        n_tests = 2
-        nr_v = [3] # [2, 3, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70]
+        n_tests = 50
+        nr_v = [2, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70]
 
         mean_datas = {m: [] for m in self.s_m_names}
         success_datas = {m: [] for m in self.s_m_names}

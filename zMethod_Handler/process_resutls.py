@@ -19,7 +19,7 @@ def compute_mean_results(
     i_max_steps = fields.index("max_steps")
     i_total_steps = fields.index("total_steps")
     i_proc_time = fields.index("proc_time")
-    i_total_turns = fields.index("total_turns")
+    # i_total_turns = fields.index("total_turns")
     i_n_expanded_1 = fields.index("n_expanded_1")
     i_n_expanded_2 = fields.index("n_expanded_2")
     i_n_expanded_3 = fields.index("n_expanded_3")
@@ -29,8 +29,8 @@ def compute_mean_results(
     i_n_final_open = fields.index("n_final_open")
     i_n_closed = fields.index("n_closed")
 
-    #
-    numeric_inds = [i_max_indep, i_max_steps, i_total_steps, i_proc_time, i_total_turns, i_n_expanded_1, i_n_expanded_2,
+    # i_total_turns
+    numeric_inds = [i_max_indep, i_max_steps, i_total_steps, i_proc_time, i_n_expanded_1, i_n_expanded_2,
                     i_n_expanded_3, i_n_unique, i_n_opened, i_n_reopened, i_n_final_open, i_n_closed]
 
     #

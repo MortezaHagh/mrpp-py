@@ -71,7 +71,9 @@ def run_method_batch(MRPP_Method, Method_name, Method_path, Method_id):
             init_record(setting_result, setting_method)
 
             # model id loop
-            for i in range(min_ind, max_ind+1):
+            # for i in range(min_ind, max_ind+1):
+            for i in  [1,14,17,27,29,31,35,37,38,39,40,42,43,44,45,46,47,48,49]:
+
                 print(i)
                 setting_result["problem"] = i
                 model_path = model_base_path + str(i) + ".json"

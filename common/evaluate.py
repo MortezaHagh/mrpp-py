@@ -146,7 +146,7 @@ class Evaluate:
         with open(csv_path, 'a', newline='') as file:
             writer = csv.writer(file)
             writer.writerow(
-                [setting_result["id"], setting_result["mrpp"],
+                [setting_result["id"], setting_result["mrpp"], setting_result["problem"],
                  self.succeeded, self.model.robot_count, self.max_indep,
                  self.max_steps, self.total_steps, self.proc_time, self.total_turns, self.n_expanded_1,
                  self.n_expanded_2, self.n_expanded_3, self.n_unique, self.n_opened, self.n_reopened,

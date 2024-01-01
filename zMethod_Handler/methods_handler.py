@@ -20,7 +20,7 @@ class ManageMethods:
         
         self.s_m_names = ["AstarMulti", "PEAStar", "EPEAStarAbst", "MStar", "OD", "EID", "ODEID", "ICTS_E_ID", "CBS"]
 
-        self.fields = ["id", "method", "succ", "nr", "max_indep", "max_steps", "total_steps", "proc_time", # total_turns
+        self.fields = ["id", "method", "pr", "succ", "nr", "max_indep", "max_steps", "total_steps", "proc_time", # total_turns
                        "n_expanded_1", "n_expanded_2", "n_expanded_3", "n_unique", "n_opened", "n_reopened",
                        "n_final_open", "n_closed"]
 
@@ -107,8 +107,8 @@ class ManageMethods:
         save_base_path = os.path.join(self.results_folder, self.setting_model["model_folder_name"])
         save_base_path = os.path.join(save_base_path, self.setting_method["op_method"])
 
-        n_tests = 50
-        nr_v = [2, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70]
+        n_tests = 2 # 2 50
+        nr_v = [3] # [3] [2, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70]
 
         mean_datas = {m: [] for m in self.s_m_names}
         success_datas = {m: [] for m in self.s_m_names}
@@ -153,7 +153,7 @@ class ManageMethods:
                 curr_data = {}
                 for k, v in self.mean_datas.items():
                     # name = k
-                    if k in ["AstarMulti", "PEAStar", "EPEAStarAbst", "MStar", "OD", "EID", "ODEID", "ICTS_E_ID", "CBS"]:
+                    if k in ["CBS"]: # ["AstarMulti", "PEAStar", "EPEAStarAbst", "MStar", "OD", "EID", "ODEID", "ICTS_E_ID", "CBS"]:
                         name = self.methods_md[k]["name"]
                         curr_data[name] = [vv[i] for vv in v]
                 new_filename = z_res_path + "/z_" + f + ".csv"

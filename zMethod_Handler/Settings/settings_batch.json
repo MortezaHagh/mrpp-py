@@ -4,6 +4,7 @@
         "id": 0,
         "nr": 2,
         "map_id": 100,
+        "problem": 0,
         "auto": true,
         "do_plot": false,
         "do_save": false,

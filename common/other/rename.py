@@ -10,4 +10,4 @@ def rename_files(starting_directory):
                 print(f'Renamed: {old_path} to {new_path}')
 
 # Replace 'your_directory_path' with the actual path of the directory where you want to start the renaming process.
-rename_files('/home/piotr/dev/MRPP/MRPP-Py/')
+rename_files('/home/morteza/dev/MRPP-Py/')

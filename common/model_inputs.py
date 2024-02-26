@@ -419,7 +419,7 @@ class ModelInputs():
 
         # save model as json file
         name = "model_32x32_i" + str(self.ind) + ".json"
-        model_path = "/home/piotr/dev/MRPP/MRPP-Py/zMethod_Handler/Models/"
+        model_path = "/home/morteza/dev/MRPP-Py/zMethod_Handler/Models/"
         model_name = os.path.join(model_path, name)
         with open(model_name, "w") as f:
             json.dump(self.__dict__, f)
@@ -461,7 +461,7 @@ class ModelInputs():
 
         # save model as json file
         name = "model_30x34_i" + str(self.ind) + ".json"
-        model_path = "/home/piotr/dev/MRPP/MRPP-Py/zMethod_Handler/Models/Models_30x34_obst20_1"
+        model_path = "/home/morteza/dev/MRPP-Py/zMethod_Handler/Models/Models_30x34_obst20_1"
         model_name = os.path.join(model_path, name)
         with open(model_name, "w") as f:
             json.dump(self.__dict__, f)
@@ -473,7 +473,7 @@ class ModelInputs():
 
         if not c_model_path:
             name = "model_32x32_n1.json"
-            model_path = "/home/piotr/dev/MRPP/MRPP-Py/zMethod_Handler/Models/"
+            model_path = "/home/morteza/dev/MRPP-Py/zMethod_Handler/Models/"
             c_model_path = os.path.join(model_path, name)
 
         with open(c_model_path, "r") as f:

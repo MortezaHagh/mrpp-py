@@ -24,7 +24,7 @@
         "model_max_id": 50,
         "model_base_name": "model_30x34_i",
         "model_folder_name": "Models_30x34_obst20_1",
-        "model_dir": "/home/piotr/dev/MRPP/MRPP-Py/zMethod_Handler/Models"
+        "model_dir": "/home/morteza/dev/MRPP-Py/zMethod_Handler/Models"
     },
     "setting_method": {
         "op_method": "fhr",

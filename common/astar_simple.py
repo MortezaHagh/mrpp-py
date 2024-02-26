@@ -6,7 +6,7 @@ from common.plottingM import Plotter
 
 
 class Mstar:
-    def __init__(self, model):
+    def __init__(self, model, setting_mrpp):
 
         # statistics
         self.n_opened = 0

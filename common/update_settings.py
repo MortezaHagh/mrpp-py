@@ -6,7 +6,7 @@ def update_settings(just_one, auto, mrpp_name, mrpp_id, setting_path=None):
 
     setting_path = setting_path
     if not setting_path:
-        setting_path = "/home/piotr/dev/MRPP/MRPP-Py/zMethod_Handler/Settings/"
+        setting_path = "/home/morteza/dev/MRPP-Py/zMethod_Handler/Settings/"
 
     if just_one:
         if auto:

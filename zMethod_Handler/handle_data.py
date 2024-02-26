@@ -15,7 +15,7 @@ def add_new_column(file_path):
 def add_folder():
     new_folder = "Models_30x34_obst20_1"
     result_folder = "Results"
-    base_path = "/home/piotr/dev/MRPP/MRPP-Py/"
+    base_path = "/home/morteza/dev/MRPP-Py/"
     method_names = ["AstarMulti", "PEAStar", "EPEAStar", "EPEAStarAbst", "MStar",
                     "OD", "SID", "EID", "ODEID", "ICTS_B", "ICTS_B_ID", "ICTS_E_ID", "CBS"]
     
@@ -30,7 +30,7 @@ def add_folder():
 
 if __name__ == "__main__":
     # files = ["z_max_steps", "z_proc_time", "z_succ_perc", "z_total_steps"]
-    # base_file_path = "/home/piotr/dev/MRPP/MRPP-Py/zResults/Paper/Models_32x32_obst20_1/fhr/"
+    # base_file_path = "/home/morteza/dev/MRPP-Py/zResults/Paper/Models_32x32_obst20_1/fhr/"
     # for f in files:
     #     file_path = base_file_path + f
     #     add_new_column(file_path)

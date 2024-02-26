@@ -11,7 +11,7 @@ sys.path.append(os.path.join(script_directory, '../MStar'))
 # save results
 # name = 'data-1.pkl'
 # save_dir = '/home/morteza/aProjects/Git/MRPP-Py/MStar/Data/' + name
-save_dir = "/home/piotr/dev/MRPP/MRPP-Py/MStar/Data/Map2/data-r11-vs.pkl"
+save_dir = "/home/morteza/dev/MRPP-Py/MStar/Data/Map2/data-r11-vs.pkl"
 # save_dir = os.path.join(script_directory, '../MStar/Data/'+name)
 print(save_dir)
 with open(save_dir, 'rb') as inp:

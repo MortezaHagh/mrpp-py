@@ -3,7 +3,7 @@ import sys
 
 script_directory = os.path.dirname(os.path.abspath(sys.argv[0]))
 sys.path.append(os.path.join(script_directory, '..'))
-sys.path.append("/home/piotr/dev/MRPP/MRPP-Py")
+sys.path.append("/home/morteza/dev/MRPP-Py")
 
 # astar_multi_closed - astar_multi
 from astar_multi_c import AstarMulti

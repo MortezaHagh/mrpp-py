@@ -33,6 +33,7 @@ def save_plot_result(model, eval_obj, setting_result, setting_method):
             plotter.plot_solution(eval_obj.paths)
             if setting_result["do_save"]:
                 plt.savefig(save_dir+".png")
+                plt.savefig(save_dir+"svg", format="svg",dpi=300)
             plt.show()
         else:
             # animation

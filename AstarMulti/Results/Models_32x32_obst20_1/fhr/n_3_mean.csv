@@ -1,0 +1,2 @@
+id,method,succ,nr,max_indep,max_steps,total_steps,proc_time,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed,succ_perc
+0,AstarMulti,0,3,0.0,32.0,70.0,0.1179,2529.0,2529.0,0.0,1981.5,1981.5,0.0,1950.5,32.0,0.04

@@ -1,7 +1,7 @@
 import numpy as np
 
 
-def collision_check(paths, first_collision=False, do_print=False):
+def find_collisions(paths, first_collision=False, do_print=False):
 
     robot_count = len(paths)
     pl = [len(p.nodes) for p in paths]

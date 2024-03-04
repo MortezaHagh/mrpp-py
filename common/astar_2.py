@@ -1,7 +1,7 @@
 import copy
 import numpy as np
-from common.angle_diff import angle_diff
-from common.cal_distance import cal_distance
+from common.utils import angle_diff
+from common.utils import cal_distance
 from common.support import Closed, TopNode, Open
 
 status_init_opt_paths = False

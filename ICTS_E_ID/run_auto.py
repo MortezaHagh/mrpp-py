@@ -6,10 +6,11 @@ sys.path.append(os.path.join(script_directory, '..'))
 
 from ICTS_E_ID.eid import IDGroups
 from common.evaluate import Evaluate
-from common.results import save_plot_result
+from common.save_plot_result import save_plot_result
 from common.update_settings import update_settings
 from common.create_multi_model import CreateMultiModel
 
+# setting
 auto = True
 just_one = True
 setting_result, setting_model, setting_method = update_settings(just_one, auto, "ICTS_E_ID", 8.2)

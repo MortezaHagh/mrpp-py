@@ -1,3 +1,5 @@
 __pycache__
 tempCodeRunnerFile*
 *.pyc
+/.vscode
+.python-version

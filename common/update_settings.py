@@ -1,17 +1,24 @@
+import os
 import json
 
-def update_settings(just_one, auto, mrpp_name, mrpp_id):
+
+def update_settings(just_one, auto, mrpp_name, mrpp_id, setting_path=None):
+
+    setting_path = setting_path
+    if not setting_path:
+        setting_path = "/home/morteza/dev/MRPP-Py/zMethod_Handler/Settings/"
 
     if just_one:
         if auto:
-            setting_path = "/home/piotr/dev/MRPP/MRPP-Py/settings.json"
+            setting_file = "settings.json"
         else:
-            setting_path = "/home/piotr/dev/MRPP/MRPP-Py/settings_run.json"
+            setting_file = "settings_batch.json"
     else:
-        setting_path = "/home/piotr/dev/MRPP/MRPP-Py/settings_results.json"
+        setting_file = "settings_batch.json"
 
-    with open(setting_path, 'r') as f:
-            settings = json.load(f)
+    setting_full_path = os.path.join(setting_path, setting_file)
+    with open(setting_full_path, 'r') as f:
+        settings = json.load(f)
 
     setting_result = settings["setting_result"]
     setting_model = settings["setting_model"]
@@ -29,6 +36,6 @@ def update_settings(just_one, auto, mrpp_name, mrpp_id):
             save_name = "results_all.csv"
         setting_result["save_name"] = save_name
 
-    print(" ==========================" + setting_result["mrpp"] + "========================== " )
+    print(" ==========================" + setting_result["mrpp"] + "========================== ")
 
     return setting_result, setting_model, setting_method

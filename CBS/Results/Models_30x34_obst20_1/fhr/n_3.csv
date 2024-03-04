@@ -1,0 +1,4 @@
+id,method,pr,succ,nr,max_indep,max_steps,total_steps,proc_time,total_turns,n_expanded_1,n_expanded_2,n_expanded_3,n_unique,n_opened,n_reopened,n_final_open,n_closed
+9,CBS
+9,CBS,1,True,3,0,40,78,0.019,25.0,2467,2465,0,0,2,0,0,0
+9,CBS,2,True,3,0,27,69,0.0002,21.99,1174,1174,0,0,0,0,0,0

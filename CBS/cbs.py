@@ -5,7 +5,7 @@ from common.evaluate import Sol
 from common.support import SolM
 from collections import defaultdict
 from CBS.ct import CT, Constraint
-from common.collision_check import collision_check
+from common.evaluate_collision import find_collisions
 
 
 class CBS:
@@ -91,7 +91,7 @@ class CBS:
             curr_ct_node = self.ct.get_ct_node()
 
             # collision check
-            is_col, coll_list, coll_steps = collision_check(curr_ct_node.sols, first_collision=True, do_print=False)
+            is_col, coll_list, coll_steps = find_collisions(curr_ct_node.sols, first_collision=True, do_print=False)
             if not is_col:
                 succeeded = True
                 break
@@ -116,7 +116,7 @@ class CBS:
                 self.n_expanded_2 += astaro.n_expanded_2
 
                 #
-                is_col, coll_list, coll_steps = collision_check(new_ct_nodes[i_ct_node].sols, first_collision=False, do_print=False)
+                is_col, coll_list, coll_steps = find_collisions(new_ct_nodes[i_ct_node].sols, first_collision=False, do_print=False)
                 if not is_col:
                     succeeded = True
                     curr_ct_node = new_ct_nodes[i_ct_node]

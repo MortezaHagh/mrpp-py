@@ -25,6 +25,7 @@ class Robot(object):
         self.start_node = (self.ys - map.y_min)*(map.nx) + self.xs-map.x_min
         self.goal_node = (self.yt - map.y_min)*(map.nx) + self.xt-map.x_min
 
+
 class RobotN(object):
     def __init__(self, nodes, start_node, goal_node, heading):
 
@@ -43,42 +44,43 @@ class Obstacles(object):
         self.x = inputs.x_obst
         self.y = inputs.y_obst
         self.count = len(self.x)
-        self.nodes = [(y-map.y_min)*map.nx + x -
-                      map.x_min for x, y in zip(self.x, self.y)]
+        self.nodes = [(y-map.y_min)*map.nx+x-map.x_min for x, y in zip(self.x, self.y)]
+
 
 class ObstaclesN(object):
-    def __init__(self, map, nodes, inputs):
+    def __init__(self, nodes, inputs):
         self.r = 0.25
-        self.x = [nodes.x[n] for n in inputs.obst_nodes] 
-        self.y = [nodes.y[n] for n in inputs.obst_nodes] 
+        self.x = [nodes.x[n] for n in inputs.obst_nodes]
+        self.y = [nodes.y[n] for n in inputs.obst_nodes]
         self.count = len(inputs.obst_nodes)
         self.nodes = inputs.obst_nodes
+
 
 class Nodes(object):
     def __init__(self, map):
         self.count = map.nx*map.ny
         self.x = [x for x in range(map.x_min, map.x_max+1)]*map.ny
-        self.y = [y for y in range(map.y_min, map.y_max+1)for x in range(map.nx)]
+        self.y = [y for y in range(map.y_min, map.y_max+1) for x in range(map.nx)]
 
 
 class CreateModel(object):
     def __init__(self, map_id=1, nr=10, model_path=None):
         # print('Create Base Model - Multi')
-        
+
         # model inputs
         inputs = ModelInputs(map_id=map_id, nr=nr, model_path=model_path)
 
         # Map
         map = Map(inputs)
         self.map = map
-        
+
         # Nodes
         self.nodes = Nodes(map)
-        
+
         # Obstacles
         if inputs.method == "node":
-            self.obsts = ObstaclesN(map, self.nodes, inputs)
-        else: # coords
+            self.obsts = ObstaclesN(self.nodes, inputs)
+        else:  # coords
             self.obsts = Obstacles(map, inputs)
 
         # Robot
@@ -91,7 +93,7 @@ class CreateModel(object):
             g_nodes = inputs.g_nodes
             for i in range(self.robot_count):
                 self.robots.append(RobotN(self.nodes, s_nodes[i], g_nodes[i], heading[i]))
-        else: # coords
+        else:  # coords
             xs = inputs.xs
             ys = inputs.ys
             xt = inputs.xt
@@ -100,4 +102,4 @@ class CreateModel(object):
                 self.robots.append(Robot(map, xs[i], ys[i], xt[i], yt[i], heading[i], i, self.nodes.count))
 
         # robot
-        self.robot = 0
+        self.robot = None

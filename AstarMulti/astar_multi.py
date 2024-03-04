@@ -113,8 +113,6 @@ class AstarMulti:
         self.all.append(self.top_nodej)
         self.all_hashs.append(self.top_nodej.hasho)
 
-    # ---------------------------------------------------------------
-    # ---------------------------------------------------------------
 
     def astar_multi(self):
         flag = True
@@ -154,8 +152,6 @@ class AstarMulti:
         else:
             print("mrpp: failed")
 
-    # ---------------------------------------------------------------
-    # ---------------------------------------------------------------
 
     def select_top_node(self):
         c, top_node = heappop(self.heap_open)
